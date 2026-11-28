@@ -3,7 +3,8 @@
 tarih: 2026-11-27
 video: https://www.youtube.com/watch?v=3MD13x7vU-A
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -30,7 +31,7 @@ oyunlar:
     eylem: alley_oop
     etiketler: [ hizli_hucum ]
     aciklama: John Collins swats Gradey Dick's shot at the rim, runs the floor, and finishes a fast-break dunk over Dick.
-    rakip: Gradey Dick
+    rakip: Brayden Burries
     zaman: "02:06"
     katkilar:
       - { oyuncu: John Collins, takim: DET, rol: bitiren, pay: 100 }
@@ -68,7 +69,7 @@ oyunlar:
     eylem: smac
     etiketler: [ sirt_arkasi, and_one, hizli_hucum ]
     aciklama: Yaxel Lendeborg steals the ball, wraps it behind his back on the break, and slams it home through contact for the and-one.
-    rakip: Dalano Banton
+    rakip: Jrue Holiday
     zaman: "01:28"
     katkilar:
       - { oyuncu: Yaxel Lendeborg, takim: GSW, rol: bitiren, pay: 100 }
@@ -118,7 +119,6 @@ oyunlar:
   - sira: 7
     eylem: smac
     aciklama: Scottie Barnes spins around Bruce Brown, steps through the paint, and throws down a one-handed slam.
-    rakip: Bruce Brown
     zaman: "00:46"
     katkilar:
       - { oyuncu: Scottie Barnes, takim: TOR, rol: bitiren, pay: 100 }
@@ -133,9 +133,8 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 8
     eylem: smac
-    etiketler: [ hizli_hucum, poster ]
+    etiketler: [ hizli_hucum ]
     aciklama: Miles Bridges speeds down the court in transition and executes a double-clutch poster dunk over Zaccharie Risacher.
-    rakip: Zaccharie Risacher
     zaman: "00:35"
     katkilar:
       - { oyuncu: Miles Bridges, takim: PHX, rol: bitiren, pay: 100 }
@@ -152,14 +151,13 @@ oyunlar:
   # pay: Champagnie throws a pinpoint full-court pass to ignite the transition lob.
   # pay oyu 2/3
   - sira: 9
-    eylem: alley_oop
+    eylem: pas
     etiketler: [ hizli_hucum, poster ]
     aciklama: Julian Champagnie hits Stephon Castle with a full-court pass for an alley-oop finish over Luka Doncic.
     rakip: Luka Doncic
     zaman: "00:16"
     katkilar:
-      - { oyuncu: Julian Champagnie, takim: SAS, rol: pasor, pay: 50 }
-      - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 50 }
+      - { oyuncu: Julian Champagnie, takim: SAS, rol: pasor, pay: 100 }
     kontrol:
       guven: orta
       oy: 3/3
