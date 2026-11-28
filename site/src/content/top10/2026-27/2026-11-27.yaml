@@ -1,0 +1,190 @@
+# Gemini ile üretildi: 2026-11-28T15:55:41.998Z, model gemini-3.8-flash
+
+tarih: 2026-11-27
+video: https://www.youtube.com/watch?v=3MD13x7vU-A
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: blok
+    aciklama: Kelly Oubre Jr. rises with his left hand to meet Joel Embiid at the rim and swat away the slam attempt.
+    rakip: Joel Embiid
+    zaman: "02:29"
+    katkilar:
+      - { oyuncu: Kelly Oubre Jr., takim: IND, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Cade Cunningham + John Collins 1/3
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: John Collins swats Gradey Dick's shot at the rim, runs the floor, and finishes a fast-break dunk over Dick.
+    rakip: Gradey Dick
+    zaman: "02:06"
+    katkilar:
+      - { oyuncu: John Collins, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Cade Cunningham + John Collins 1/3"
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: blok
+    aciklama: Micah Potter meets Al Horford at the rim to emphatically reject the veteran's dunk attempt.
+    rakip: Al Horford
+    zaman: "01:49"
+    katkilar:
+      - { oyuncu: Micah Potter, takim: POR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ sirt_arkasi, and_one, hizli_hucum ]
+    aciklama: Yaxel Lendeborg steals the ball, wraps it behind his back on the break, and slams it home through contact for the and-one.
+    rakip: Dalano Banton
+    zaman: "01:28"
+    katkilar:
+      - { oyuncu: Yaxel Lendeborg, takim: GSW, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ poster, ters ]
+    aciklama: Victor Wembanyama bursts along the baseline and throws down a reverse poster slam over Walker Kessler.
+    rakip: Walker Kessler
+    zaman: "01:14"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Collin Murray-Boyles elevates in the paint and throws down a ferocious one-handed poster dunk over Julius Randle.
+    rakip: Julius Randle
+    zaman: "01:01"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    aciklama: Scottie Barnes spins around Bruce Brown, steps through the paint, and throws down a one-handed slam.
+    rakip: Bruce Brown
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: Scottie Barnes, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ hizli_hucum, poster ]
+    aciklama: Miles Bridges speeds down the court in transition and executes a double-clutch poster dunk over Zaccharie Risacher.
+    rakip: Zaccharie Risacher
+    zaman: "00:35"
+    katkilar:
+      - { oyuncu: Miles Bridges, takim: PHX, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 30/70 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Champagnie throws a pinpoint full-court pass to ignite the transition lob.
+  # pay oyu 2/3
+  - sira: 9
+    eylem: alley_oop
+    etiketler: [ hizli_hucum, poster ]
+    aciklama: Julian Champagnie hits Stephon Castle with a full-court pass for an alley-oop finish over Luka Doncic.
+    rakip: Luka Doncic
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Julian Champagnie, takim: SAS, rol: pasor, pay: 50 }
+      - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 30/70 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Champagnie throws a pinpoint full-court pass to ignite the transition lob."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: ucluk
+    etiketler: [ son_saniye ]
+    aciklama: Daniss Jenkins beats the third-quarter buzzer with a deep, contested three-pointer.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Daniss Jenkins, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
