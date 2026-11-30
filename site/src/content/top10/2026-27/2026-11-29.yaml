@@ -3,14 +3,15 @@
 tarih: 2026-11-29
 video: https://www.youtube.com/watch?v=ulVGWGiFygQ
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: orta (oy 2/3)
   # diğer: Brandin Podziemski + Gui Santos 1/3
   # model güveni: yüksek; yüksek; yüksek
   # pay: Lendeborg delivers a perfect sideline inbounds lob at the buzzer to set up the game-winning finish.
   - sira: 1
-    eylem: alley_oop
+    eylem: turnike
     etiketler: [ son_saniye, mac_kazandiran, clutch ]
     aciklama: Axel Lendeborg lofts an inbounds pass to Gui Santos for a buzzer-beating alley-oop layup to win the game.
     zaman: "02:03"
@@ -33,7 +34,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, and_one ]
     aciklama: Trey Murphy III rises through two Portland defenders and throws down an emphatic and-one slam.
-    rakip: Donovan Clingan
+    rakip: Toumani Camara
     zaman: "01:51"
     katkilar:
       - { oyuncu: Trey Murphy III, takim: NOP, rol: bitiren, pay: 100 }
@@ -84,6 +85,7 @@ oyunlar:
     eylem: alley_oop
     etiketler: [ ters ]
     aciklama: De'Aaron Fox lobs to Victor Wembanyama, who finishes a backwards over-the-head alley-oop.
+    rakip: Chris Cenac Jr.
     zaman: "01:10"
     katkilar:
       - { oyuncu: De'Aaron Fox, takim: SAS, rol: pasor, pay: 30 }
@@ -103,10 +105,11 @@ oyunlar:
     eylem: smac
     etiketler: [ sirt_arkasi, poster ]
     aciklama: Luka Doncic delivers a behind-the-back feed to Quentin Grimes, who throws down a thunderous dunk over the defense.
+    rakip: Javon Small
     zaman: "00:55"
     katkilar:
-      - { oyuncu: Luka Doncic, takim: LAL, rol: pasor, pay: 50 }
-      - { oyuncu: Quentin Grimes, takim: LAL, rol: bitiren, pay: 50 }
+      - { oyuncu: Luka Doncic, takim: LAL, rol: pasor, pay: 30 }
+      - { oyuncu: Quentin Grimes, takim: LAL, rol: bitiren, pay: 70 }
     kontrol:
       guven: yuksek
       oy: 3/3
