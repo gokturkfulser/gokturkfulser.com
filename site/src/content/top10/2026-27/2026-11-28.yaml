@@ -3,7 +3,8 @@
 tarih: 2026-11-28
 video: https://www.youtube.com/watch?v=2nyDZj0OQuE
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -11,7 +12,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, tek_el ]
     aciklama: Alperen Sengun rips through the defense and throws down a thunderous two-handed poster dunk over Adem Bona.
-    rakip: Adem Bona
+    rakip: Rayan Rupert
     zaman: "02:02"
     katkilar:
       - { oyuncu: Alperen Sengun, takim: HOU, rol: bitiren, pay: 100 }
@@ -26,9 +27,8 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 2
     eylem: smac
-    etiketler: [ poster, tek_el ]
+    etiketler: [ tek_el ]
     aciklama: AJ Dybantsa curls off a screen and detonates a massive poster slam over Goga Bitadze.
-    rakip: Goga Bitadze
     zaman: "01:48"
     katkilar:
       - { oyuncu: AJ Dybantsa, takim: WAS, rol: bitiren, pay: 100 }
@@ -145,11 +145,13 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   # eylem oyu 2/3
   - sira: 9
-    eylem: ucluk
+    eylem: calim
+    etiketler: [ crossover ]
     aciklama: Coby White creates space off the dribble against Yegor Demin and sinks the step-back three-pointer.
+    rakip: Egor Demin
     zaman: "00:13"
     katkilar:
-      - { oyuncu: Coby White, takim: CHA, rol: bitiren, pay: 100 }
+      - { oyuncu: Coby White, takim: CHA, rol: calim_atan, pay: 100 }
     kontrol:
       guven: orta
       oy: 3/3
