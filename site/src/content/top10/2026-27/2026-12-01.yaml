@@ -1,0 +1,205 @@
+# Gemini ile üretildi: 2026-12-02T11:40:44.697Z, model gemini-3.8-flash
+
+tarih: 2026-12-01
+video: https://www.youtube.com/watch?v=5mRz0aZPSEU
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ hizli_hucum, ters ]
+    aciklama: Brandon Williams speeds past his defender on the break and throws down a spectacular reverse dunk.
+    zaman: "02:06"
+    katkilar:
+      - { oyuncu: Brandon Williams, takim: GSW, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: LeBron James charges down the lane and posters a rim protector with a thunderous one-handed slam.
+    rakip: Taylor Hendricks
+    zaman: "01:50"
+    katkilar:
+      - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: düşük (oy 2/3)
+  # diğer: Brandon Williams + Axel Wendeborg 1/3
+  # eylem diğer: Pas 1/3
+  # pay diğer: 70/30 1/2
+  # pay diğer: 50/50 1/2
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Williams makes a flashy behind-the-back pass on the break to set up the dunk.
+  # eylem oyu 2/3
+  # pay oyu 1/2
+  # doğrulanmamış ad: Brandon Williams (sözlükte ve mevcut veride yok, güven düşük)
+  - sira: 3
+    eylem: alley_oop
+    etiketler: [ sirt_arkasi, hizli_hucum ]
+    aciklama: Brandon Williams executes a behind-the-back pass on the break to Axel Lendeborg for a two-handed dunk.
+    zaman: "01:37"
+    katkilar:
+      - { oyuncu: Brandon Williams, takim: GSW, rol: pasor, pay: 50 }
+      - { oyuncu: Yaxel Lendeborg, takim: GSW, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: dusuk
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+        - pay oyu 1/2
+        - "doğrulanmamış ad: Brandon Williams (sözlükte ve mevcut veride yok, güven düşük)"
+      alternatifler:
+        - "diğer: Brandon Williams + Axel Wendeborg 1/3"
+        - "eylem diğer: Pas 1/3"
+        - "pay diğer: 70/30 1/2"
+        - "pay diğer: 50/50 1/2"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Williams makes a flashy behind-the-back pass on the break to set up the dunk."
+  # güven: düşük (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # eylem diğer: Alley-oop 1/3
+  # pay diğer: 70/30 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: LeBron delivers a pinpoint bounce pass through tight defensive traffic.
+  # eylem oyu 1/3
+  # pay oyu 2/3
+  - sira: 4
+    eylem: pas
+    aciklama: LeBron James lasers a sharp bounce pass through the lane to Dominick Barlow for the slam.
+    zaman: "01:22"
+    katkilar:
+      - { oyuncu: LeBron James, takim: PHI, rol: pasor, pay: 50 }
+      - { oyuncu: Dominick Barlow, takim: PHI, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: dusuk
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 1/3
+        - pay oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+        - "pay diğer: 70/30 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: LeBron delivers a pinpoint bounce pass through tight defensive traffic."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: Matas Buzelis sprints ahead on the fast break and throws down a soaring one-handed tomahawk slam.
+    zaman: "01:11"
+    katkilar:
+      - { oyuncu: Matas Buzelis, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Ingram delivers a high lob from the perimeter right on target.
+  - sira: 6
+    eylem: alley_oop
+    etiketler: [ tek_el ]
+    aciklama: Derrick Jones Jr. elevates high into the air to flush home an alley-oop feed from Brandon Ingram.
+    zaman: "00:58"
+    katkilar:
+      - { oyuncu: Brandon Ingram, takim: WAS, rol: pasor, pay: 30 }
+      - { oyuncu: Derrick Jones Jr., takim: WAS, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Ingram delivers a high lob from the perimeter right on target."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: blok
+    aciklama: Derrick Jones Jr. meets Miles Bridges at the rim for an emphatic rejection.
+    rakip: Miles Bridges
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: Derrick Jones Jr., takim: WAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: ucluk
+    etiketler: [ son_saniye ]
+    aciklama: Tyrese Maxey creates separation with a step-back move and drills a first-quarter buzzer-beating three.
+    rakip: Olivier-Maxence Prosper
+    zaman: "00:27"
+    katkilar:
+      - { oyuncu: Tyrese Maxey, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Giannis Antetokounmpo attacks downhill and throws down an explosive one-handed poster dunk.
+    rakip: Onyeka Okongwu
+    zaman: "00:14"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    aciklama: Onyeka Okongwu drives into the paint and throws down a powerful two-handed slam.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Onyeka Okongwu, takim: ATL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
