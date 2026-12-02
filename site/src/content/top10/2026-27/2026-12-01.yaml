@@ -3,7 +3,8 @@
 tarih: 2026-12-01
 video: https://www.youtube.com/watch?v=5mRz0aZPSEU
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -27,7 +28,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, tek_el ]
     aciklama: LeBron James charges down the lane and posters a rim protector with a thunderous one-handed slam.
-    rakip: Taylor Hendricks
+    rakip: Lawson Lovering
     zaman: "01:50"
     katkilar:
       - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 100 }
@@ -49,7 +50,7 @@ oyunlar:
   # pay oyu 1/2
   # doğrulanmamış ad: Brandon Williams (sözlükte ve mevcut veride yok, güven düşük)
   - sira: 3
-    eylem: alley_oop
+    eylem: pas
     etiketler: [ sirt_arkasi, hizli_hucum ]
     aciklama: Brandon Williams executes a behind-the-back pass on the break to Axel Lendeborg for a two-handed dunk.
     zaman: "01:37"
@@ -86,8 +87,7 @@ oyunlar:
     aciklama: LeBron James lasers a sharp bounce pass through the lane to Dominick Barlow for the slam.
     zaman: "01:22"
     katkilar:
-      - { oyuncu: LeBron James, takim: PHI, rol: pasor, pay: 50 }
-      - { oyuncu: Dominick Barlow, takim: PHI, rol: bitiren, pay: 50 }
+      - { oyuncu: LeBron James, takim: PHI, rol: pasor, pay: 100 }
     kontrol:
       guven: dusuk
       oy: 3/3
@@ -124,7 +124,6 @@ oyunlar:
   # pay: Ingram delivers a high lob from the perimeter right on target.
   - sira: 6
     eylem: alley_oop
-    etiketler: [ tek_el ]
     aciklama: Derrick Jones Jr. elevates high into the air to flush home an alley-oop feed from Brandon Ingram.
     zaman: "00:58"
     katkilar:
@@ -160,7 +159,6 @@ oyunlar:
     eylem: ucluk
     etiketler: [ son_saniye ]
     aciklama: Tyrese Maxey creates separation with a step-back move and drills a first-quarter buzzer-beating three.
-    rakip: Olivier-Maxence Prosper
     zaman: "00:27"
     katkilar:
       - { oyuncu: Tyrese Maxey, takim: PHI, rol: bitiren, pay: 100 }
