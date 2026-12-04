@@ -1,0 +1,192 @@
+# Gemini ile üretildi: 2026-12-04T15:30:36.627Z, model gemini-3.8-flash
+
+tarih: 2026-12-03
+video: https://www.youtube.com/watch?v=cp3kPqgpXag
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: George throws a pinpoint lob towards the rim from the wing.
+  - sira: 1
+    eylem: alley_oop
+    etiketler: [ poster, tek_el ]
+    aciklama: Kyshawn George lofts an alley-oop pass to AJ Dybantsa, who rises over the defense for a rim-rattling slam.
+    zaman: "02:11"
+    katkilar:
+      - { oyuncu: Kyshawn George, takim: WAS, rol: pasor, pay: 30 }
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: George throws a pinpoint lob towards the rim from the wing."
+  # güven: orta (oy 3/3)
+  # pay diğer: 50/50 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Jovic delivers a well-timed lob from the perimeter.
+  # pay oyu 2/3
+  # ad uyarısı: "Nikola Jovic", mevcut yazım: Nikola Jokic?
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ tek_el ]
+    aciklama: Nikola Jovic lobs the pass inside to Giannis Antetokounmpo for a monstrous one-handed alley-oop finish.
+    zaman: "01:57"
+    katkilar:
+      - { oyuncu: Nikola Jovic, takim: MIA, rol: pasor, pay: 30 }
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+        - 'ad uyarısı: "Nikola Jovic", mevcut yazım: Nikola Jokic?'
+      alternatifler:
+        - "pay diğer: 50/50 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Jovic delivers a well-timed lob from the perimeter."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: blok
+    aciklama: Giannis Antetokounmpo meets Anthony Davis at the rim and swats away his dunk attempt.
+    rakip: Anthony Davis
+    zaman: "01:42"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Peyton Watson tracks down Matas Buzelis on the fast break and elevates for a rejection off the glass.
+    rakip: Matas Buzelis
+    zaman: "01:29"
+    katkilar:
+      - { oyuncu: Peyton Watson, takim: CLE, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: ucluk
+    aciklama: Klay Thompson knocks down a three-pointer to pass Ray Allen for third place on the NBA's all-time three-pointers list.
+    zaman: "01:13"
+    katkilar:
+      - { oyuncu: Klay Thompson, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Matas Buzelis hustles back in transition to swat away Donovan Mitchell's fast-break layup attempt.
+    rakip: Donovan Mitchell
+    zaman: "00:59"
+    katkilar:
+      - { oyuncu: Matas Buzelis, takim: CHI, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Merrill delivers a precise interior bounce pass to set up Allen for the finish.
+  # eylem oyu 2/3
+  - sira: 7
+    eylem: smac
+    aciklama: Sam Merrill drops a sharp bounce pass to Jarrett Allen cutting through the lane for a two-handed slam.
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: Sam Merrill, takim: CLE, rol: pasor, pay: 50 }
+      - { oyuncu: Jarrett Allen, takim: CLE, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Merrill delivers a precise interior bounce pass to set up Allen for the finish."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Bam Adebayo uses an inside-out dribble to beat Alexandre Sarr and throws down a poster dunk over him.
+    rakip: Alexandre Sarr
+    zaman: "00:29"
+    katkilar:
+      - { oyuncu: Bam Adebayo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Giannis Antetokounmpo crosses over Alexandre Sarr and drives inside for a vicious one-handed slam.
+    rakip: Alexandre Sarr
+    zaman: "00:13"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: ucluk
+    etiketler: [ son_saniye, yari_saha_ve_otesi ]
+    aciklama: Toumani Camara beats the halftime buzzer with a stunning three-quarters court heave.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Toumani Camara, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
