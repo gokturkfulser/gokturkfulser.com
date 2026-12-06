@@ -3,7 +3,8 @@
 tarih: 2026-12-04
 video: https://www.youtube.com/watch?v=Uw5_fRgg_wo
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: orta (oy 2/3)
   # diğer: Kyrie Irving + Daniel Gafford 1/3
@@ -29,9 +30,8 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 2
     eylem: smac
-    etiketler: [ tek_el, poster ]
+    etiketler: [ tek_el ]
     aciklama: LeBron James drives down the lane and throws down a ferocious one-handed poster dunk over Onyeka Okongwu.
-    rakip: Onyeka Okongwu
     zaman: "01:49"
     katkilar:
       - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 100 }
@@ -120,8 +120,8 @@ oyunlar:
     aciklama: V.J. Edgecombe lofts a fast-break alley-oop pass to LeBron James for a two-handed slam.
     zaman: "00:46"
     katkilar:
-      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: pasor, pay: 50 }
-      - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 50 }
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: pasor, pay: 30 }
+      - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 70 }
     kontrol:
       guven: orta
       oy: 3/3
