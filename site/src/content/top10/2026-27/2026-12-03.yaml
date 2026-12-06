@@ -3,7 +3,8 @@
 tarih: 2026-12-03
 video: https://www.youtube.com/watch?v=cp3kPqgpXag
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
