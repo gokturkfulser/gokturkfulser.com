@@ -3,7 +3,8 @@
 tarih: 2026-12-02
 video: https://www.youtube.com/watch?v=xhpSNlwXVMc
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -52,7 +53,7 @@ oyunlar:
     rakip: Noah Clowney
     zaman: "01:52"
     katkilar:
-      - { oyuncu: Adama Bal, takim: OKC, rol: bitiren, pay: 100 }
+      - { oyuncu: Aday Mara, takim: OKC, rol: bitiren, pay: 100 }
     kontrol:
       guven: dusuk
       oy: 1/3
@@ -73,7 +74,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster ]
     aciklama: Devin Vassell curls into the lane and hammers a one-handed poster dunk over Kelly Olynyk.
-    rakip: Kelly Olynyk
+    rakip: Jakob Poeltl
     zaman: "01:36"
     katkilar:
       - { oyuncu: Devin Vassell, takim: SAS, rol: bitiren, pay: 100 }
