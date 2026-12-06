@@ -4,7 +4,8 @@ tarih: 2026-12-05
 video: https://www.youtube.com/watch?v=nbVaDexzyv8
 tur: top5
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -63,7 +64,6 @@ oyunlar:
     eylem: orta_mesafe
     etiketler: [ son_saniye ]
     aciklama: Payton Pritchard side-steps Isaiah Joe and sinks a buzzer-beating teardrop from just inside the elbow to beat the third-quarter horn.
-    rakip: Isaiah Joe
     zaman: "00:19"
     katkilar:
       - { oyuncu: Payton Pritchard, takim: BOS, rol: bitiren, pay: 100 }
@@ -80,11 +80,9 @@ oyunlar:
   - sira: 5
     eylem: pas
     aciklama: Kevin Huerter delivers a brilliant wrap-around baseline pass around Jayson Tatum to Duncan Robinson for a corner three.
-    rakip: Jayson Tatum
     zaman: "00:04"
     katkilar:
-      - { oyuncu: Kevin Huerter, takim: DET, rol: pasor, pay: 70 }
-      - { oyuncu: Duncan Robinson, takim: DET, rol: bitiren, pay: 30 }
+      - { oyuncu: Kevin Huerter, takim: DET, rol: pasor, pay: 100 }
     kontrol:
       guven: yuksek
       oy: 3/3
