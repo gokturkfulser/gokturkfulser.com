@@ -193,6 +193,7 @@ def test_adlandir_tries_second_nearest_before_repeating():
         renk_adi.en_yakin("#165175"),
     ]
     # ikinci ad çok uzaksa tekrar (arayüz açık/koyu ekler)
-    assert renk_adi.adlandir(["#ffffff", "#ffffff"]) == ["white", "white"] or renk_adi.adlandir(
-        ["#ffffff", "#ffffff"]
-    )[0] == "white"
+    assert (
+        renk_adi.adlandir(["#ffffff", "#ffffff"]) == ["white", "white"]
+        or renk_adi.adlandir(["#ffffff", "#ffffff"])[0] == "white"
+    )
