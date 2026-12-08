@@ -157,10 +157,19 @@ def _status(
     )
 
 
+@app.get("/config")
+def public_config(response: Response) -> dict[str, bool]:
+    """Arayüzün açılışta okuduğu genel ayarlar (gizli bilgi yok)."""
+    response.headers["Cache-Control"] = "public, max-age=60"
+    return {"scrape_enabled": settings.scrape_enabled}
+
+
 @app.post("/imports/scrape", response_model=ImportStatus, status_code=202)
 def import_scrape(
     body: ScrapeRequest, request: Request, session: Session = Depends(db.get_session)
 ) -> ImportStatus:
+    if not settings.scrape_enabled:
+        raise HTTPException(503, detail={"code": "scrape_disabled"})
     limiter.check(client_ip(request))
     username = body.username.lower()
     # aynı kullanıcı+yıl için bekleyen/çalışan iş varsa onu döndür (çift tıklama)

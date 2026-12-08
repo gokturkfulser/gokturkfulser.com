@@ -53,7 +53,9 @@ class LetterboxdBudget:
         *,
         now: Callable[[], dt.datetime] = utcnow,
     ) -> None:
-        self.hourly = max(1, hourly)
+        if hourly < 1:
+            raise ValueError("hourly >= 1 olmalı (scrape'i kapatmak için scrape_enabled=false)")
+        self.hourly = hourly
         self.breaker = dt.timedelta(minutes=breaker_minutes)
         self._now = now
 

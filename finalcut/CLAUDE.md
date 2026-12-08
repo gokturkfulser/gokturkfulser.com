@@ -30,6 +30,10 @@ Türkçe karşılıkları `/tr/` önekiyle. Çözümleme `worker/rota.ts`'tedir 
 - CSP: sıkı (`default-src 'self'`, `style-src 'self'`, satır içi stil/betik yok) + `img-src`/`connect-src`'ta `https://wrapped.gokturkfulser.com`, `frame-ancestors 'none'`. Bu yüzden **`style` özniteliği kullanılmaz** (`src/dom.ts` `h()` reddeder; stil CSSOM ile ya da sınıfla).
 - Servis CORS'u (`services/wrapped`): izinli origin `https://finalcut.gokturkfulser.com` (+ yerel dev); lab origin'i kaldırıldı.
 
+## Servis ayarı ve ana sayfa
+
+Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 3 sn zaman aşımı). `scrape_enabled: false` ise kullanıcı adı sekmesi/formu hiç çizilmez, ZIP formu tek yoldur; yanıt okunamazsa ya da bozuksa güvenli varsayılan aynıdır (ZIP). ZIP sekmesinde export adımları ve `https://letterboxd.com/settings/data/` bağlantısı (yeni sekme) vardır. Servis kapalıyken `/imports/scrape` 503 `scrape_disabled` döner; metin `hata_scrape_disabled`.
+
 ## Paylaşım kartları
 
 - `src/kartlar.ts` (canvas 2D) + `src/kart-duzen.ts` (saf, testli yerleşim) + `src/paylas.ts` (arayüz). Üç 1080×1920 PNG: Özet, Mozaik+renkler, Ödüller. Yazı tipi `FontFace` + `document.fonts.ready`; posterler `crossorigin="anonymous"` (servis CORS'lu), canvas kirlenmez (`toBlob` testli). Paylaşım: `navigator.canShare({files})` varsa Web Share, yoksa `a[download]` + Blob URL.

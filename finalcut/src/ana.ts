@@ -15,6 +15,7 @@ import { ana, git, importYolu, storyYolu, type KaynakYolu } from './yollar.ts';
 import { asamaMetni, hataMetni, t } from './metinler.ts';
 
 const VARSAYILAN_YIL = 2026;
+const LETTERBOXD_EXPORT = 'https://letterboxd.com/settings/data/';
 
 export function sayfa(kok: HTMLElement, ...icerik: (Node | null)[]): void {
   kok.replaceChildren(
@@ -34,7 +35,7 @@ function apiHatasi(e: unknown): string {
 }
 
 // ---------- ana sayfa (/) ----------
-export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip'): void {
+export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAcik = true): void {
   const mesaj = h('div', { class: 'mesaj' });
 
   const adAlani = h('input', {
@@ -101,6 +102,15 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip'): void {
         h('li', null, t('zip_adim4')),
       ),
     ),
+    h(
+      'p',
+      null,
+      h(
+        'a',
+        { href: LETTERBOXD_EXPORT, target: '_blank', rel: 'noopener noreferrer' },
+        t('zip_export_link'),
+      ),
+    ),
     h('p', null, t('zip_aciklama')),
     h('label', { for: 'dosya' }, t('etiket_zip')),
     dosya,
@@ -154,26 +164,35 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip'): void {
       }
     });
   }
-  sec(sekme);
+  if (scrapeAcik) {
+    sec(sekme);
+  } else {
+    // Kullanıcı adı yolu kapalı: sekme/form hiç gösterilmez, ZIP formu tek yol olur.
+    formZip.removeAttribute('role');
+    formZip.removeAttribute('aria-labelledby');
+    formZip.hidden = false;
+  }
 
   sayfa(
     kok,
     h('h1', null, t('uygulama_adi')),
     h('p', { class: 'ozet' }, t('ana_ozet')),
-    h(
-      'div',
-      { role: 'tablist', 'aria-label': t('sekmeler_etiketi'), class: 'sekmeler' },
-      tabKullanici,
-      tabZip,
-    ),
-    formKullanici,
+    scrapeAcik
+      ? h(
+          'div',
+          { role: 'tablist', 'aria-label': t('sekmeler_etiketi'), class: 'sekmeler' },
+          tabKullanici,
+          tabZip,
+        )
+      : null,
+    scrapeAcik ? formKullanici : null,
     formZip,
     mesaj,
     h(
       'section',
       { class: 'not' },
       h('h2', null, t('not_baslik')),
-      h('p', null, t('not_kullanici')),
+      scrapeAcik ? h('p', null, t('not_kullanici')) : null,
       h('p', null, t('not_zip')),
     ),
     markaYazisi(true),

@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,6 +27,11 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173,http://127.0.0.1:8787,http://127.0.0.1:8788"
     )
 
+    # Kullanıcı adıyla scrape yolu. false: POST /imports/scrape Letterboxd'a hiç gitmeden 503
+    # `scrape_disabled` döner, bekleyen scrape işleri çalıştırılmaz (yalnızca ZIP yolu açık).
+    # Veri merkezi IP'si Letterboxd tarafından engelliyse (403) kapatılır.
+    scrape_enabled: bool = True
+
     # Letterboxd: dürüst User-Agent, tek eşzamanlı istek, istekler arası en az scrape_delay sn.
     letterboxd_base: str = "https://letterboxd.com"
     boxd_base: str = "https://boxd.it"
@@ -35,7 +41,8 @@ class Settings(BaseSettings):
     scrape_fresh_hours: float = 12
     # Letterboxd'a giden TÜM istekler (scrape, boxd.it, film sayfası) için kayan 1 saatlik üst
     # sınır; sayaç DB'de tutulur (restart sıfırlamaz). Gözlem: ~450 istek/saatte engel geldi.
-    letterboxd_hourly_budget: int = 120
+    # >= 1 olmalı: 0 "hiç istek yok" demek değildir, bunun için `scrape_enabled=false` kullan.
+    letterboxd_hourly_budget: int = Field(120, ge=1)
     # `letterboxd_blocked` sonrası bu kadar dakika Letterboxd'a hiç istek atılmaz.
     letterboxd_breaker_minutes: int = 30
     # ZIP'te boxd.it -> slug çözümü yalnızca bu yıllardaki izlemeler için (virgülle ayrık;

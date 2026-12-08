@@ -1,3 +1,5 @@
+import { ayarCoz, GUVENLI_AYAR, type ServisAyari } from './ayar.ts';
+
 // Servis istemcisi. API taban adresi build-time değişkenden gelir (VITE_WRAPPED_API).
 // Sunucu kullanıcıya metin döndürmez: hata yanıtları `detail.code`, aşamalar `stage_code`.
 export const API: string = (
@@ -267,6 +269,20 @@ async function istek<T>(yol: string, init?: RequestInit): Promise<T> {
     throw new ApiError(yanit.status, kod, ra > 0 ? ra : undefined);
   }
   return yanit.status === 204 ? (undefined as T) : ((await yanit.json()) as T);
+}
+
+/** Servis ayarları; ulaşılamazsa ya da yanıt bozuksa güvenli varsayılan (scrape kapalı). */
+export async function okuAyar(zamanAsimiMs = 3000): Promise<ServisAyari> {
+  const iptal = new AbortController();
+  const sayac = setTimeout(() => iptal.abort(), zamanAsimiMs);
+  try {
+    const yanit = await fetch(`${API}/config`, { signal: iptal.signal });
+    return yanit.ok ? ayarCoz(await yanit.json()) : GUVENLI_AYAR;
+  } catch {
+    return GUVENLI_AYAR;
+  } finally {
+    clearTimeout(sayac);
+  }
 }
 
 export const baslatScrape = (username: string, year: number) =>

@@ -26,10 +26,11 @@ const en = {
   etiket_yil: 'Year',
   dugme_ice_aktar: 'Import',
   zip_nasil: 'How do I export my Letterboxd data?',
-  zip_adim1: 'Sign in to Letterboxd on the website (not the app).',
-  zip_adim2: 'Open Settings → Data.',
+  zip_adim1: 'Sign in to Letterboxd on the website (not the app). A phone browser works too.',
+  zip_adim2: 'Open letterboxd.com → Settings → Data.',
   zip_adim3: 'Press "Export your data"; a ZIP downloads after a few seconds.',
-  zip_adim4: 'Upload that ZIP below as it is (do not unzip it). 20 MB at most.',
+  zip_adim4: 'Upload that ZIP below exactly as it is; there is no need to unzip it. 20 MB at most.',
+  zip_export_link: 'Open the Letterboxd export page (new tab)',
   zip_aciklama:
     'The ZIP holds your diary, ratings, reviews, watchlist and likes; the username is read from inside it. The ZIP file itself is not stored on the server, only the parsed data is.',
   etiket_zip: 'Export ZIP file',
@@ -89,6 +90,8 @@ const en = {
     'Letterboxd blocked the request (it may not allow automated access). Use the "Upload ZIP" tab instead: export your Letterboxd data and upload it here.',
   hata_letterboxd_rate_limited:
     'Letterboxd says it received too many requests. Try again in a while.',
+  hata_scrape_disabled:
+    'Importing by username is switched off for now. Please use the "Upload ZIP" route: export your Letterboxd data and upload the ZIP here.',
   hata_letterboxd_unavailable: 'Letterboxd is not responding right now. Try again in a while.',
   hata_zip_invalid:
     'This is not a valid Letterboxd export ZIP (profile.csv or diary.csv is missing).',
@@ -431,10 +434,11 @@ const tr: Record<Anahtar, string> = {
   etiket_yil: 'Yıl',
   dugme_ice_aktar: 'İçe aktar',
   zip_nasil: 'Letterboxd verini nasıl export edersin?',
-  zip_adim1: "Letterboxd'a web sitesinden giriş yap (uygulamadan değil).",
-  zip_adim2: 'Settings → Data sayfasını aç.',
+  zip_adim1: "Letterboxd'a web sitesinden giriş yap (uygulamadan değil). Telefondaki tarayıcıdan da olur.",
+  zip_adim2: 'letterboxd.com → Settings → Data sayfasını aç.',
   zip_adim3: '"Export your data" düğmesine bas; birkaç saniye sonra bir ZIP indirilir.',
-  zip_adim4: "İndirdiğin ZIP'i aşağıdan olduğu gibi (açmadan) yükle. En fazla 20 MB.",
+  zip_adim4: "İndirdiğin ZIP'i aşağıdan olduğu gibi yükle; açmana gerek yok. En fazla 20 MB.",
+  zip_export_link: "Letterboxd'un export sayfasını aç (yeni sekme)",
   zip_aciklama:
     "ZIP; günlüğünü, puanlarını, yorumlarını, watchlist'ini ve beğenilerini içerir; kullanıcı adı ZIP'in içinden okunur. ZIP dosyasının kendisi sunucuda saklanmaz, yalnızca ayrıştırılmış veri saklanır.",
   etiket_zip: 'Export ZIP dosyası',
@@ -492,6 +496,8 @@ const tr: Record<Anahtar, string> = {
     'Letterboxd isteği engelledi (otomatik erişime izin vermiyor olabilir). Bunun yerine "ZIP yükle" sekmesini kullan: Letterboxd verini export edip buraya yükleyebilirsin.',
   hata_letterboxd_rate_limited:
     'Letterboxd çok sık istek yapıldığını söyledi. Biraz sonra tekrar dene.',
+  hata_scrape_disabled:
+    'Kullanıcı adıyla alım şimdilik kapalı. Bunun yerine "ZIP yükle" yolunu kullan: Letterboxd verini export edip ZIP dosyasını buraya yükle.',
   hata_letterboxd_unavailable: 'Letterboxd şu an yanıt vermiyor. Biraz sonra tekrar dene.',
   hata_zip_invalid:
     "Bu dosya geçerli bir Letterboxd export ZIP'i değil (profile.csv ya da diary.csv eksik).",

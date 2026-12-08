@@ -232,7 +232,10 @@ ENVIRONMENT=production
 LOG_LEVEL=INFO
 TMDB_API_KEY=<TMDB v3 anahtarınız>
 CORS_ORIGINS=https://finalcut.gokturkfulser.com
+SCRAPE_ENABLED=false
 ```
+
+`SCRAPE_ENABLED=false` kullanıcı adıyla scrape yolunu kapatır (8. adımda VPS IP'si engelliyse zorunlu): `POST /imports/scrape` Letterboxd'a hiç gitmeden 503 `scrape_disabled` döner, `GET /config` arayüze `{"scrape_enabled": false}` söyler ve arayüz yalnızca ZIP yükleme formunu gösterir.
 
 `CORS_ORIGINS` verilmezse varsayılan zaten finalcut origin'ini ve yerel geliştirme origin'lerini içerir; üretimde yalnızca finalcut'a daraltmak için yazılır.
 
@@ -268,7 +271,7 @@ docker exec gokturkfulser-wrapped-wrapped-1 python -c "import httpx;r=httpx.get(
 | --- | --- | --- |
 | `200 False` | Erişim var | Bir şey yapmayın; saatlik bütçe (120) ve 30 dk devre kesici korur |
 | `200 True` | Cloudflare challenge sayfası (fiilen engel) | 403 gibi davranın |
-| `403 …` | Veri merkezi IP'si engelli | Scrape bu sunucuda çalışmaz: **ZIP birincil yol**. Servis scrape'i `letterboxd_blocked` olarak işler ve 30 dk devre kesici açar; kullanıcı adı yolunda "engellendi" görünür. `SCRAPE_ENABLED` bayrağı Faz 5'te gelecek; o zamana kadar duyuruda ZIP yolunu öne çıkarın |
+| `403 …` | Veri merkezi IP'si engelli | Scrape bu sunucuda çalışmaz: **ZIP birincil yol**. Servis scrape'i `letterboxd_blocked` olarak işler ve 30 dk devre kesici açar; kullanıcı adı yolunda "engellendi" görünür. `apps/wrapped/.env` içinde `SCRAPE_ENABLED=false` olmalı; arayüz kullanıcı adı sekmesini gizler ve yalnızca ZIP formunu gösterir |
 | `429 …` | Hız sınırı | Birkaç dakika bekleyip bir kez daha deneyin; sürerse 403 gibi |
 | bağlantı hatası/zaman aşımı | Giden ağ sorunu | `curl -sI https://letterboxd.com` ile sunucudan deneyin; Docker MTU kontrolü (aşağıdaki not) |
 

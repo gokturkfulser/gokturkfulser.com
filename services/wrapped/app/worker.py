@@ -157,6 +157,14 @@ class Worker:
                 .where(Import.status == "pending")
                 .order_by(Import.created_at, Import.id)
             ):
+                if job.kind == "scrape" and not self.settings.scrape_enabled:
+                    # Scrape kapalı: Letterboxd'a hiç gidilmez; iş bekleyip kullanıcıyı sonsuza dek
+                    # oyalamasın diye hemen `scrape_disabled` ile sonlandırılır.
+                    job.status = "failed"
+                    job.stage_code = "failed"
+                    job.error_code = "scrape_disabled"
+                    job.finished_at = utcnow()
+                    continue
                 if self.budget.can_start(s, job):
                     return job.id
             return None

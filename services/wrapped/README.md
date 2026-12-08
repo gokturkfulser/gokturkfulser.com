@@ -36,6 +36,10 @@ sonraki fazın işidir. Arayüz: `finalcut/` (Final Cut; gerçek yollar `/`, `/i
   arasında birleştirme/öncelik yoktur.
 - Başarısız ZIP importunun snapshot'ı silinir (import kaydı hata için kalır).
 
+### Scrape'i kapatma (`SCRAPE_ENABLED`)
+
+`SCRAPE_ENABLED=false` (varsayılan `true`): `POST /imports/scrape` Letterboxd'a ve hız sınırına hiç dokunmadan 503 `{"detail": {"code": "scrape_disabled"}}` döner; bekleyen scrape işleri worker tarafından çalıştırılmaz, `failed`/`scrape_disabled` olarak sonlandırılır; ZIP yolu etkilenmez. `GET /config` → `{"scrape_enabled": bool}` (arayüz açılışta okur; okunamazsa arayüz ZIP'i varsayılan yapar). `LETTERBOXD_HOURLY_BUDGET` en az 1 olmalıdır (0 geçersizdir, açılışta hata verir): bütçe "hiç istek yok" anlamına gelmez, bunun için bu bayrak kullanılır.
+
 ### Letterboxd istek bütçesi, tazelik, devre kesici (`app/budget.py`)
 
 - **Tazelik**: aynı kullanıcı+yıl için son `SCRAPE_FRESH_HOURS` (varsayılan 12) içinde başarılı scrape varsa
