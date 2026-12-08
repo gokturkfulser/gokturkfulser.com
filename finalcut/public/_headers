@@ -1,7 +1,7 @@
 # Statik dosyalar (Worker'a uğramayanlar: /assets/*, yazı tipleri, favicon, 404.html). Sayfa yolları Worker'dan geçer ve
 # aynı başlıkları worker/basliklar.ts ile yazar; CSP dizesi ikisinde de aynı olmalı (worker/basliklar.test.ts doğrular).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://wrapped.gokturkfulser.com; font-src 'self'; connect-src 'self' https://wrapped.gokturkfulser.com; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https://wrapped.gokturkfulser.com; font-src 'self'; connect-src 'self' https://wrapped.gokturkfulser.com https://cloudflareinsights.com; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
 

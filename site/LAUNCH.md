@@ -36,7 +36,7 @@ Her madde işaretlenmeden `gokturkfulser.com` custom domain'i bağlanmaz. Sıray
 - [ ] Ana sayfa, bir yazı, `/search/` ve `/tr/arama/` ve (varsa) oyunlu proje sayfasında tarayıcı konsolunda **CSP ihlali yok** (DevTools → Console, "Content Security Policy" araması).
 - [ ] `curl.exe -sI https://gokturkfulser.com/` yanıtında `content-security-policy: frame-ancestors 'none'`, `referrer-policy`, `permissions-policy`, `x-content-type-options` var.
 - [ ] Lighthouse (CI'da veya PageSpeed Insights): ana sayfa ve bir yazıda performans ve erişilebilirlik ≥ 95 (hedef 100).
-- [ ] Yazı sayfalarında `ld+json` dışında `<script>` yok; `CF_ANALYTICS_TOKEN` tanımlıysa tek harici script (beacon) bilinçli bir istisna.
+- [ ] Yazı sayfalarında `ld+json` dışında `<script>` yok; Cloudflare'in otomatik eklediği Web Analytics beacon'ı tek harici script olarak bilinçli bir istisnadır; `CF_ANALYTICS_TOKEN` boş olmalı.
 
 ## Yayın
 

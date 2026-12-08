@@ -24,4 +24,4 @@
 # kelime-avi: kendi başına yeterli olduğu için sıkı CSP (frame-ancestors yukarıdaki kuraldan gelir;
 # iki CSP header'ı birlikte uygulanır, kesişim geçerlidir).
 /kelime-avi/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; object-src 'none'; form-action 'none'

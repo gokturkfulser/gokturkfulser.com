@@ -26,7 +26,17 @@ fi
 local_volume="$(grep -E '^RESTIC_LOCAL_VOLUME=' "$env_file" | head -n1 | cut -d= -f2- | tr -d '"'"'"' \r' || true)"
 
 target="$(mktemp -d "${TMPDIR:-/tmp}/restore-test.XXXXXX")"
-trap 'rm -rf "$target"' EXIT
+# restic çıkardığı dosyaları root olarak yazar; deploy kullanıcısı silemez. Temizlik bu yüzden bir
+# konteyner içinden yapılır (sudo gerekmez); hata/çıkış durumunda da çalışır.
+cleanup() {
+  local t="$target"
+  if command -v cygpath >/dev/null 2>&1; then
+    t="$(cygpath -m "$target")"
+  fi
+  docker run --rm --entrypoint rm -v "$t:/t" "$restic_image" -rf /t/volumes >/dev/null 2>&1 || true
+  rm -rf "$target" 2>/dev/null || true
+}
+trap cleanup EXIT
 mount_target="$target"
 if command -v cygpath >/dev/null 2>&1; then
   mount_target="$(cygpath -m "$target")"
@@ -42,14 +52,14 @@ docker run "${args[@]}" -v "$mount_target:/restore" "$restic_image" \
   restore "$snapshot" --tag volumes --include "/volumes/$volume/$file" --target /restore
 found="$target/volumes/$volume/$file"
 [[ -s "$found" ]] || { echo "HATA: dosya yedekte yok ya da boş: $file" >&2; exit 1; }
-echo "Çıkarıldı: $(wc -c <"$found") bayt"
+echo "Çıkarıldı: $(stat -c %s "$found") bayt"
 
 if [[ "$file" == *.sqlite || "$file" == *.db ]]; then
   docker run --rm -i -v "$mount_target/volumes/$volume:/r:ro" "$python_image" python -I - "$file" <<'PY'
 import sqlite3
 import sys
 
-c = sqlite3.connect("file:/r/" + sys.argv[1] + "?mode=ro", uri=True)
+c = sqlite3.connect("file:/r/" + sys.argv[1] + "?mode=ro&immutable=1", uri=True)
 print("integrity_check:", c.execute("PRAGMA integrity_check").fetchone()[0])
 tablolar = c.execute("select name from sqlite_master where type='table' order by 1").fetchall()
 for (t,) in tablolar:

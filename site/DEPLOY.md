@@ -60,11 +60,11 @@ Değişkenler **Settings → Build → Variables and secrets** bölümüne giril
 | Ad | Değer | Zorunlu mu |
 | --- | --- | --- |
 | `NODE_VERSION` | `24.21.0` | Hayır. Node sürümü kökteki `.nvmrc`'den okunur (kök CLAUDE.md "Sürümler"); yine de eklemek istenirse tek kaynak ile aynı değer. |
-| `CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics site token'ı | İsteğe bağlı. Tanımlıysa her sayfaya beacon eklenir; tanımsızsa hiç eklenmez. |
+| `CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics site token'ı | **Artık gerekmez; boş bırakın.** Analitik Cloudflare'in "Automatic setup"ıyla (kenarda otomatik enjeksiyon) çalışır; token doluysa beacon iki kez eklenir ve ziyaretler çift sayılır. Mekanizmanın kaldırılması önerilir (aşağıya bakın). |
 | `LETTERBOXD_RSS` | `https://letterboxd.com/<kullanici>/rss/` | İsteğe bağlı. Tanımsızsa ana sayfadaki "Son izlediklerim" şeridi çizilmez. |
 | `TMDB_API_KEY` | TMDB v4 "API Read Access Token" (ya da v3 anahtarı) | İsteğe bağlı. Şeridin afişlerini her build'de TMDB'den indirir. **Secret** olarak girin (Type: Secret). Yoksa ya da TMDB'ye ulaşılamazsa build yine başarılı olur, şerit afişsiz (yalnızca metin) çizilir. |
 
-`CF_ANALYTICS_TOKEN` nasıl alınır: dash → **Analytics & Logs → Web Analytics → Add a site** → hostname `gokturkfulser.com`; verilen snippet'teki `"token"` değeri. Çift sayımı önlemek için bu sayfa kendi script'imizi gömdüğünden, aynı site için otomatik (edge) enjeksiyon açıksa kapalı tutun.
+`CF_ANALYTICS_TOKEN` nasıl alınır: dash → **Analytics & Logs → Web Analytics → Add a site** → hostname `gokturkfulser.com`; verilen snippet'teki `"token"` değeri. **Güncel durum:** Web Analytics "Automatic setup" ile açıktır (dash → Analytics & Logs → Web Analytics → site → Automatic setup); token'a gerek yoktur. CSP bu yüzden `static.cloudflareinsights.com` (script) ve `cloudflareinsights.com` (connect) adreslerine izin verir; satır içi betik gerekmez. Elle gömme kodu (`Base.astro`, `astro:env` alanı, `.env.example`) kaldırılabilir; çift sayım riski taşıdığı için kaldırılması önerilir.
 
 **`SHOW_DRAFTS` tanımlamayın.** Preview'da `true` olması isteniyordu; Cloudflare dokümanı production ve preview build değişkenlerinin ayrı ayrı girilebildiğini belirtmiyor (Worker Previews ayarları yalnızca çalışma zamanını kapsıyor). Bu yüzden değer daldan türetilir (bkz. bölüm 2). Dashboard'da preview için ayrı build değişkeni alanı görürseniz oraya `SHOW_DRAFTS=true` eklemek de zararsızdır, `build:workers` zaten aynı sonucu verir.
 

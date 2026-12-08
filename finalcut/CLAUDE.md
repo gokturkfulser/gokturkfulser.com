@@ -27,7 +27,7 @@ Türkçe karşılıkları `/tr/` önekiyle. Çözümleme `worker/rota.ts`'tedir 
 
 - `index.ts`: sayfa yollarında ASSETS'ten HTML alır, `HTMLRewriter` ile `<head>`'e `og:title/description/image/url`, `twitter:card` enjekte eder (yalnızca URL'den; dil yoldan), başlıkları yazar. Kökte genel OG; `/u` ve `/z`'de `og:image` = servisin `/og/...png` ucu (`/tr/` → `?dil=tr`).
 - `basliklar.ts`: `CSP` ve güvenlik başlıkları. **`_headers` Worker yanıtlarına uygulanmaz**, bu yüzden Worker kendi yazar; CSP dizesi `public/_headers`'ta da vardır, ikisinin eşitliğini `basliklar.test.ts` doğrular.
-- CSP: sıkı (`default-src 'self'`, `style-src 'self'`, satır içi stil/betik yok) + `img-src`/`connect-src`'ta `https://wrapped.gokturkfulser.com`, `frame-ancestors 'none'`. Bu yüzden **`style` özniteliği kullanılmaz** (`src/dom.ts` `h()` reddeder; stil CSSOM ile ya da sınıfla).
+- CSP: sıkı (`default-src 'self'`, `style-src 'self'`, satır içi stil/betik yok) + `img-src`/`connect-src`'ta `https://wrapped.gokturkfulser.com`, `frame-ancestors 'none'`. Cloudflare Web Analytics ("Automatic setup", beacon'ı Cloudflare ekler) için bilerek yalnızca `script-src` `https://static.cloudflareinsights.com` ve `connect-src` `https://cloudflareinsights.com` eklendi (beacon harici betiktir, `unsafe-inline` yok); `basliklar.test.ts` başka harici adres olmadığını doğrular. Ana sayfadaki "Your data" bölümü ölçümü tek satırla belirtir (`lp_veri_olcum`). Bu yüzden **`style` özniteliği kullanılmaz** (`src/dom.ts` `h()` reddeder; stil CSSOM ile ya da sınıfla).
 - Servis CORS'u (`services/wrapped`): izinli origin `https://finalcut.gokturkfulser.com` (+ yerel dev); lab origin'i kaldırıldı.
 
 ## Telefonda export rehberi ve `/export`

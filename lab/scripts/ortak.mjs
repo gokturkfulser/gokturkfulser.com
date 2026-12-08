@@ -10,7 +10,7 @@ export const SLUG_DESENI = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** Yeni app'lerin başlangıç CSP'si (sıkı). App'e özel ihtiyaçlar lab/public/_headers'ta elle gevşetilir. */
 export const SIKI_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; " +
+  "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; " +
   "base-uri 'self'; object-src 'none'; form-action 'none'";
 
 /** pnpm'i verilen argümanlarla çalıştırır; `shell` Windows'ta pnpm.cmd'yi bulmak içindir. */
