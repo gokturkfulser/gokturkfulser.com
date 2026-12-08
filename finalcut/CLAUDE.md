@@ -34,6 +34,19 @@ Türkçe karşılıkları `/tr/` önekiyle. Çözümleme `worker/rota.ts`'tedir 
 
 Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 3 sn zaman aşımı). `scrape_enabled: false` ise kullanıcı adı sekmesi/formu hiç çizilmez, ZIP formu tek yoldur; yanıt okunamazsa ya da bozuksa güvenli varsayılan aynıdır (ZIP). ZIP sekmesinde export adımları ve `https://letterboxd.com/settings/data/` bağlantısı (yeni sekme) vardır. Servis kapalıyken `/imports/scrape` 503 `scrape_disabled` döner; metin `hata_scrape_disabled`.
 
+## Görsel dil ("Your Colours", Faz 6)
+
+- **Yazı tipi:** Bricolage Grotesque (OFL, değişken opsz+wght, `@fontsource-variable/bricolage-grotesque`, latin + latin-ext). Cormorant/Hanken arayüzden çıktı; yalnızca paylaşım kartı canvas'ı (`kartlar.ts`) hâlâ kullanır (kartlar bu turda değişmedi).
+- **Ölçek (390 px):** dev sayı 180px/800, ls −0.06em, lh .85; başlık sözcüğü 76px/800; slayt başlığı 34–44px; giriş cümlesi 18px/600; gövde 15–17px; en küçük 13px. Boyutlar container-query birimleriyle (`cqw`/`cqh`; `.kart-9-16` `container-type:size`).
+- **Açılış:** krem `#f6f3ec`, mürekkep `#141210`, ikincil `#4a453d`, hap düğme, 5 renkli yavaş kayan bant (reduced-motion'da sabit).
+- **Tema (`src/tema.ts`, saf, testli):** story slaytının zemini kullanıcının `yilin_paleti` renklerinden biri; ön plan paletteki en yüksek kontrastlı renk. Kontrast: küçük metin ≥ 4.5:1, ≥ 24 px metin ≥ 3:1; olmazsa HSL açıklığı kaydırılır, olmazsa `#f6f3ec`/`#141210`. Kullanıcı zemin havuzu `zeminHavuzu`: her palet rengi + aynı tonun açık (L .80) ve koyu (L .22) türevleri; ardışık slaytlar aynı/yakın zemini almaz, aynı zemin en az 4 slayt arayla (16 slaytta ≥ 8 farklı zemin; testli). Sabit setler: **night** (`#14181c` / `#fff` / `#99aabb` / `#40bcf4`; 2. varyant `#1d262f`, vurgu `#00e054`, ardışık night slaytlar ayrışsın diye), **velvet** (`#1d0f12` ya da `#7a1f2b` / `#f5e6d3` / `#e8b04a`), **riso** (`#ff5c8a` ya da `#2f4bdb`; pembe varyantta vurgu sarı `#ffd23f` 3:1'i geçmediği için `#1b1b3a`). Renkler CSS değişkeni (`--zemin --on --ikincil --vurgu`), CSSOM ile yazılır.
+- **Takvim serisi:** en uzun serinin günleri vurgu renginde, hafif büyük hücrelerle (`.seri-hucre`) işaretlenir; çizgi yok. **Kapanış:** başlık, özet, "Share your year" (segment kontrol: Summary/Posters/Awards, büyük önizleme, tek Share düğmesi, altta Start over / See the raw data bağlantıları). **404:** `public/yok.css` açılış renkleri (yazı tipi hash'li olduğundan sistem yazı tipi yığını). Favoriler `FAVORI_MIN_PUAN = 3.5` (servis).
+- **Renk adı:** aynı ada düşen paletteki renkler "açık/koyu" ile ayrılır (`paletAdlari`). Sunucu anahtar döner (51 anahtar, `rust`, `straw`, `harbour`…), arayüz `metinler.ts` → `RENK_ADLARI` ile çevirir.
+- **Slayt sırası (16):** kapak, renkler, süre, takvim, en yoğun hafta, maraton, mevsimsellik, sinema yaşı, kısa filmler, obscurity (riso), hot take (riso), ülkeler (night), kişiler+ağ (night), favoriler, ödüller (velvet), jenerik+kapanış (velvet). Verisi olmayan slayt atlanır. Slayt tanımları `slaytlar.ts` `TANIMLAR`; sahneler `sahne-*.ts`.
+- **Hareket (`hareket.ts`):** DOM her zaman SON hâlde; WAAPI ona doğru oynar (`fill:'backwards'`). `Oynatici`: `baslat/oyna/bekle/ilerleme/sayac/girisSirali/son/calisiyor/bitir/iptal`. İlk dokunuş animasyonu bitirir, ikincisi ilerler (`ileri()`); ödül zarfı `dokun` ile her dokunuşta bir sonraki ödülü açar. `prefers-reduced-motion`'da sahne hiç başlamaz. Yalnızca transform/opacity (+ rAF sayaçları); `style` özniteliği yok. Sekme gizlenince durur; düşük donanımda (`hardwareConcurrency ≤ 4` ya da ilk kare > 32 ms) sadeleşir. Süreler 1,2–3 sn, poster avı en çok 6 sn. `await o.oyna/bekle` sonucu kontrol edilir (false → dön).
+- **Spektrum:** poster baskın renkleri tonda sıralı dikey şeritler (griler sona), kenardan kenara, 250 px (`--bant: min(250px, 34cqh)`).
+- **İçe aktarma:** ZIP yolunda Letterboxd'a istek yok (`ZIP_LETTERBOXD_RESOLVE=false`); istenen yıl önce (`ready_year`, `background_progress`); hikâye `ready_year` ile açılabilir. Arka plan ilerlemesini story'de izleme yok (yalnızca içe aktarma ekranında).
+
 ## Paylaşım kartları
 
 - `src/kartlar.ts` (canvas 2D) + `src/kart-duzen.ts` (saf, testli yerleşim) + `src/paylas.ts` (arayüz). Üç 1080×1920 PNG: Özet, Mozaik+renkler, Ödüller. Yazı tipi `FontFace` + `document.fonts.ready`; posterler `crossorigin="anonymous"` (servis CORS'lu), canvas kirlenmez (`toBlob` testli). Paylaşım: `navigator.canShare({files})` varsa Web Share, yoksa `a[download]` + Blob URL.
@@ -43,7 +56,7 @@ Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 
 
 ```powershell
 pnpm finalcut:dev        # vite dev (servis için VITE_ ayarları .env'de)
-pnpm finalcut:test       # node --test: src/*.test.ts worker/*.test.ts
+pnpm finalcut:test       # node --experimental-transform-types --test: src/*.test.ts worker/*.test.ts (DOM'lu testler linkedom ile)
 pnpm finalcut:build      # test + tsc + vite build -> finalcut/dist
 pnpm --filter finalcut exec wrangler dev                       # production build'i Worker ile (8787)
 pnpm --filter finalcut exec wrangler deploy --dry-run

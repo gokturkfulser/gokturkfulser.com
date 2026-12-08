@@ -13,7 +13,8 @@ import logging
 
 from app.domain import FilmCache, FilmRef, ImportError_, ProgressFn, SourceResult
 from app.letterboxd import LetterboxdClient, parse_diary_page
-from app.tmdb import MIN_SEARCH_CONFIDENCE, TmdbClient
+from app.matching import search_match
+from app.tmdb import TmdbClient
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +31,10 @@ class ScrapeSource:
         client: LetterboxdClient,
         cache: FilmCache,
         tmdb: TmdbClient,
+        *,
+        concurrency: int = 1,
     ) -> None:
+        self._concurrency = concurrency
         self.username = username.lower()
         self.year = year
         self._client = client
@@ -83,17 +87,13 @@ class ScrapeSource:
                 st["title_year_cache"] += 1
                 continue
             todo.append(ref)
-        for i, ref in enumerate(todo, 1):
-            progress(65 + 20 * i // max(len(todo), 1), "tmdb_match", i, len(todo))
-            found = self._tmdb.search(ref.title, ref.year) if self._tmdb.enabled else None
-            if found and found.score >= MIN_SEARCH_CONFIDENCE:
-                ref.tmdb_id, ref.tmdb_type = found.id, "movie"
-                ref.tmdb_match, ref.tmdb_match_confidence = "search", found.score
-                st["tmdb_search"] += 1
-            else:
-                if found:
-                    ref.candidate = (found.id, found.title, found.year, found.score)
-                st["unmatched"] += 1
+        st["tmdb_search"] = search_match(
+            todo,
+            self._tmdb,
+            self._concurrency,
+            lambda i, n: progress(65 + 20 * i // max(n, 1), "tmdb_match", i, n),
+        )
+        st["unmatched"] = sum(1 for r in todo if not r.tmdb_id)
         # aynı slug'lı diğer diary satırları (rewatch) aynı bilgiyi paylaşsın
         for d in result.diary:
             src = unique[d.film.slug]

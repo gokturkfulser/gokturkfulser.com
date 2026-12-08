@@ -121,14 +121,31 @@ const HX = 9; // gün hücresi adımı (yatay)
 const HY = 7.5; // gün hücresi adımı (dikey): 6 hafta satırı sığsın
 const AY_G = 7 * HX; // bir ayın genişliği
 const BOSLUK_X = 10;
-const AY_Y = 12 + 11 + 6 * HY + 6; // ad + gün harfleri + 6 hafta + boşluk
+const AY_Y = 12 + 6 * HY + 6; // ad + 6 hafta + boşluk (gün harfleri yok: 13 px altına inen etiket kalmasın)
+const HUCRE_Y0 = 14;
 export const ISI_G = 3 * AY_G + 2 * BOSLUK_X;
 export const ISI_Y = 4 * AY_Y - 6;
 
-/** Film sayısı -> renk sınıfı: 0 / 1 / 2 / 3+ film. */
-const isiSinifi = (n: number): string => (n <= 0 ? 'h0' : n === 1 ? 'h2' : n === 2 ? 'h3' : 'h4');
+/** Film sayısı -> renk sınıfı: 1 / 2 / 3+ film (boş günler taban hücrede). */
+const isiSinifi = (n: number): string => (n === 1 ? 'ha2' : n === 2 ? 'ha3' : 'ha4');
 
-/** counts[i] = yılın i. günündeki film sayısı (0 = 1 Ocak). */
+const GUN_MS = 86400000;
+const ayKonum = (ay: number): { x0: number; y0: number } => ({ x0: (ay % 3) * (AY_G + BOSLUK_X), y0: Math.floor(ay / 3) * AY_Y });
+
+/** Yılın idx. gününün hücre merkezi (viewBox birimi) ve ayı: seri çizgisi ve gün sayacı için. */
+export function hucreMerkezi(yil: number, idx: number): { x: number; y: number; ay: number } {
+  const d = new Date(Date.UTC(yil, 0, 1) + idx * GUN_MS);
+  const ay = d.getUTCMonth();
+  const kayma = (new Date(Date.UTC(yil, ay, 1)).getUTCDay() + 6) % 7;
+  const k = kayma + d.getUTCDate() - 1;
+  const { x0, y0 } = ayKonum(ay);
+  return { x: x0 + (k % 7) * HX + (HX - 1.4) / 2, y: y0 + HUCRE_Y0 + Math.floor(k / 7) * HY + (HY - 1.2) / 2, ay };
+}
+
+/**
+ * counts[i] = yılın i. günündeki film sayısı (0 = 1 Ocak). Her gün için taban hücre (.h0); film olan günlerde
+ * üstte ayrıca `.ha*` hücresi (data-gun = gün sırası): animasyon yalnızca bunların opacity'sini oynar.
+ */
 export function isiHaritasi(yil: number, counts: number[], etiket: string): SVGElement {
   const kok = s('svg', {
     class: 'grafik isi',
@@ -139,27 +156,21 @@ export function isiHaritasi(yil: number, counts: number[], etiket: string): SVGE
   });
   const ocak1 = Date.UTC(yil, 0, 1);
   for (let ay = 0; ay < 12; ay++) {
-    const x0 = (ay % 3) * (AY_G + BOSLUK_X);
-    const y0 = Math.floor(ay / 3) * AY_Y;
-    kok.append(s('text', { class: 't-ay', x: x0, y: y0 + 10 }, ayAdi(ay + 1)));
-    for (let g = 0; g < 7; g++) {
-      kok.append(s('text', { class: 't-gun', x: x0 + g * HX + 3.5, y: y0 + 22, 'text-anchor': 'middle' }, buyuk(gunHarfi(g))));
-    }
+    const { x0, y0 } = ayKonum(ay);
+    const grup = s('g', { class: 'ay', 'data-ay': ay });
+    grup.append(s('text', { class: 't-ay', x: x0, y: y0 + 10 }, ayAdi(ay + 1)));
     const kayma = (new Date(Date.UTC(yil, ay, 1)).getUTCDay() + 6) % 7; // Pzt = 0
+    const aktif = s('g', { class: 'aktif' });
     for (let gun = 1; gun <= ayGun(yil, ay); gun++) {
       const k = kayma + gun - 1;
-      const idx = Math.round((Date.UTC(yil, ay, gun) - ocak1) / 86400000);
-      kok.append(
-        s('rect', {
-          class: isiSinifi(counts[idx] ?? 0),
-          x: x0 + (k % 7) * HX,
-          y: y0 + 25 + Math.floor(k / 7) * HY,
-          width: HX - 1.4,
-          height: HY - 1.2,
-          rx: 1,
-        }),
-      );
+      const idx = Math.round((Date.UTC(yil, ay, gun) - ocak1) / GUN_MS);
+      const kare = { x: x0 + (k % 7) * HX, y: y0 + HUCRE_Y0 + Math.floor(k / 7) * HY, width: HX - 1.4, height: HY - 1.2, rx: 1 };
+      grup.append(s('rect', { class: 'h0', ...kare }));
+      const n = counts[idx] ?? 0;
+      if (n > 0) aktif.append(s('rect', { class: isiSinifi(n), 'data-gun': idx, ...kare }));
     }
+    grup.append(aktif);
+    kok.append(grup);
   }
   return kok;
 }

@@ -1,5 +1,7 @@
 // Ana sayfa (/) ve içe aktarma ilerlemesi (/import/<id>). Tüm metin metinler.ts'ten.
 import { atifBlogu, markaYazisi } from './atif.ts';
+import { renkKutusu } from './slayt.ts';
+import { ORNEK_PALET } from './tema.ts';
 import {
   ApiError,
   baslatScrape,
@@ -35,96 +37,28 @@ function apiHatasi(e: unknown): string {
 }
 
 // ---------- ana sayfa (/) ----------
+// Açılış: üstte 5 renk bandı (yavaşça kayar), "Final Cut · yıl", başlık, açıklama, siyah pill buton (dosya seçici),
+// export adımı + bağlantısı, en altta bağlantısızlık notu. Sayfanın her yerine ZIP bırakılabilir.
+let birakIptal: AbortController | null = null;
+
+function zipMi(f: File): boolean {
+  return /\.zip$/i.test(f.name) || f.type === 'application/zip' || f.type === 'application/x-zip-compressed';
+}
+
 export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAcik = true): void {
-  const mesaj = h('div', { class: 'mesaj' });
+  const mesaj = h('div', { class: 'mesaj', role: 'status', 'aria-live': 'polite' });
 
-  const adAlani = h('input', {
-    id: 'ad',
-    name: 'ad',
-    type: 'text',
-    required: '',
-    autocomplete: 'off',
-    autocapitalize: 'off',
-    spellcheck: 'false',
-    pattern: '[A-Za-z0-9_]{2,32}',
-    placeholder: t('yer_tutucu_kullanici'),
-  });
-  const yilAlani = h('input', {
-    id: 'yil',
-    name: 'yil',
-    type: 'number',
-    required: '',
-    min: '1990',
-    max: '2100',
-    value: String(VARSAYILAN_YIL),
-  });
-  const formKullanici = h(
-    'form',
-    { id: 'panel-kullanici', role: 'tabpanel', 'aria-labelledby': 'sekme-kullanici' },
-    h('p', null, t('kullanici_giris')),
-    h('label', { for: 'ad' }, t('etiket_kullanici')),
-    adAlani,
-    h('label', { for: 'yil' }, t('etiket_yil')),
-    yilAlani,
-    h('button', { type: 'submit' }, t('dugme_ice_aktar')),
-  );
-  formKullanici.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
+  async function zipYukle(f: File): Promise<void> {
     mesaj.replaceChildren();
-    try {
-      const is = await baslatScrape(adAlani.value.trim(), Number(yilAlani.value));
-      git(importYolu(is.id));
-    } catch (e) {
-      mesaj.replaceChildren(hataKutusu(apiHatasi(e)));
+    if (!zipMi(f)) {
+      mesaj.replaceChildren(hataKutusu(t('lp_zip_degil')));
+      return;
     }
-  });
-
-  const dosya = h('input', {
-    id: 'dosya',
-    name: 'dosya',
-    type: 'file',
-    accept: '.zip,application/zip',
-    required: '',
-  });
-  const formZip = h(
-    'form',
-    { id: 'panel-zip', role: 'tabpanel', 'aria-labelledby': 'sekme-zip' },
-    h(
-      'details',
-      { open: '' },
-      h('summary', null, t('zip_nasil')),
-      h(
-        'ol',
-        null,
-        h('li', null, t('zip_adim1')),
-        h('li', null, t('zip_adim2')),
-        h('li', null, t('zip_adim3')),
-        h('li', null, t('zip_adim4')),
-      ),
-    ),
-    h(
-      'p',
-      null,
-      h(
-        'a',
-        { href: LETTERBOXD_EXPORT, target: '_blank', rel: 'noopener noreferrer' },
-        t('zip_export_link'),
-      ),
-    ),
-    h('p', null, t('zip_aciklama')),
-    h('label', { for: 'dosya' }, t('etiket_zip')),
-    dosya,
-    h('button', { type: 'submit' }, t('dugme_yukle')),
-  );
-  formZip.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    mesaj.replaceChildren();
-    const f = dosya.files?.[0];
-    if (!f) return;
     if (f.size > 20 * 1024 * 1024) {
       mesaj.replaceChildren(hataKutusu(t('zip_cok_buyuk')));
       return;
     }
+    mesaj.replaceChildren(h('p', { class: 'lp-bilgi' }, t('lp_yukleniyor')));
     try {
       const olusan = await yukleZip(f);
       if (olusan.snapshot_id) tokenKaydet(olusan.snapshot_id, olusan.owner_token);
@@ -132,71 +66,101 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
     } catch (e) {
       mesaj.replaceChildren(hataKutusu(apiHatasi(e)));
     }
-  });
+  }
 
-  const tabKullanici = h(
-    'button',
-    { type: 'button', role: 'tab', id: 'sekme-kullanici', 'aria-controls': 'panel-kullanici' },
-    t('sekme_kullanici'),
+  const dosya = h('input', { id: 'dosya', name: 'dosya', type: 'file', accept: '.zip,application/zip', class: 'lp-dosya' });
+  dosya.addEventListener('change', () => {
+    const f = dosya.files?.[0];
+    if (f) void zipYukle(f);
+    dosya.value = '';
+  });
+  const buton = h('label', { class: 'lp-buton', for: 'dosya' }, t('lp_buton'));
+
+  // sayfanın her yerine bırakma (yalnızca bu sayfada)
+  birakIptal?.abort();
+  birakIptal = new AbortController();
+  const sinyal = birakIptal.signal;
+  const birakKatman = h('div', { class: 'lp-birak', 'aria-hidden': 'true' }, h('p', null, t('lp_birak_aktif')));
+  let sayac = 0;
+  const dosyaVar = (ev: DragEvent): boolean => !!ev.dataTransfer && [...ev.dataTransfer.types].includes('Files');
+  window.addEventListener('dragenter', (ev) => { if (dosyaVar(ev)) { sayac += 1; birakKatman.classList.add('acik'); } }, { signal: sinyal });
+  window.addEventListener('dragleave', (ev) => { if (dosyaVar(ev)) { sayac = Math.max(0, sayac - 1); if (sayac === 0) birakKatman.classList.remove('acik'); } }, { signal: sinyal });
+  window.addEventListener('dragover', (ev) => { if (dosyaVar(ev)) ev.preventDefault(); }, { signal: sinyal });
+  window.addEventListener(
+    'drop',
+    (ev) => {
+      if (!dosyaVar(ev)) return;
+      ev.preventDefault();
+      sayac = 0;
+      birakKatman.classList.remove('acik');
+      const f = ev.dataTransfer?.files?.[0];
+      if (f) void zipYukle(f);
+    },
+    { signal: sinyal },
   );
-  const tabZip = h(
-    'button',
-    { type: 'button', role: 'tab', id: 'sekme-zip', 'aria-controls': 'panel-zip' },
-    t('sekme_zip'),
-  );
-  const sec = (s: 'kullanici' | 'zip') => {
-    const k = s === 'kullanici';
-    tabKullanici.setAttribute('aria-selected', String(k));
-    tabZip.setAttribute('aria-selected', String(!k));
-    tabKullanici.tabIndex = k ? 0 : -1;
-    tabZip.tabIndex = k ? -1 : 0;
-    formKullanici.hidden = !k;
-    formZip.hidden = k;
-  };
-  tabKullanici.addEventListener('click', () => sec('kullanici'));
-  tabZip.addEventListener('click', () => sec('zip'));
-  for (const sekmeDugmesi of [tabKullanici, tabZip]) {
-    sekmeDugmesi.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
-        const hedef = sekmeDugmesi === tabKullanici ? tabZip : tabKullanici;
-        hedef.click();
-        hedef.focus();
+
+  // kullanıcı adıyla alım yalnızca servis açıksa görünür (SCRAPE_ENABLED)
+  let kullaniciBolumu: HTMLElement | null = null;
+  if (scrapeAcik) {
+    const adAlani = h('input', {
+      id: 'ad',
+      name: 'ad',
+      type: 'text',
+      required: '',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      pattern: '[A-Za-z0-9_]{2,32}',
+      placeholder: t('yer_tutucu_kullanici'),
+    });
+    const yilAlani = h('input', { id: 'yil', name: 'yil', type: 'number', required: '', min: '1990', max: '2100', value: String(VARSAYILAN_YIL) });
+    const form = h(
+      'form',
+      { id: 'panel-kullanici' },
+      h('p', null, t('kullanici_giris')),
+      h('label', { for: 'ad' }, t('etiket_kullanici')),
+      adAlani,
+      h('label', { for: 'yil' }, t('etiket_yil')),
+      yilAlani,
+      h('button', { type: 'submit' }, t('dugme_ice_aktar')),
+    );
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      mesaj.replaceChildren();
+      try {
+        const is = await baslatScrape(adAlani.value.trim(), Number(yilAlani.value));
+        git(importYolu(is.id));
+      } catch (e) {
+        mesaj.replaceChildren(hataKutusu(apiHatasi(e)));
       }
     });
+    kullaniciBolumu = h('details', { class: 'lp-kullanici', ...(sekme === 'kullanici' ? { open: '' } : {}) }, h('summary', null, t('sekme_kullanici')), form);
   }
-  if (scrapeAcik) {
-    sec(sekme);
-  } else {
-    // Kullanıcı adı yolu kapalı: sekme/form hiç gösterilmez, ZIP formu tek yol olur.
-    formZip.removeAttribute('role');
-    formZip.removeAttribute('aria-labelledby');
-    formZip.hidden = false;
-  }
+
+  const bantlar = h(
+    'div',
+    { class: 'lp-bantlar', 'aria-hidden': 'true' },
+    h('div', { class: 'lp-bant-serit' }, ...[...ORNEK_PALET, ...ORNEK_PALET].map((c) => renkKutusu('lp-bant', c))),
+  );
 
   sayfa(
     kok,
-    h('h1', null, t('uygulama_adi')),
-    h('p', { class: 'ozet' }, t('ana_ozet')),
-    scrapeAcik
-      ? h(
-          'div',
-          { role: 'tablist', 'aria-label': t('sekmeler_etiketi'), class: 'sekmeler' },
-          tabKullanici,
-          tabZip,
-        )
-      : null,
-    scrapeAcik ? formKullanici : null,
-    formZip,
-    mesaj,
+    bantlar,
     h(
-      'section',
-      { class: 'not' },
-      h('h2', null, t('not_baslik')),
-      scrapeAcik ? h('p', null, t('not_kullanici')) : null,
-      h('p', null, t('not_zip')),
+      'main',
+      { class: 'lp-ic' },
+      h('p', { class: 'lp-ust' }, t('lp_ust', { year: VARSAYILAN_YIL })),
+      h('h1', { class: 'lp-baslik' }, t('lp_baslik')),
+      h('p', { class: 'lp-aciklama' }, t('lp_aciklama')),
+      h('div', { class: 'lp-eylem' }, dosya, buton),
+      h('p', { class: 'lp-adim' }, t('lp_adim'), ' ', h('a', { href: LETTERBOXD_EXPORT, target: '_blank', rel: 'noopener noreferrer' }, t('lp_export_link'))),
+      h('p', { class: 'lp-birak-not' }, t('lp_birak')),
+      mesaj,
+      kullaniciBolumu,
+      h('details', { class: 'lp-gizlilik' }, h('summary', null, t('lp_gizlilik')), h('p', null, t('not_zip'))),
     ),
-    markaYazisi(true),
-    atifBlogu(),
+    h('footer', { class: 'lp-alt' }, h('p', null, t('lp_alt')), markaYazisi(true), atifBlogu()),
+    birakKatman,
   );
 }
 
@@ -238,6 +202,8 @@ let zamanlayici: number | undefined;
 export function durdurPolling(): void {
   if (zamanlayici !== undefined) window.clearTimeout(zamanlayici);
   zamanlayici = undefined;
+  birakIptal?.abort();
+  birakIptal = null;
 }
 
 export function ilerleme(kok: HTMLElement, id: string): void {
@@ -247,11 +213,16 @@ export function ilerleme(kok: HTMLElement, id: string): void {
   const alan = h('div', { class: 'durum' });
   sayfa(
     kok,
-    h('h1', null, t('ilerleme_baslik')),
-    h('div', { class: 'bar' }, bar, yuzde),
-    stage,
-    alan,
-    h('p', null, h('a', { href: ana() }, t('basa_don'))),
+    h(
+      'main',
+      { class: 'ilerleme-sayfa' },
+      h('p', { class: 'lp-ust' }, t('lp_ust', { year: VARSAYILAN_YIL })),
+      h('h1', { class: 'lp-baslik ilerleme-baslik' }, t('ilerleme_baslik')),
+      h('div', { class: 'bar' }, bar, yuzde),
+      stage,
+      alan,
+      h('p', null, h('a', { href: ana() }, t('basa_don'))),
+    ),
   );
 
   const guncelle = async () => {
@@ -279,37 +250,45 @@ export function ilerleme(kok: HTMLElement, id: string): void {
     if (is.status === 'failed') {
       stage.textContent = '';
       alan.append(hataKutusu(hataMetni(is.error_code)));
-      if (is.error_code === 'letterboxd_blocked') {
-        alan.append(h('p', null, h('a', { href: ana('zip'), class: 'dugme' }, t('zip_sekmesine_git'))));
+      if (is.error_code === 'letterboxd_blocked' || is.error_code === 'scrape_disabled') {
+        alan.append(h('p', null, h('a', { href: ana('zip'), class: 'lp-buton lp-buton-link' }, t('zip_sekmesine_git'))));
       }
       return;
     }
-    if (is.status === 'done') {
-      bar.value = 100;
+    const kullanici = is.username ?? '';
+    const kaynak: KaynakYolu = is.snapshot_id ? { tur: 'z', anahtar: is.snapshot_id } : { tur: 'u', anahtar: kullanici };
+    // Önce istenen yıl hazır olunca (ready_year) story açılabilir; öbür yıllar arka planda sürer.
+    const hazirYil = is.ready_year ?? (is.status === 'done' ? is.year : null);
+    if (hazirYil) {
       const once = tazeNotu(is);
       if (once) alan.append(once);
-      const kullanici = is.username ?? '';
-      const kaynak: KaynakYolu = is.snapshot_id ? { tur: 'z', anahtar: is.snapshot_id } : { tur: 'u', anahtar: kullanici };
-      if (is.year) {
-        alan.append(
-          h('p', null, h('a', { href: storyYolu(kaynak, is.year), class: 'dugme' }, t('bitti_ac', { user: kullanici, year: is.year }))),
-        );
+      alan.append(h('p', { class: 'ilerleme-hazir' }, t('ilerleme_hazir', { year: hazirYil })));
+      alan.append(h('p', null, h('a', { href: storyYolu(kaynak, hazirYil), class: 'lp-buton lp-buton-link' }, t('ilerleme_ac'))));
+      if (is.status === 'running') {
+        stage.textContent = t('ilerleme_arka_plan', { pct: is.background_progress ?? is.progress });
       } else {
-        const yil = h('input', { id: 'yil2', type: 'number', min: '1990', max: '2100', value: String(VARSAYILAN_YIL) });
-        const form = h(
-          'form',
-          null,
-          h('p', null, t('bitti_yil_sor', { user: kullanici })),
-          h('label', { for: 'yil2' }, t('etiket_yil')),
-          yil,
-          h('button', { type: 'submit' }, t('bitti_yil_ac')),
-        );
+        bar.value = 100;
+        yuzde.textContent = '100%';
+        stage.textContent = '';
+        const yil = h('input', { id: 'yil2', type: 'number', min: '1990', max: '2100', value: String(hazirYil) });
+        const form = h('form', { class: 'baska-yil' }, h('label', { for: 'yil2' }, t('bitti_yil_sor', { user: kullanici })), yil, h('button', { type: 'submit' }, t('bitti_yil_ac')));
         form.addEventListener('submit', (ev) => {
           ev.preventDefault();
           git(storyYolu(kaynak, Number(yil.value)));
         });
         alan.append(form);
+        return;
       }
+    } else if (is.status === 'done') {
+      // yıl belirtilmemiş eski kayıt: hangi yıl?
+      bar.value = 100;
+      const yil = h('input', { id: 'yil2', type: 'number', min: '1990', max: '2100', value: String(VARSAYILAN_YIL) });
+      const form = h('form', { class: 'baska-yil' }, h('label', { for: 'yil2' }, t('bitti_yil_sor', { user: kullanici })), yil, h('button', { type: 'submit' }, t('bitti_yil_ac')));
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        git(storyYolu(kaynak, Number(yil.value)));
+      });
+      alan.append(form);
       return;
     }
     zamanlayici = window.setTimeout(guncelle, 2000);

@@ -244,6 +244,7 @@ class PosterMozaik(BaseModel):
 
 class PaletRenk(BaseModel):
     hex: str
+    name: str  # en yakın adlandırılmış renk anahtarı (ayarlar.RENK_ADLARI): rust, straw, harbour…
     films: int  # bu renge oy veren film sayısı
     example: FilmRef  # baskın rengi bu renge en yakın film
 
@@ -253,6 +254,27 @@ class YilinPaleti(BaseModel):
     voters: int  # oy veren (renkli) film
     gray_films: int  # baskın rengi gri/renksiz: oy vermez
     without_color: int  # posteri/rengi olmayan film
+
+
+class FavoriFilm(FilmRef):
+    rating: float  # 0,5–5
+    liked: bool | None = None
+    diff: float | None = None  # puan × 2 − vote_average (vote_count yetersizse None)
+    watched_date: dt.date
+
+
+class Favoriler(BaseModel):
+    films: list[FavoriFilm]  # 3–5 film, 1. sıra en favori
+
+
+class JenerikKisi(BaseModel):
+    name: str
+    films: int  # yıl içindeki benzersiz film
+
+
+class Jenerik(BaseModel):
+    directors: list[JenerikKisi]  # en çok 12; film sayısı çoktan aza, eşitlikte ad
+    cast: list[JenerikKisi]  # en çok 12 (billing sırası ilk 5 oyuncu)
 
 
 class AgDugum(BaseModel):
@@ -297,3 +319,5 @@ class Stats(BaseModel):
     poster_mozaik: PosterMozaik | None
     yilin_paleti: YilinPaleti | None
     ag: Ag | None
+    favoriler: Favoriler | None
+    jenerik: Jenerik | None

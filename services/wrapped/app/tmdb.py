@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
 import time
 from collections.abc import Callable
 from typing import NamedTuple
@@ -31,6 +32,11 @@ def _norm(title: str) -> str:
 
 
 class TmdbClient:
+    """İş parçacığı güvenlidir (httpx.Client havuzu + ortak 429 soğuması): havuzdan paylaşımlı
+    kullanılabilir. `delay`: her iş parçacığının isteğinden ÖNCE bekleyişi (global kilit yok);
+    429'da `Retry-After` kadar (en çok 30 sn) TÜM iş parçacıkları ortak bekler, istek yeniden
+    denenir (en çok 4 deneme)."""
+
     def __init__(
         self,
         api_key: str,
@@ -39,10 +45,14 @@ class TmdbClient:
         *,
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.enabled = bool(api_key)
         self._delay = delay
         self._sleep = sleep
+        self._clock = clock
+        self._lock = threading.Lock()
+        self._cooldown_until = 0.0
         self._client = httpx.Client(
             base_url=base.rstrip("/"),
             params={"api_key": api_key},
@@ -53,13 +63,30 @@ class TmdbClient:
     def close(self) -> None:
         self._client.close()
 
+    def _wait_turn(self) -> None:
+        with self._lock:
+            remaining = self._cooldown_until - self._clock()
+        if remaining > 0:
+            self._sleep(remaining)
+        if self._delay > 0:
+            self._sleep(self._delay)
+
+    @staticmethod
+    def _retry_after(resp: httpx.Response, attempt: int) -> float:
+        try:
+            wait_s = float(resp.headers.get("retry-after", "") or 2**attempt)
+        except ValueError:
+            wait_s = float(2**attempt)
+        return max(0.0, min(wait_s, 30.0))
+
     def _get(self, path: str, **params: object) -> httpx.Response:
         for attempt in range(4):
-            self._sleep(self._delay)
+            self._wait_turn()
             resp = self._client.get(path, params=params)
             if resp.status_code == 429:
-                wait = float(resp.headers.get("retry-after", "") or 2**attempt)
-                self._sleep(min(wait, 30.0))
+                until = self._clock() + self._retry_after(resp, attempt)
+                with self._lock:
+                    self._cooldown_until = max(self._cooldown_until, until)
                 continue
             return resp
         return resp

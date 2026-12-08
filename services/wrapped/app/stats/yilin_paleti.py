@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from app.schemas import FilmInfo, YearData
-from app.stats import ayarlar
+from app.stats import ayarlar, renk_adi
 from app.stats._ortak import filmler, ref
 from app.stats.modeller import PaletRenk, YilinPaleti
 from app.stats.poster_mozaik import gri_mi
@@ -48,13 +48,17 @@ def hesapla(data: YearData) -> YilinPaleti | None:
                 f.slug,
             ),
         )
+        hex_ = "#{:02x}{:02x}{:02x}".format(*(round(c) for c in ort))
         renkler.append(
             PaletRenk(
-                hex="#{:02x}{:02x}{:02x}".format(*(round(c) for c in ort)),
+                hex=hex_,
+                name="",  # aşağıda palet bütününe göre adlandırılır
                 films=len(uyeler),
                 example=ref(ornek),
             )
         )
     if len(renkler) < ayarlar.PALET_MIN_RENK:
         return None
+    for r, ad in zip(renkler, renk_adi.adlandir([r.hex for r in renkler]), strict=True):
+        r.name = ad
     return YilinPaleti(colors=renkler, voters=voters, gray_films=gri, without_color=renksiz)

@@ -13,14 +13,14 @@ type Kenar = SimulationLinkDatum<Dugum> & { films: number };
 type Kutu = { x0: number; y0: number; x1: number; y1: number };
 type Etiket = { id: string; metin: string; x: number; y: number; anchor: 'start' | 'end' | 'middle'; kutu: Kutu };
 
-export const AG_G = 350;
-export const AG_Y = 330;
+export const AG_G = 300;
+export const AG_Y = 300;
 const MARJ_X = 34;
 const MARJ_Y = 22;
 const TICK = 300;
 const MIN_DUGUM = 5;
-const HARF_G = 6.7; // 12 px etiket için ortalama karakter genişliği
-const ETIKET_Y = 13;
+const HARF_G = 7.6; // 13,2 px etiket için ortalama karakter genişliği (320 px telefonda >= 12 px görünsün)
+const ETIKET_Y = 14.5;
 
 export type AgSonuc = { svg: SVGElement; nodes: DugumVeri[]; edges: KenarVeri[]; dropped: number };
 

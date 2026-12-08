@@ -8,11 +8,11 @@ import { KART_TURLERI, kartBlob, kartCiz, kartMumkun, type KartTuru } from './ka
 import { t } from './metinler.ts';
 
 let paylasNo = 0;
-const ONIZLEME_W = 108;
+const ONIZLEME_W = 270;
 
 const ad = (tur: KartTuru): string => t(`paylas_kart_${tur}` as const);
 
-export function paylasBlogu(st: Stats): HTMLElement {
+export function paylasBlogu(st: Stats, altEylemler?: HTMLElement): HTMLElement {
   const grup = `paylas-${++paylasNo}`;
   const turler = KART_TURLERI.filter((k) => kartMumkun(k, st));
   const onbellek = new Map<KartTuru, Promise<HTMLCanvasElement>>();
@@ -90,14 +90,12 @@ export function paylasBlogu(st: Stats): HTMLElement {
   const kok = h(
     'div',
     { class: 'paylas' },
-    onizleme,
-    h(
-      'div',
-      { class: 'paylas-kontrol' },
-      h('fieldset', { class: 'paylas-secimler' }, h('legend', null, t('paylas_baslik')), ...secenekler),
-      dugme,
-      durum,
-    ),
+    h('h3', { class: 'paylas-baslik' }, t('paylas_baslik')),
+    h('fieldset', { class: 'paylas-secimler' }, h('legend', { class: 'sr-only' }, t('paylas_baslik')), ...secenekler),
+    h('div', { class: 'paylas-onizleme-kap' }, onizleme),
+    dugme,
+    durum,
+    altEylemler ?? null,
   );
   // Önizleme yalnızca slayt görününce çizilir (tüm slaytlar baştan üretilir; poster/yazı tipi yükü gereksiz olmasın).
   const gozlemci = new IntersectionObserver((kayitlar) => {

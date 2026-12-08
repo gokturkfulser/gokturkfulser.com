@@ -66,15 +66,18 @@ sonraki fazın işidir. Arayüz: `finalcut/` (Final Cut; gerçek yollar `/`, `/i
 - **Eşik**: TMDB aramasıyla eşleşme kabul eşiği **0,7** (`app.tmdb.MIN_SEARCH_CONFIDENCE`; scrape, ZIP ve
   404 fallback'inde aynı). Altı eşleşmez; film `tmdb_id=NULL` kalır ve `YearData.tmdb_unmatched[].tmdb_candidate`
   (`id, title, year, score`) en iyi adayı gösterir (yalnızca inceleme için).
-- ZIP'te film `https://boxd.it/<kod>` ile gelir; **diary filmleri** şu sırayla çözülür (`ZipSource._resolve`,
-  sayaçlar `ZipSource.stats` ve logda): (0) films cache'inde aynı URI, (a) cache'te başlık+yıl (tek ve gerçek
-  eşleşme varsa), (b) `boxd.it` yönlendirmesi (tek istek, `Location` başlığı; yalnızca `ZIP_RESOLVE_YEARS`
-  yıllarındaki izlemeler, varsayılan bu yıl ve önceki yıl), (c) hâlâ çözülmeyenler için TMDB araması (başlık+yıl;
+- ZIP'te film `https://boxd.it/<kod>` ile gelir. **ZIP akışı Letterboxd'a HİÇ istek atmaz** (boxd.it çözümü ve film
+  sayfası dahil; `SCRAPE_ENABLED`'dan bağımsız, `Worker` ZIP için Letterboxd istemcisi bile kurmaz). Kimlik sırası
+  (`ZipSource._resolve`, sayaçlar `ZipSource.stats` ve logda): (0) films cache'inde aynı URI, (a) cache'te başlık+yıl
+  (tek ve gerçek eşleşme varsa; cache'teki `tmdb_id` doğrudan alınır), (b) TMDB araması (başlık+yıl;
   `films.tmdb_match='search'`, `tmdb_match_confidence`: başlık+yıl tam = 0,95; yıl ±1 = 0,7; yalnızca başlık =
-  0,5; ilk sonuç = 0,4). Güven < 0,7 olan eşleşme kabul edilmez (yanlış film riski). Çözülen filmlerin TMDB
-  id'si film sayfasından alınır (yalnızca cache'te yoksa; bütçe/devre kesici izin vermezse atlanır ve başlık+yıl
-  aramasına düşülür). Çözülemeyen film `boxd-<kod>` anahtarıyla kalır (slug'sız, TMDB id'si varsa onunla).
-  Ratings/watchlist/likes yalnızca diary'de de geçen filmler için çözülür.
+  0,5; ilk sonuç = 0,4). Güven < 0,7 olan eşleşme kabul edilmez (yanlış film riski). Cache'te bulunmayan film
+  `boxd-<kod>` anahtarıyla kalır (slug Letterboxd'dan çözülmez; aynı ZIP tekrar yüklenince URI cache'ten
+  eşleşir). Cache çözümü TÜM diary + watchlist filmleri için yapılır (yerel, hızlı; slug'lar bu aşamada
+  kesinleşir); TMDB araması ise önce yalnızca **öncelikli yıl** için, kalanı arka planda yapılır (aşağıda).
+  `ZIP_LETTERBOXD_RESOLVE=true` (varsayılan `false`) eski davranışı geri getirir: boxd.it ile slug çözümü
+  (yalnızca `ZIP_RESOLVE_YEARS` yılları, varsayılan bu yıl ve önceki yıl) + film sayfasından TMDB id'si
+  (bütçe/devre kesici izin verirse); bu modda arka plan işi yoktur.
 - TMDB enrichment: `tmdb_id` olan ve `tmdb_json`'u olmayan filmler için `/movie/{id}?append_to_response=credits`;
   yalnızca `runtime, genres, production_countries, original_language, popularity, vote_average, vote_count,
   release_date, poster_path, backdrop_path, directors, cast (ilk 10)` (+ `title`, `original_title`) saklanır.
@@ -101,15 +104,46 @@ dolar. SQLite WAL modunda, `DATA_DIR` (Docker'da `/data` volume'u).
 
 DB'yi kuyruk olarak kullanan tek süreç içi worker (`app/worker.py`), işleri `created_at` sırasıyla yürütür;
 başlangıçta `running` kalanlar `pending`e döner. Aşamalar ve yüzdeler (scrape): diary (8–60) → TMDB eşleştirme (65–85) → DB'ye yazma (85) → TMDB
-zenginleştirme (90–99) → `done` (100). ZIP için: ZIP okuma (2) → film bağlantıları (5–35) → film sayfaları
-(35–80).
+zenginleştirme (90–95) → poster renkleri (95–99) → `done` (100).
+
+**ZIP iki aşamalıdır (Faz 6: hızlı import).**
+1. *Öncelikli yıl*: ZIP okuma (2) → cache eşleştirme (5–8) → öncelikli yılın TMDB araması (8–35) → DB'ye yazma
+   (40; tüm yıllar, watchlist, ratings, likes tek transaction'da yazılır; eşleşmemiş filmler `boxd-<kod>` satırı
+   olarak) → o yılın TMDB ayrıntıları (45–70) → o yılın poster renkleri (70–98). Bitince `ImportStatus.ready_year`
+   dolar, `progress=99`, `stage_code=background`; **story bu noktada açılabilir** (`status` hâlâ `running`).
+   Öncelikli yıl: `POST /imports/zip`'e verilen `year` (form alanı, isteğe bağlı) ZIP'te varsa o, yoksa diary'deki
+   en son yıl.
+2. *Arka plan*: diğer yıllar (en son izlenenden başlayarak) + watchlist, en çok 2000 film, 25'lik parçalar
+   halinde: TMDB araması → ayrıntı → poster rengi. `background_progress` (0–100) her parçadan sonra güncellenir;
+   hepsi bitince `status=done`, `progress=100`. Parçalar arasında worker bekleyen import olup olmadığına bakar:
+   **yeni import her zaman arka plan işinden önce çalışır** (en çok bir parça, birkaç sn bekler); bekleyen import
+   yokken arka plan sürer. Arka plan hatası importu başarısız yapmaz (veri öncelikli yıl için zaten yazılmıştır,
+   `done` olur). Restart'ta arka planı kaybolan ama `ready_year`'ı olan ZIP işi `done` sayılır (kalan yılların
+   TMDB zenginleştirmesi eksik kalabilir; film aynı ZIP tekrar yüklenince tamamlanır).
+   Story'nin `GET .../stats` ve `GET .../years/{yıl}` uçları arka plan sürerken de çalışır; eksik poster/renk
+   alanları geldikçe dolar, istemci stats'ı yeniden çeker. `done` olunca stats `import_id`'ye göre önbelleğe alınır
+   (arka plan sürerken önbelleğe alınmaz).
+
+**TMDB eşzamanlılığı.** TMDB aramaları, ayrıntı istekleri, poster indirme ve renk analizi `TMDB_CONCURRENCY`
+(varsayılan 8) iş parçacıklı havuzda koşar (`app/pool.py`); iş parçacıkları yalnızca ağ/CPU işi yapar, DB
+yazımı sonuçlar geldikçe ana iş parçacığında 25'lik gruplar halinde yapılır (SQLite WAL + `busy_timeout=5000`).
+`TmdbClient` iş parçacığı güvenlidir: `TMDB_DELAY` (0,1 sn) her iş parçacığının isteğinden önceki bekleyiştir
+(global kilit değil; 8 × ~10 istek/sn TMDB'nin ~50/sn sınırının altında kalır). `429` gelirse `Retry-After`
+(en çok 30 sn) **tüm iş parçacıkları** için ortak soğuma olarak beklenir ve istek yeniden denenir (en çok 4 deneme).
+`TMDB_CONCURRENCY=1` eski sıralı davranışı verir.
+
+**Ölçüm.** Aşama süreleri logda (`"import aşaması"`, yalnızca saniye ve sayı) ve `Worker.timings` içindedir.
+`uv run python scripts/olc_import.py <zip> [yıl] [--conc N]` gerçek TMDB ile (geçici DB/poster dizini, soğuk
+cache, `TMDB_API_KEY` ortamdan, Letterboxd'a istek yok) aşama tablosu basar; `uv run python
+scripts/benchmark_import.py [film] [gecikme_ms]` sahte gecikmeli TMDB ile `TMDB_CONCURRENCY=1` ve `8`'i
+karşılaştırır (150 film, 80 ms: öncelikli yıl hazır 38,6 sn → 5,4 sn; tümü bitti 69,6 sn → 10,5 sn).
 
 **Sunucu kullanıcıya gösterilecek metin üretmez**; her şey makine kodudur, çevirisi arayüzdedir (`finalcut/src/metinler.ts`, en + tr).
 
 Hata kodları (`imports.error_code`, `ImportStatus.error_code`): `profile_not_found`, `profile_private`, `year_empty`, `letterboxd_blocked`,
 `letterboxd_rate_limited`, `letterboxd_unavailable` (bütçe/devre kesici hata değil, erteleme: iş `pending` kalır), `zip_invalid`, `zip_too_large`, `zip_lost`, `snapshot_deleted`, `internal_error`. HTTP hata gövdesi `{"detail": {"code": "..."}}`: `profile_not_found`, `import_not_found`, `snapshot_not_found`, `year_no_data`, `owner_token_required`, `owner_token_invalid`, `zip_invalid`, `zip_too_large`, `rate_limited` (+ `Retry-After`); doğrulama hatası FastAPI'nin standart `422`'sidir.
 
-Aşama kodları (`ImportStatus.stage_code` + `stage_current`/`stage_total`): `queued`, `starting`, `waiting_letterboxd`, `diary_page` (current = sayfa), `tmdb_match`, `tmdb_enrich`, `tmdb_skipped`, `writing`, `zip_reading`, `zip_links`, `zip_search`, `film_pages`, `done`, `failed`.
+Aşama kodları (`ImportStatus.stage_code` + `stage_current`/`stage_total`): `queued`, `starting`, `waiting_letterboxd`, `diary_page` (current = sayfa), `tmdb_match`, `tmdb_enrich`, `tmdb_skipped`, `writing`, `zip_reading`, `zip_match` (cache eşleştirme), `zip_links` / `film_pages` (yalnızca `ZIP_LETTERBOXD_RESOLVE=true`), `zip_search`, `poster_colors`, `background` (ZIP: öncelikli yıl hazır, arka plan sürüyor; `stage_current`/`stage_total` = biten/toplam parça), `done`, `failed`.
 
 ## API
 
@@ -119,7 +153,7 @@ başına 10 istek / 10 dk (`CF-Connecting-IP`, yoksa `X-Forwarded-For`; bellekte
 | Uç | Açıklama |
 | --- | --- |
 | `POST /imports/scrape` `{"username","year"}` | `202` + `ImportStatus` (`pending`). Aynı kullanıcı+yıl için bekleyen iş varsa onu döndürür |
-| `POST /imports/zip` (multipart `file`) | `202` + `ImportStatus` + `owner_token`; `400` ZIP değil, `413` > 20 MB |
+| `POST /imports/zip` (multipart `file`, isteğe bağlı `year`) | `202` + `ImportStatus` + `owner_token`; `400` ZIP değil, `413` > 20 MB. `year`: önce hazırlanacak yıl (yoksa ZIP'teki en son yıl) |
 | `GET /imports/{id}` | `ImportStatus` (ZIP'te `snapshot_id` dolu; `owner_token` içermez) |
 | `GET /profiles/{username}/years/{year}` | Scrape verisi, `YearData`; yoksa `404` |
 | `GET /snapshots/{id}/years/{year}` | ZIP verisi, `YearData` (aynı şema); id'yi bilen herkes okur (link paylaşımı) |
@@ -129,7 +163,10 @@ başına 10 istek / 10 dk (`CF-Connecting-IP`, yoksa `X-Forwarded-For`; bellekte
 | `GET /health` | `{"status":"ok",...}` |
 
 `ImportStatus`: `id, kind, year, username, snapshot_id, status (pending|running|done|failed), progress (0-100), stage_code,
-stage_current, stage_total, error_code, created_at, finished_at` (+ kuyruk alanları).
+stage_current, stage_total, error_code, created_at, finished_at` (+ kuyruk alanları) + **`ready_year`** (yalnızca ZIP: bu
+yıl için veri hazır, story açılabilir; `status` hâlâ `running` olabilir) ve **`background_progress`** (0–100; kalan yıllar +
+watchlist; ZIP dışında `null`). İstemci akışı: `ready_year` dolunca story'ye geçer, `done` olana kadar `background_progress`
+ile ilerler (ya da hiç beklemez); `failed` ise hata gösterir.
 
 ### İstatistik motoru (`app/stats/`, Faz 2)
 
@@ -160,6 +197,8 @@ başka `import_id` üretince önbellek geçersizleşir, snapshot silinince düş
 | `sinema_yasi` | medyan (izleme yılı − çıkış yılı); `cerceve`: medyan < `SINEMA_GUNCEL_ESIK` (5) → `guncel` (`recent_share`/`recent_films`: yaş < `SINEMA_GUNCEL_YIL`, `current_year_films`, en eski film), değilse `yas` ("`SINEMA_VIZYON_YASI` yaşında izleyen biri bugün kaç yaşında" = `hypothetical_age`); on yıllar; en eski/en yeni; ≥ `SINEMA_MIN_FILM` |
 | `ulkeler`, `diller` | `production_countries` (ISO 3166-1 alpha-2; ortak yapım her ülkeye), `original_language` (ISO 639-1); ≥ `ULKE_MIN_FILM` |
 | `kisiler` | `yonetmen` / `oyuncu`: en çok film → ort. puan → ad; ≥ `ODUL_KISI_MIN_FILM`; oyuncu yalnızca billing ilk `OYUNCU_BILLING` (ödül değildir) |
+| `favoriler` | yılın en çok `FAVORI_MAX` (5) favorisi: puanlı ve afişli filmler, film başına tek kayıt (en yüksek puanlı, eşitlikte en son izleme). Sıra: puan ↓ → beğenilmiş önce → \|`diff`\| ↓ (farkı olmayan sona) → erken izleme → slug; < `FAVORI_MIN` (3) uygun film ise `null`. `films[]`: `FilmRef` + `rating`, `liked` (null = bilinmiyor), `diff` (= puan × 2 − `vote_average`, yalnızca `vote_count` ≥ `HOT_MIN_OY`, yoksa `null`), `watched_date` |
+| `jenerik` | kapanış jeneriği: yıldaki benzersiz filmlere göre en çok `JENERIK_MAX` (12) yönetmen ve oyuncu (`directors[]`, `cast[]`: `{name, films}`; film sayısı ↓, ad ↑; oyuncu yalnızca billing ilk `OYUNCU_BILLING`); ikisi de boşsa `null`. Ülkeler `ulkeler`'dedir |
 | `oduller` | yalnızca filmler. **Sabit sırayla dağıtılır, bir film en fazla bir ödül alır** (alan film sonrakilerde atlanır, sıradaki aday seçilir): `yilin_filmi` (en yüksek puan → beğeni → TMDB farkı → erken izleme), `hayal_kirikligi` (en büyük negatif fark, ≥ `HOT_NOTABLE_FARK`; `begenmedigin_klasik` filmi atlanır), `en_uzun_yolculuk`, `en_eski`, `en_kisa` (**yalnızca uzun filmler** arasında; `excluded.short_films` kısa sayısı) |
 
 ### Poster, renk, ağ (Faz 3)
@@ -183,7 +222,7 @@ başka `import_id` üretince önbellek geçersizleşir, snapshot silinince düş
 | Metrik | Açıklama |
 | --- | --- |
 | `poster_mozaik` | yılın benzersiz filmleri, sıralı: renkli (ton dilimi 15°, sonra açıklık), gri/renksiz (poster var), posterisiz; her biri `poster_id` (tmdb_id; yoksa null) + `color`; `with_poster`, `without_poster`; posteri bilinen < `MOZAIK_MIN_POSTER` ise `null` |
-| `yilin_paleti` | film başına tek oy (baskın renk, gri olanlar oy vermez); ton 30° × açıklık 2 bant = 24 kova; en çok oy alan 5 kova: kova rengi (üye ortalaması) `hex`, `films`, örnek film (baskın rengi ortalamaya en yakın); `voters`, `gray_films`, `without_color`; oy veren < `PALET_MIN_FILM` ya da renk < `PALET_MIN_RENK` ise `null` |
+| `yilin_paleti` | film başına tek oy (baskın renk, gri olanlar oy vermez); ton 30° × açıklık 2 bant = 24 kova; en çok oy alan 5 kova: kova rengi (üye ortalaması) `hex`, `name` (**renk adı anahtarı**: `RENK_ADLARI`'ndaki ~50 elle seçilmiş renkten CIE Lab'da en yakın; eşitlikte anahtar sırası; küçük harf ascii: `rust`, `straw`, `harbour`, `midnight`, `olive`…; metni arayüz çevirir), `films`, örnek film (baskın rengi ortalamaya en yakın); `voters`, `gray_films`, `without_color`; oy veren < `PALET_MIN_FILM` ya da renk < `PALET_MIN_RENK` ise `null` |
 | `ag` | düğüm: ≥ `AG_YONETMEN_MIN_FILM` filmli yönetmen + billing ilk `OYUNCU_BILLING` olup ≥ `AG_OYUNCU_MIN_FILM` filmde görünen oyuncu (rol `director`/`actor`); kenar: aynı filmde birlikte olma, ağırlık = ortak film; en çok `AG_MAX_DUGUM` (30) düğüm (komşu sayısı, film sayısı, ad); bağlı düğüm < `AG_MIN_DUGUM` (5) ise `null`; `strongest` = en güçlü 5 kenar |
 
 `FilmRef` artık `poster_id` taşır (tmdb_id; posteri yoksa null).

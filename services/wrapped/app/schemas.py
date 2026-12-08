@@ -27,6 +27,10 @@ class ImportStatus(BaseModel):
     error_code: str | None
     created_at: dt.datetime
     finished_at: dt.datetime | None
+    # Yalnızca ZIP: bu yıl için veri hazır (story açılabilir). status hâlâ "running" olabilir;
+    # kalan yıllar/watchlist arka planda sürer (background_progress 0-100), bitince "done".
+    ready_year: int | None = None
+    background_progress: int | None = None
     # Yalnızca POST /imports/scrape yanıtında True: son `scrape_fresh_hours` içinde başarılı bir
     # alım zaten var, yeni iş açılmadı; bu o alımın kaydıdır (finished_at: ne zaman alındı).
     reused: bool = False

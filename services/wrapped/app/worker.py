@@ -1,9 +1,19 @@
 """Süreç içi tek worker: DB'yi kuyruk olarak kullanır, işleri sırayla yürütür.
 
-Aşamalar (progress): diary/ZIP → TMDB eşleştirme → DB'ye yazma (85) → TMDB zenginleştirme (90-99).
+Scrape: diary → TMDB eşleştirme → DB'ye yazma (85) → TMDB zenginleştirme (90-99).
 Scrape işleri Letterboxd bütçesi ve devre kesiciye tabidir (app/budget.py): yer yoksa iş `pending`
 kalır ve sıradaki uygun iş (ör. ZIP) çalışır.
-Restart'ta `running` kalanlar `pending`e döner. ZIP içeriği yalnızca bellekte (diske yazılmaz);
+
+ZIP (Letterboxd'a HİÇ istek yok; ayrıntı `sources/zipsource.py`) iki aşamalıdır:
+1. Öncelikli: ZIP okunur, cache çözümü yapılır, öncelikli yılın (istenen yıl, yoksa en son yıl)
+   filmleri TMDB'de aranır; her şey DB'ye yazılır; o yılın filmleri zenginleştirilir ve poster
+   renkleri çıkarılır. Bitince `ready_year` dolar (status hâlâ `running`: story açılabilir).
+2. Arka plan: diğer yıllar + watchlist küçük parçalar halinde (arama → zenginleştirme → poster
+   rengi) düşük öncelikle sürer; her parçadan sonra döngü yeni bekleyen import olup olmadığına bakar
+   (yeni iş her zaman önce çalışır). Bitince `done`.
+
+Restart'ta `running` kalanlar `pending`e döner (ZIP işi `ready_year` almışsa `done` sayılır: veri
+yazılmıştır, kalan arka plan işi kaybolur). ZIP içeriği yalnızca bellekte (diske yazılmaz);
 restart'ta kaybolduğu için bekleyen ZIP işleri `failed`/`zip_lost` olur.
 """
 
@@ -12,7 +22,9 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 
 from sqlalchemy import select, update
 
@@ -26,10 +38,12 @@ from app.importer import (
     enrich_tmdb,
     poster_colors,
     refresh_stale_tmdb,
+    store_matches,
     write_scrape,
     write_snapshot,
 )
 from app.letterboxd import LetterboxdClient
+from app.matching import search_match
 from app.models import Import, utcnow
 from app.posters import PosterStore
 from app.sources.scrape import ScrapeSource
@@ -37,6 +51,18 @@ from app.sources.zipsource import ZipSource
 from app.tmdb import TmdbClient
 
 logger = logging.getLogger(__name__)
+
+ARKA_PLAN_PARCA = (
+    25  # arka planda bir adımda işlenen film sayısı (yeni import en çok bir adım bekler)
+)
+
+
+@dataclass
+class _Arka:
+    """Bir ZIP işinin arka plan işi: `steps` her `next()`te bir parça işler, yüzdeyi verir."""
+
+    job_id: str
+    steps: Iterator[int]
 
 
 class Worker:
@@ -50,6 +76,9 @@ class Worker:
     ) -> None:
         self.settings = settings
         self._payloads: dict[str, bytes] = {}
+        self._background: list[_Arka] = []
+        # job_id -> {aşama: saniye}; yalnızca log/ölçüm (scripts/olc_import.py). Son 50 iş tutulur.
+        self.timings: dict[str, dict[str, float]] = {}
         self._last_refresh: float | None = None
         self._wake = threading.Event()
         self._stop = threading.Event()
@@ -77,6 +106,19 @@ class Worker:
     # --- yaşam döngüsü ---
     def start(self) -> None:
         with session_scope() as s:
+            # arka planı kaybolan ama öncelikli yılı hazır ZIP işi: veri yazılmış, done sayılır
+            s.execute(
+                update(Import)
+                .where(Import.status == "running", Import.ready_year.is_not(None))
+                .values(
+                    status="done",
+                    progress=100,
+                    stage_code="done",
+                    stage_current=None,
+                    stage_total=None,
+                    finished_at=utcnow(),
+                )
+            )
             s.execute(
                 update(Import)
                 .where(Import.status == "running")
@@ -101,20 +143,27 @@ class Worker:
     # --- döngü ---
     def _loop(self) -> None:
         while not self._stop.is_set():
-            job_id = self._next()
-            if job_id is None:
-                self.maybe_refresh()
-                self._wake.wait(timeout=2.0)
-                self._wake.clear()
+            if self.tick():
                 continue
+            self.maybe_refresh()
+            self._wake.wait(timeout=2.0)
+            self._wake.clear()
+
+    def tick(self) -> bool:
+        """Döngünün bir turu: önce bekleyen import (her zaman öncelikli), yoksa bir arka plan
+        parçası. İş yaptıysa True."""
+        job_id = self._next()
+        if job_id is not None:
             self.run_job(job_id)
+            return True
+        return self.background_step()
 
     def _import_pending(self) -> bool:
         """Çalışan ya da hemen çalıştırılabilir bir import var mı (bütçe yüzünden bekleyenler
         sayılmaz: onlar yenilemeyi sonsuza dek engellerdi)."""
         with session_scope() as s:
             running = s.scalars(select(Import.id).where(Import.status == "running")).first()
-        return running is not None or self._next() is not None
+        return running is not None or bool(self._background) or self._next() is not None
 
     def maybe_refresh(self, *, force: bool = False) -> dict[str, int] | None:
         """Günde bir, yalnızca boştayken: bayat TMDB verisini yenile/sil + eski poster dosyalarını
@@ -170,12 +219,36 @@ class Worker:
             return None
 
     def run_once(self) -> bool:
-        """Test/yardımcı: sıradaki tek işi çalıştırır."""
+        """Test/yardımcı: sıradaki tek işi (arka planı dahil, hepsini) çalıştırır."""
         job_id = self._next()
         if job_id is None:
             return False
         self.run_job(job_id)
+        self.run_background()
         return True
+
+    def run_background(self) -> int:
+        """Bekleyen tüm arka plan adımlarını bitirir (test/yardımcı). Dönen: çalışan adım sayısı."""
+        n = 0
+        while self.background_step():
+            n += 1
+        return n
+
+    @contextmanager
+    def _timed(self, job_id: str, stage: str) -> Iterator[None]:
+        t0 = time.monotonic()
+        try:
+            yield
+        finally:
+            sec = time.monotonic() - t0
+            t = self.timings.setdefault(job_id, {})
+            t[stage] = t.get(stage, 0.0) + sec
+            while len(self.timings) > 50:
+                self.timings.pop(next(iter(self.timings)))
+            logger.info(
+                "import aşaması",
+                extra={"import_id": job_id, "stage": stage, "seconds": round(sec, 2)},
+            )
 
     # --- iş ---
     def _set(self, job_id: str, **values: object) -> None:
@@ -189,6 +262,7 @@ class Worker:
                 return
             kind, username, year, snapshot_id = job.kind, job.username, job.year, job.snapshot_id
         self._set(job_id, status="running", progress=1, stage_code="starting")
+        conc = self.settings.tmdb_concurrency
 
         def progress(
             pct: int, code: str, current: int | None = None, total: int | None = None
@@ -201,12 +275,18 @@ class Worker:
                 stage_total=total,
             )
 
-        client = self._client_factory(self.budget)
+        # Letterboxd istemcisi yalnızca scrape'te (ve eski ZIP_LETTERBOXD_RESOLVE modunda) kurulur:
+        # varsayılan ZIP akışı Letterboxd'a hiç gitmez.
+        resolve = self.settings.zip_letterboxd_resolve
+        client = self._client_factory(self.budget) if kind == "scrape" or resolve else None
         tmdb = self._tmdb_factory()
         try:
             source: Source
             if kind == "scrape":
-                source = ScrapeSource(username or "", year or 0, client, DbFilmCache(), tmdb)
+                assert client is not None  # noqa: S101
+                source = ScrapeSource(
+                    username or "", year or 0, client, DbFilmCache(), tmdb, concurrency=conc
+                )
             else:
                 data = self._payloads.pop(job_id, None)
                 if data is None:
@@ -219,10 +299,17 @@ class Worker:
                     max_files=self.settings.zip_max_files,
                     max_uncompressed=self.settings.zip_max_uncompressed,
                     resolve_years=self._resolve_years(),
+                    letterboxd_resolve=resolve,
+                    focus_year=year,
+                    concurrency=conc,
                 )
-            result = source.fetch(progress)
-            progress(85, "writing")
-            with session_scope() as s:
+            with self._timed(job_id, "fetch_match"):
+                result = source.fetch(progress)
+            if isinstance(source, ZipSource):
+                for stage, sec in source.timings.items():
+                    self.timings.setdefault(job_id, {})[f"  {stage}"] = sec
+            progress(40 if kind == "zip" else 85, "writing")
+            with self._timed(job_id, "write_db"), session_scope() as s:
                 if kind == "scrape":
                     profile = write_scrape(s, job_id, result)
                     s.execute(
@@ -235,22 +322,24 @@ class Worker:
                     s.execute(
                         update(Import).where(Import.id == job_id).values(username=result.username)
                     )
-            slugs = list({d.film.slug for d in result.diary})
-            enrich_tmdb(tmdb, slugs, progress, 90, 95)
+            if isinstance(source, ZipSource):
+                slugs = source.focus_slugs(result, source.ready_year or 0)
+                lo, hi = (45, 70), (70, 98)
+            else:
+                slugs = list({d.film.slug for d in result.diary})
+                lo, hi = (90, 95), (95, 99)
+            with self._timed(job_id, "tmdb_enrich"):
+                enrich_tmdb(tmdb, slugs, progress, *lo, workers=conc)
             posters = self._poster_factory()
             try:
-                poster_colors(posters, slugs, progress, 95, 99)
+                with self._timed(job_id, "poster_colors"):
+                    poster_colors(posters, slugs, progress, *hi, workers=conc)
             finally:
                 posters.close()
-            self._set(
-                job_id,
-                status="done",
-                progress=100,
-                stage_code="done",
-                stage_current=None,
-                stage_total=None,
-                finished_at=utcnow(),
-            )
+            if isinstance(source, ZipSource):
+                self._zip_ready(job_id, source)
+            else:
+                self._done(job_id)
         except Deferred as exc:
             # bütçe doldu / devre kesici açıldı: iş kaybolmaz, uygun olunca baştan çalışır
             logger.info("import ertelendi", extra={"reason": exc.reason, "import_id": job_id})
@@ -262,8 +351,94 @@ class Worker:
             logger.exception("import beklenmedik hata", extra={"import_id": job_id})
             self._fail(job_id, "internal_error")
         finally:
-            client.close()
+            if client is not None:
+                client.close()
             tmdb.close()
+
+    def _done(self, job_id: str) -> None:
+        self._set(
+            job_id,
+            status="done",
+            progress=100,
+            stage_code="done",
+            stage_current=None,
+            stage_total=None,
+            finished_at=utcnow(),
+        )
+
+    def _zip_ready(self, job_id: str, source: ZipSource) -> None:
+        """Öncelikli yıl hazır: `ready_year` yazılır; arka plan işi kuyruğa girer (yoksa done)."""
+        refs = source.background_refs
+        values: dict[str, object] = {"ready_year": source.ready_year}
+        if not refs:
+            self._set(job_id, **values, background_progress=100)
+            self._done(job_id)
+            return
+        self._set(
+            job_id,
+            **values,
+            progress=99,
+            stage_code="background",
+            stage_current=0,
+            stage_total=-(-len(refs) // ARKA_PLAN_PARCA),
+            background_progress=0,
+        )
+        self._background.append(_Arka(job_id, self._zip_background(job_id, refs)))
+
+    # --- arka plan ---
+    def background_step(self) -> bool:
+        """Bir arka plan parçası işler; iş yoksa False. Yeni bekleyen import önce çalışsın diye
+        her parçadan sonra döngü `_next()`e bakar."""
+        if not self._background:
+            return False
+        job = self._background[0]
+        try:
+            next(job.steps)
+            self._background.append(self._background.pop(0))  # sıradaki işe geç (round robin)
+        except StopIteration:
+            self._background.pop(0)
+            self._set(job.job_id, background_progress=100)
+            self._done(job.job_id)
+        except Exception:
+            # veri öncelikli yıl için zaten yazıldı; arka plan hatası importu başarısız yapmaz
+            logger.exception("arka plan işi hatası", extra={"import_id": job.job_id})
+            self._background.pop(0)
+            self._set(job.job_id, background_progress=100)
+            self._done(job.job_id)
+        return True
+
+    def _zip_background(self, job_id: str, refs: list) -> Iterator[int]:  # noqa: ANN001
+        """Diğer yıllar + watchlist: parça parça arama → zenginleştirme → poster rengi."""
+        conc = self.settings.tmdb_concurrency
+        tmdb = self._tmdb_factory()
+        posters = self._poster_factory()
+        chunks = [refs[i : i + ARKA_PLAN_PARCA] for i in range(0, len(refs), ARKA_PLAN_PARCA)]
+        try:
+            for i, chunk in enumerate(chunks, 1):
+                with self._timed(job_id, "arka_plan"):
+                    todo = [r for r in chunk if not r.tmdb_id]
+                    search_match(todo, tmdb, conc, should_stop=self._stop.is_set)
+                    store_matches(todo)
+                    slugs = list({r.slug for r in chunk})
+                    noop: Callable[..., None] = lambda *_a, **_k: None  # noqa: E731
+                    enrich_tmdb(
+                        tmdb, slugs, noop, 0, 1, workers=conc, should_stop=self._stop.is_set
+                    )
+                    poster_colors(
+                        posters, slugs, noop, 0, 1, workers=conc, should_stop=self._stop.is_set
+                    )
+                pct = min(99, 100 * i // len(chunks))
+                self._set(
+                    job_id,
+                    background_progress=pct,
+                    stage_code="background",
+                    stage_current=i,
+                    stage_total=len(chunks),
+                )
+                yield pct
+        finally:
+            tmdb.close()
+            posters.close()
 
     def _fail(self, job_id: str, code: str) -> None:
         with session_scope() as s:

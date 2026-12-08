@@ -7,7 +7,7 @@ import secrets
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from sqlalchemy import extract, select
@@ -154,6 +154,8 @@ def _status(
         error_code=job.error_code,
         created_at=job.created_at,
         finished_at=job.finished_at,
+        ready_year=job.ready_year,
+        background_progress=job.background_progress,
     )
 
 
@@ -212,8 +214,13 @@ def _hash_token(token: str) -> str:
 
 @app.post("/imports/zip", response_model=ZipImportCreated, status_code=202)
 async def import_zip(
-    request: Request, file: UploadFile = File(...), session: Session = Depends(db.get_session)
+    request: Request,
+    file: UploadFile = File(...),
+    year: int | None = Form(None, ge=1900, le=2100),
+    session: Session = Depends(db.get_session),
 ) -> ZipImportCreated:
+    """`year` (isteğe bağlı): önce hazırlanacak yıl (story'nin açılacağı yıl); yoksa ZIP'teki en
+    son izleme yılı. Diğer yıllar ve watchlist arka planda sürer (bkz. ImportStatus.ready_year)."""
     limiter.check(client_ip(request))
     limit = settings.zip_max_bytes
     declared = request.headers.get("content-length")
@@ -230,7 +237,7 @@ async def import_zip(
     snapshot.owner_token_hash = _hash_token(owner_token)
     session.add(snapshot)
     session.flush()  # snapshot, import'tan önce yazılmalı (FK)
-    job = Import(id=str(uuid.uuid4()), kind="zip", snapshot_id=snapshot.id)
+    job = Import(id=str(uuid.uuid4()), kind="zip", snapshot_id=snapshot.id, year=year)
     session.add(job)
     session.commit()
     request.app.state.worker.submit_zip(job.id, data)  # yalnızca bellekte

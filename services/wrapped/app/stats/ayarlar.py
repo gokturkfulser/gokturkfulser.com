@@ -111,3 +111,94 @@ AG_OYUNCU_MIN_FILM = 2
 AG_MAX_DUGUM = 30
 AG_MIN_DUGUM = 5
 AG_EN_GUCLU = 5  # metin karşılığındaki bağlantı sayısı
+
+# --- renk adları (yilin_paleti.colors[].name) ---
+# Palet renginin adı: aşağıdaki ELLE seçilmiş listeden CIE Lab (D65) uzayında en yakın olan
+# (Öklid, eşitlikte anahtar sırası). Anahtar küçük harf ascii'dir; metni arayüz sözlüğünden çevirir.
+# Liste sinema afişi paletlerine göre seçildi: soluk/doygun tonlar, çok sayıda kahve-pas-hardal ve
+# mavi-yeşil ailesi, nötrler. Yeni renk eklerken anahtarı arayüz sözlüğüne de ekle.
+RENK_ADLARI: tuple[tuple[str, str], ...] = (
+    ("black", "#0d0d0f"),
+    ("charcoal", "#2d2f33"),
+    ("slate", "#4b5563"),
+    ("grey", "#8a8d91"),
+    ("silver", "#c0c3c7"),
+    ("white", "#f4f2ee"),
+    ("ivory", "#ece3cf"),
+    ("cream", "#f0e1b4"),
+    ("straw", "#dcc372"),
+    ("yellow", "#f0cb2e"),
+    ("mustard", "#c9971c"),
+    ("amber", "#e8a317"),
+    ("gold", "#b8862b"),
+    ("sand", "#c8b08a"),
+    ("tan", "#a47c52"),
+    ("peach", "#f0a67c"),
+    ("orange", "#e8741c"),
+    ("terracotta", "#c76a4b"),
+    ("copper", "#a85a2f"),
+    ("rust", "#a3401f"),
+    ("coral", "#e5604f"),
+    ("red", "#c42a2c"),
+    ("crimson", "#92192e"),
+    ("burgundy", "#5c1a26"),
+    ("wine", "#6e2145"),
+    ("brown", "#5a3b27"),
+    ("chocolate", "#33211a"),
+    ("pink", "#e57aa6"),
+    ("rose", "#c9788a"),
+    ("magenta", "#a62d7d"),
+    ("mauve", "#8b6279"),
+    ("plum", "#55294f"),
+    ("lavender", "#b2a4d4"),
+    ("violet", "#6c4ca6"),
+    ("indigo", "#35306f"),
+    ("navy", "#1b2b52"),
+    ("midnight", "#101828"),
+    ("cobalt", "#2b57b5"),
+    ("denim", "#46648c"),
+    ("sky", "#6fa6d6"),
+    ("harbour", "#3f7186"),
+    ("powder", "#a9c1d8"),
+    ("turquoise", "#2ca59d"),
+    ("teal", "#1f6a68"),
+    ("petrol", "#173e4b"),
+    ("sage", "#97a88c"),
+    ("green", "#3f8a47"),
+    ("moss", "#5d7634"),
+    ("olive", "#6b6a2e"),
+    ("forest", "#1d4430"),
+    ("bottle", "#0f2f26"),
+    ("espresso", "#2b1a12"),
+    ("tobacco", "#7a5230"),
+    ("oxblood", "#4a0d14"),
+    ("blush", "#f2c9c0"),
+    ("ink", "#0b2545"),
+    ("khaki", "#b5a76b"),
+    ("lime", "#a8c23a"),
+    ("mint", "#a5d6b7"),
+    ("jade", "#2a8a6a"),
+    ("periwinkle", "#8e9fe0"),
+    ("orchid", "#b565a7"),
+    ("raspberry", "#b3245f"),
+    ("stone", "#9c9486"),
+    ("bone", "#d9d0bc"),
+    ("ochre", "#d19a2e"),
+    ("clay", "#b5826a"),
+)
+
+# --- favoriler ---
+# Yılın en çok FAVORI_MAX favorisi: puanlı ve afişi olan filmler (film başına tek kayıt: en yüksek
+# puanlı kayıt, eşitlikte en son izleme). Sıra: puan (çoktan aza), eşitlikte beğenilmiş olan önce,
+# sonra |puan × 2 − vote_average| büyük olan (farkı olmayan sona), sonra izleme tarihi (erken
+# önce), sonra slug. Uygun film < FAVORI_MIN ise favoriler yok (None). `diff` yalnızca
+# vote_count >= HOT_MIN_OY olan filmlerde hesaplanır (hot_take ile aynı kural), yoksa None.
+FAVORI_MAX = 5
+FAVORI_MIN = 3
+# Bu puanın altındaki film favori sayılmaz.
+FAVORI_MIN_PUAN = 3.5
+
+# --- jenerik ---
+# Yılın benzersiz filmlerine göre en çok JENERIK_MAX yönetmen ve oyuncu (film sayısı çoktan aza,
+# eşitlikte ad). Oyuncu: yalnızca billing sırası ilk OYUNCU_BILLING. İkisi de boşsa jenerik yok.
+JENERIK_MAX = 12

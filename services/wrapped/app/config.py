@@ -48,11 +48,20 @@ class Settings(BaseSettings):
     # ZIP'te boxd.it -> slug çözümü yalnızca bu yıllardaki izlemeler için (virgülle ayrık;
     # boş = bu yıl ve önceki yıl). Diğer filmler boxd-<kod> anahtarıyla kalır.
     zip_resolve_years: str = ""
+    # ZIP akışı Letterboxd'a HİÇ istek atmaz (boxd.it çözümü ve film sayfası dahil; scrape_enabled
+    # ayarından bağımsız): eşleştirme cache -> başlık+yıl -> TMDB araması. true: eski davranış
+    # (boxd.it ile slug çözümü + film sayfasından TMDB id; yalnızca bütçe elverirse, bkz.
+    # zip_resolve_years).
+    zip_letterboxd_resolve: bool = False
 
     # TMDB (https://developer.themoviedb.org); yoksa enrichment ve başlık araması atlanır.
     tmdb_api_key: str = ""
     tmdb_base: str = "https://api.themoviedb.org/3"
+    # Her iş parçacığının TMDB isteğinden önceki bekleyişi (sn); global kilit değil.
     tmdb_delay: float = 0.1
+    # Eşzamanlı TMDB istek/poster havuzu (iş parçacığı sayısı). 8 x ~0,1 sn bekleyiş TMDB'nin
+    # ~50 istek/sn sınırının altında kalır; 429 gelirse Retry-After havuz genelinde beklenir.
+    tmdb_concurrency: int = Field(8, ge=1, le=32)
 
     # Poster cache (ayrı volume, yedeksiz; Docker'da /posters). TMDB şartı: bilgi en çok 6 ay
     # cache'lenir -> bu süreyi (gün) aşan dosya yeniden indirilir. 150 < 180.

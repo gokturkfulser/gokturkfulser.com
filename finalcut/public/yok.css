@@ -1,4 +1,37 @@
-body { margin: 0; background: #0b0c0e; color: #f1ede4; font-family: system-ui, sans-serif; }
-.yok { max-width: 30rem; margin: 20vh auto 0; padding: 0 1.25rem; }
-.yok h1 { font-size: 4rem; margin: 0; color: #4fd1d9; }
-.yok a { color: #4fd1d9; }
+/* 404: açılış sayfasının renkleri ve tipografisi (yazı tipi dosyası hash'li olduğundan burada sistem yazı tipi) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f6f3ec;
+  color: #141210;
+  font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.yok-bant {
+  display: flex;
+  height: 240px;
+}
+.yok-bant i {
+  flex: 1;
+}
+.yok-bant i:nth-child(1) { background: #a3401f; }
+.yok-bant i:nth-child(2) { background: #d9b45a; }
+.yok-bant i:nth-child(3) { background: #3f6f86; }
+.yok-bant i:nth-child(4) { background: #1c2a44; }
+.yok-bant i:nth-child(5) { background: #6b7a3a; }
+.yok { max-width: 34rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+.yok h1 { margin: 0; font-size: clamp(6rem, 34vw, 11rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; }
+.yok p { margin: 1rem 0 0; font-size: 1.125rem; color: #4a453d; }
+.yok .dugme {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin: 1.25rem 0.5rem 0 0;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: #141210;
+  color: #f6f3ec;
+  font-weight: 700;
+  text-decoration: none;
+}
+.yok .dugme:focus-visible { outline: 3px solid #141210; outline-offset: 3px; }
+.yok .ikincil { background: transparent; color: #141210; box-shadow: inset 0 0 0 2px #141210; }

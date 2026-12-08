@@ -2,7 +2,7 @@
 // world-atlas kimlikleri ISO numeriktir; ulke-kodlari.ts alpha-2'ye çevirir.
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
-import atlas from 'world-atlas/countries-110m.json';
+import atlas from 'world-atlas/countries-110m.json' with { type: 'json' };
 import { s } from './dom.ts';
 import { NUMERIK_ALFA2 } from './ulke-kodlari.ts';
 

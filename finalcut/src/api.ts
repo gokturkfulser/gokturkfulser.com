@@ -3,8 +3,8 @@ import { ayarCoz, GUVENLI_AYAR, type ServisAyari } from './ayar.ts';
 // Servis istemcisi. API taban adresi build-time değişkenden gelir (VITE_WRAPPED_API).
 // Sunucu kullanıcıya metin döndürmez: hata yanıtları `detail.code`, aşamalar `stage_code`.
 export const API: string = (
-  import.meta.env.VITE_WRAPPED_API ||
-  (import.meta.env.DEV ? 'http://localhost:8000' : 'https://wrapped.gokturkfulser.com')
+  import.meta.env?.VITE_WRAPPED_API ||
+  (import.meta.env?.DEV ? 'http://localhost:8000' : 'https://wrapped.gokturkfulser.com')
 ).replace(/\/$/, '');
 
 export type ImportStatus = {
@@ -26,6 +26,10 @@ export type ImportStatus = {
   estimated_wait_seconds: number | null;
   wait_reason: 'budget' | 'breaker' | null;
   blocked_until: string | null;
+  /** Önce istenen yıl hazır olunca dolar (status hâlâ 'running' olabilir); story açılabilir. */
+  ready_year?: number | null;
+  /** Hazır yıldan sonra arka planda süren işin ilerlemesi (0–100). */
+  background_progress?: number | null;
 };
 
 export type Aday = { id: number; title: string | null; year: number | null; score: number };
@@ -182,7 +186,7 @@ export type Stats = {
     without_poster: number;
   } | null;
   yilin_paleti: {
-    colors: { hex: string; films: number; example: FilmRef }[];
+    colors: { hex: string; films: number; example: FilmRef; name?: string }[];
     voters: number;
     gray_films: number;
     without_color: number;
@@ -192,7 +196,14 @@ export type Stats = {
     edges: { a: string; b: string; films: number }[];
     strongest: { a: string; b: string; films: number }[];
   } | null;
+  /** Yılın favorileri (3–5 film; puan desc). Eski servis sürümlerinde yok olabilir. */
+  favoriler?: { films: Favori[] } | null;
+  /** Jenerik için yönetmen ve oyuncu adları (yıldaki film sayısına göre). */
+  jenerik?: { directors: JenerikKisi[]; cast: JenerikKisi[] } | null;
 };
+
+export type Favori = FilmRef & { rating: number; liked: boolean | null; diff: number | null; watched_date: string };
+export type JenerikKisi = { name: string; films: number };
 
 export type GunOzeti = {
   date: string;

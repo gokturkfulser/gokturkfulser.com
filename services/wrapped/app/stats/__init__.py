@@ -10,8 +10,10 @@ from app.stats import (
     ag,
     en_uzun_seri,
     en_yogun_hafta,
+    favoriler,
     heatmap,
     hot_take,
+    jenerik,
     kisa_filmler,
     kisiler,
     maraton_gunleri,
@@ -52,4 +54,6 @@ def compute(data: YearData) -> Stats:
         poster_mozaik=poster_mozaik.hesapla(data),
         yilin_paleti=yilin_paleti.hesapla(data),
         ag=ag.hesapla(data),
+        favoriler=favoriler.hesapla(data),
+        jenerik=jenerik.hesapla(data),
     )

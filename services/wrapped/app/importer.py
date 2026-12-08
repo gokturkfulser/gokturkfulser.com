@@ -23,7 +23,8 @@ from app.models import (
     WatchlistItem,
     utcnow,
 )
-from app.posters import PosterStore, renk_cikar
+from app.pool import pmap
+from app.posters import PosterRenk, PosterStore, renk_cikar
 from app.tmdb import MIN_SEARCH_CONFIDENCE, SearchHit, TmdbClient
 
 logger = logging.getLogger(__name__)
@@ -227,11 +228,93 @@ def _insert_watchlist(session: Session, owner: dict, source: str, result: Source
         )
 
 
+def store_matches(refs: list[FilmRef]) -> None:
+    """Sonradan (arka plan) bulunan TMDB eşleşmelerini ve adayları films tablosuna yazar."""
+    if not refs:
+        return
+    with session_scope() as s:
+        _upsert_films(s, refs)
+
+
+_YAZMA_PARTISI = 25  # havuz sonuçları bu kadarlık gruplar halinde tek transaction'da yazılır
+
+
+class _Sonuc:
+    """enrich_tmdb havuz çıktısı (iş parçacığında üretilir, ana iş parçacığında DB'ye yazılır)."""
+
+    __slots__ = ("candidate", "data", "dead", "kind", "match", "tid")
+
+    def __init__(self, data, tid, kind, match, candidate, dead):  # noqa: ANN001
+        self.data, self.tid, self.kind = data, tid, kind
+        self.match, self.candidate, self.dead = match, candidate, dead
+
+
+def _enrich_one(tmdb: TmdbClient, row: tuple) -> _Sonuc | None:
+    slug, tid, kind, title, year = row
+    match: tuple[str, float] | None = None
+    candidate: SearchHit | None = None
+    dead = False
+    try:
+        data = tmdb.details(tid, kind)
+        if data is None:
+            dead = True
+            found = tmdb.search(title, year)
+            if found and found.score >= MIN_SEARCH_CONFIDENCE:
+                data = tmdb.movie(found.id)
+                if data is not None:
+                    tid, kind, match, dead = found.id, "movie", ("search", found.score), False
+            if data is None:
+                candidate = found
+    except Exception:
+        logger.exception("tmdb hatası", extra={"tmdb_id": tid})
+        return None
+    return _Sonuc(data, tid, kind, match, candidate, dead)
+
+
+def _enrich_yaz(batch: list[tuple[str, _Sonuc]]) -> int:
+    done = 0
+    with session_scope() as s:
+        for slug, r in batch:
+            film = s.get(Film, slug)
+            if film is None:
+                continue
+            if r.data is not None:
+                film.tmdb_json, film.tmdb_fetched_at = r.data, utcnow()
+                if r.match:
+                    film.tmdb_id, film.tmdb_type = r.tid, r.kind
+                    film.tmdb_match, film.tmdb_match_confidence = r.match
+                    film.tmdb_candidate_id = film.tmdb_candidate_title = None
+                    film.tmdb_candidate_year = film.tmdb_candidate_score = None
+                done += 1
+            elif r.dead:
+                # TMDB'de karşılığı olmayan id: eşleşmemiş say, aday (varsa) incelenebilsin
+                film.tmdb_id = film.tmdb_type = film.tmdb_match = None
+                film.tmdb_match_confidence = None
+                if r.candidate:
+                    film.tmdb_candidate_id, film.tmdb_candidate_title = (
+                        r.candidate.id,
+                        r.candidate.title,
+                    )
+                    film.tmdb_candidate_year, film.tmdb_candidate_score = (
+                        r.candidate.year,
+                        r.candidate.score,
+                    )
+    return done
+
+
 def enrich_tmdb(
-    tmdb: TmdbClient, slugs: list[str], progress: Callable[[int, str], None], lo: int, hi: int
+    tmdb: TmdbClient,
+    slugs: list[str],
+    progress: Callable[..., None],
+    lo: int,
+    hi: int,
+    *,
+    workers: int = 1,
+    should_stop: Callable[[], bool] | None = None,
 ) -> int:
     """tmdb_id olan, tmdb_json'u olmayan filmleri zenginleştirir (tür 'tv' ise /tv/{id}).
 
+    İstekler `workers` iş parçacıklı havuzda; sonuçlar ana iş parçacığında gruplar halinde yazılır.
     Kimlik 404 ise (TMDB'de olmayan kayıt) başlık+yıl aramasına düşer; güven >= 0.7 ise id
     değiştirilir (`tmdb_match='search'`). Olmazsa ölü id temizlenir (film unmatched olur) ve
     en iyi aday + puan saklanır. Dönen: başarılı sayı."""
@@ -250,51 +333,18 @@ def enrich_tmdb(
             )
         ]
     done = 0
-    for i, (slug, tid, kind, title, year) in enumerate(todo, 1):
+    batch: list[tuple[str, _Sonuc]] = []
+    for i, (row, out) in enumerate(
+        pmap(lambda r: _enrich_one(tmdb, r), todo, workers, should_stop=should_stop), 1
+    ):
         progress(lo + (hi - lo) * i // max(len(todo), 1), "tmdb_enrich", i, len(todo))
-        match: tuple[str, float] | None = None
-        candidate: SearchHit | None = None
-        dead = False
-        try:
-            data = tmdb.details(tid, kind)
-            if data is None:
-                dead = True
-                found = tmdb.search(title, year)
-                if found and found.score >= MIN_SEARCH_CONFIDENCE:
-                    data = tmdb.movie(found.id)
-                    if data is not None:
-                        tid, kind, match, dead = found.id, "movie", ("search", found.score), False
-                if data is None:
-                    candidate = found
-        except Exception:
-            logger.exception("tmdb hatası", extra={"tmdb_id": tid})
+        if out is None:
             continue
-        with session_scope() as s:
-            film = s.get(Film, slug)
-            if film is None:
-                continue
-            if data is not None:
-                film.tmdb_json, film.tmdb_fetched_at = data, utcnow()
-                if match:
-                    film.tmdb_id, film.tmdb_type = tid, kind
-                    film.tmdb_match, film.tmdb_match_confidence = match
-                    film.tmdb_candidate_id = film.tmdb_candidate_title = None
-                    film.tmdb_candidate_year = film.tmdb_candidate_score = None
-                done += 1
-            elif dead:
-                # TMDB'de karşılığı olmayan id: eşleşmemiş say, aday (varsa) incelenebilsin
-                film.tmdb_id = film.tmdb_type = film.tmdb_match = None
-                film.tmdb_match_confidence = None
-                if candidate:
-                    film.tmdb_candidate_id, film.tmdb_candidate_title = (
-                        candidate.id,
-                        candidate.title,
-                    )
-                    film.tmdb_candidate_year, film.tmdb_candidate_score = (
-                        candidate.year,
-                        candidate.score,
-                    )
-    return done
+        batch.append((row[0], out))
+        if len(batch) >= _YAZMA_PARTISI:
+            done += _enrich_yaz(batch)
+            batch = []
+    return done + _enrich_yaz(batch)
 
 
 def _poster_sifirla(film: Film) -> None:
@@ -303,16 +353,50 @@ def _poster_sifirla(film: Film) -> None:
     film.poster_gray = film.poster_colors_at = None
 
 
+def _renk_one(store: PosterStore, row: tuple) -> tuple[str, PosterRenk] | None:
+    slug, tid, path = row
+    try:
+        file = store.al("w185", tid, path)
+        if file is None:
+            return None
+        return slug, renk_cikar(file.read_bytes())
+    except Exception:
+        logger.exception("poster rengi hatası", extra={"tmdb_id": tid})
+        return None
+
+
+def _renk_yaz(batch: list[tuple[str, PosterRenk]]) -> int:
+    done = 0
+    with session_scope() as s:
+        for slug, renk in batch:
+            film = s.get(Film, slug)
+            if film is None:
+                continue
+            film.poster_dominant = renk.dominant
+            film.poster_palette = renk.palette
+            film.poster_hue = renk.hue
+            film.poster_lightness = renk.lightness
+            film.poster_saturation = renk.saturation
+            film.poster_gray = renk.gray
+            film.poster_colors_at = utcnow()
+            done += 1
+    return done
+
+
 def poster_colors(
     store: PosterStore,
     slugs: list[str],
-    progress: Callable[[int, str], None],
+    progress: Callable[..., None],
     lo: int,
     hi: int,
+    *,
+    workers: int = 1,
+    should_stop: Callable[[], bool] | None = None,
 ) -> int:
     """Posteri bilinen, rengi henüz çıkarılmamış filmler için w185 posteri indirip (disk cache)
-    baskın renk + palet yazar. Film başına bir kez (ortak cache); poster indirilemezse film
-    sonraki importta yeniden denenir. Dönen: renk yazılan film sayısı."""
+    baskın renk + palet yazar. İndirme ve renk analizi `workers` iş parçacıklı havuzda, DB yazımı
+    ana iş parçacığında gruplar halinde. Film başına bir kez (ortak cache); poster indirilemezse
+    film sonraki importta yeniden denenir. Dönen: renk yazılan film sayısı."""
     with session_scope() as s:
         todo = [
             (f.letterboxd_slug, f.tmdb_id, (f.tmdb_json or {}).get("poster_path"))
@@ -327,29 +411,18 @@ def poster_colors(
         ]
     todo = [t for t in todo if t[2]]
     done = 0
-    for i, (slug, tid, path) in enumerate(todo, 1):
+    batch: list[tuple[str, PosterRenk]] = []
+    for i, (_row, out) in enumerate(
+        pmap(lambda r: _renk_one(store, r), todo, workers, should_stop=should_stop), 1
+    ):
         progress(lo + (hi - lo) * i // max(len(todo), 1), "poster_colors", i, len(todo))
-        try:
-            file = store.al("w185", tid, path)
-            if file is None:
-                continue
-            renk = renk_cikar(file.read_bytes())
-        except Exception:
-            logger.exception("poster rengi hatası", extra={"tmdb_id": tid})
+        if out is None:
             continue
-        with session_scope() as s:
-            film = s.get(Film, slug)
-            if film is None:
-                continue
-            film.poster_dominant = renk.dominant
-            film.poster_palette = renk.palette
-            film.poster_hue = renk.hue
-            film.poster_lightness = renk.lightness
-            film.poster_saturation = renk.saturation
-            film.poster_gray = renk.gray
-            film.poster_colors_at = utcnow()
-        done += 1
-    return done
+        batch.append(out)
+        if len(batch) >= _YAZMA_PARTISI:
+            done += _renk_yaz(batch)
+            batch = []
+    return done + _renk_yaz(batch)
 
 
 def _tmdb_sil(film: Film) -> None:

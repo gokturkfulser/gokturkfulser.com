@@ -74,6 +74,10 @@ class Import(Base):
     error_code: Mapped[str | None] = mapped_column(String(40))
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
     finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime)
+    # ZIP: story'si açılabilecek ilk yıl hazır olunca dolar (status hâlâ 'running' olabilir: diğer
+    # yıllar/watchlist arka planda sürer). background_progress: arka plan işi yüzdesi (0-100).
+    ready_year: Mapped[int | None] = mapped_column(Integer)
+    background_progress: Mapped[int | None] = mapped_column(Integer)
     # scrape'te kullanıcı adı (profil işlem sırasında oluşur); ZIP'te profile.csv'deki ad (yalnızca
     # görüntü için; hiçbir veri bu ada bağlanmaz).
     username: Mapped[str | None] = mapped_column(String(64))

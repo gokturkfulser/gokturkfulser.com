@@ -50,7 +50,7 @@ def test_lying_header_is_caught_by_read_cap(monkeypatch):
     assert exc.value.code == "zip_too_large"
 
 
-def _source(calls, data=None, years=frozenset({2026}), tmdb=None):
+def _source(calls, data=None, years=frozenset({2026}), tmdb=None, legacy=True):
     return ZipSource(
         data or make_zip(SYNTH_ZIP),
         lb_client(letterboxd_handler(calls)),
@@ -59,6 +59,7 @@ def _source(calls, data=None, years=frozenset({2026}), tmdb=None):
         max_files=50,
         max_uncompressed=10_000_000,
         resolve_years=set(years),
+        letterboxd_resolve=legacy,
     )
 
 
@@ -110,6 +111,7 @@ def test_zip_falls_back_to_tmdb_search_when_boxd_blocked(database):
         max_files=50,
         max_uncompressed=10_000_000,
         resolve_years={2026},
+        letterboxd_resolve=True,
     )
     result = src.fetch(lambda *_: None)
     bir = next(d for d in result.diary if d.film.title == "Film Bir")

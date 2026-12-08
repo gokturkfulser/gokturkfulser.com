@@ -14,6 +14,7 @@ import colorsys
 import io
 import logging
 import os
+import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -169,7 +170,7 @@ class PosterStore:
         except UnidentifiedImageError, OSError:
             return None
         hedef.parent.mkdir(parents=True, exist_ok=True)
-        tmp = hedef.with_suffix(f".{os.getpid()}.tmp")
+        tmp = hedef.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
         tmp.write_bytes(resp.content)
         tmp.replace(hedef)
         return hedef
