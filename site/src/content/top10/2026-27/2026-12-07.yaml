@@ -1,0 +1,191 @@
+# Gemini ile üretildi: 2026-12-08T10:36:44.117Z, model gemini-3.8-flash
+
+tarih: 2026-12-07
+video: https://www.youtube.com/watch?v=XgbHI0dAG1I
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: düşük (oy 1/3)
+  # diğer: Jaylen Slawson 1/3
+  # diğer: Jay Huff + Jalen Slawson 1/3
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # uzlaşma yok
+  # eylem oyu 2/3
+  # benzer ad, aynı kişi mi? Jalen Slawson / Jaylen Slawson; aynıysa sözlüğe ekle, farklıysa yoksay
+  # doğrulanmamış ad: Josh Christopher (sözlükte ve mevcut veride yok, güven düşük)
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Jalen Slawson receives an interior pass and detonates a ferocious one-handed poster dunk over Josh Christopher.
+    rakip: Simone Fontecchio
+    zaman: "02:16"
+    katkilar:
+      - { oyuncu: Jalen Slawson, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+        - eylem oyu 2/3
+        - benzer ad, aynı kişi mi? Jalen Slawson / Jaylen Slawson; aynıysa sözlüğe ekle, farklıysa yoksay
+        - "doğrulanmamış ad: Josh Christopher (sözlükte ve mevcut veride yok, güven düşük)"
+      alternatifler:
+        - "diğer: Jaylen Slawson 1/3"
+        - "diğer: Jay Huff + Jalen Slawson 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Haliburton creates the highlight with a flashy behind-the-back bounce pass on the break.
+  - sira: 2
+    eylem: pas
+    etiketler: [ sirt_arkasi, hizli_hucum ]
+    aciklama: Tyrese Haliburton threads a behind-the-back pass on the break to Pascal Siakam for the dunk.
+    zaman: "01:56"
+    katkilar:
+      - { oyuncu: Tyrese Haliburton, takim: IND, rol: pasor, pay: 70 }
+      - { oyuncu: Pascal Siakam, takim: IND, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Haliburton creates the highlight with a flashy behind-the-back bounce pass on the break."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: blok
+    aciklama: Collin Murray-Boyles recovers from behind to pin Dennis Schröder's layup off the glass.
+    rakip: Dennis Schröder
+    zaman: "01:42"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: orta_mesafe
+    aciklama: Tyrese Haliburton drives, executes an up-and-under step-through, and finishes a reverse layup past Nikola Jović.
+    rakip: Nikola Jović
+    zaman: "01:24"
+    katkilar:
+      - { oyuncu: Tyrese Haliburton, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: blok
+    aciklama: Jakob Poeltl meets Dennis Schröder at the rim to swat away his layup attempt.
+    rakip: Dennis Schröder
+    zaman: "01:11"
+    katkilar:
+      - { oyuncu: Jakob Poeltl, takim: TOR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: ucluk
+    etiketler: [ and_one ]
+    aciklama: Tyrese Haliburton connects on a deep four-point play over Bam Adebayo.
+    zaman: "00:57"
+    katkilar:
+      - { oyuncu: Tyrese Haliburton, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: calim
+    etiketler: [ and_one ]
+    aciklama: Brandon Williams pulls off a Shammgod dribble move to split the defense and finish an and-one layup.
+    rakip: Trendon Watford
+    zaman: "00:39"
+    katkilar:
+      - { oyuncu: Brandon Williams, takim: GSW, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: turnike
+    etiketler: [ clutch ]
+    aciklama: Scottie Barnes caps a 54-point performance with a clutch driving floater in the closing seconds.
+    zaman: "00:25"
+    katkilar:
+      - { oyuncu: Scottie Barnes, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Matas Buzelis 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    aciklama: Nicolas Claxton drives aggressively through the lane and powers home a one-handed poster dunk.
+    zaman: "00:15"
+    katkilar:
+      - { oyuncu: Nicolas Claxton, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Matas Buzelis 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: ucluk
+    etiketler: [ bakmadan ]
+    aciklama: Stephen Curry hits a deep three-pointer and turns around before the ball drops through the net.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Stephen Curry, takim: GSW, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek

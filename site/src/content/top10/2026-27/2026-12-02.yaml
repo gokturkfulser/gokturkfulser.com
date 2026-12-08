@@ -1,0 +1,197 @@
+# Gemini ile üretildi: 2026-12-03T08:28:21.829Z, model gemini-3.8-flash
+
+tarih: 2026-12-02
+video: https://www.youtube.com/watch?v=xhpSNlwXVMc
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: turnike
+    etiketler: [ clutch, mac_kazandiran ]
+    aciklama: Bones Hyland drives along the baseline and hits a fading reverse layup off the glass in the final seconds to win the game.
+    zaman: "02:22"
+    katkilar:
+      - { oyuncu: Bones Hyland, takim: MIN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Trey Murphy III drives to the basket and cocks back for a vicious poster dunk on Walker Kessler.
+    rakip: Walker Kessler
+    zaman: "02:08"
+    katkilar:
+      - { oyuncu: Trey Murphy III, takim: NOP, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: düşük (oy 1/3)
+  # diğer: Aime Mara 1/3
+  # diğer: Aday Mara 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # uzlaşma yok
+  # benzer ad, aynı kişi mi? Aime Mara / Aday Mara; aynıysa sözlüğe ekle, farklıysa yoksay
+  # doğrulanmamış ad: Adama Bal (sözlükte ve mevcut veride yok, güven düşük)
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Rookie Adama Bal drives aggressively down the lane and throws down a monstrous poster dunk over Noah Clowney.
+    rakip: Noah Clowney
+    zaman: "01:52"
+    katkilar:
+      - { oyuncu: Aday Mara, takim: OKC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+        - benzer ad, aynı kişi mi? Aime Mara / Aday Mara; aynıysa sözlüğe ekle, farklıysa yoksay
+        - "doğrulanmamış ad: Adama Bal (sözlükte ve mevcut veride yok, güven düşük)"
+      alternatifler:
+        - "diğer: Aime Mara 1/3"
+        - "diğer: Aday Mara 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Devin Vassell curls into the lane and hammers a one-handed poster dunk over Kelly Olynyk.
+    rakip: Jakob Poeltl
+    zaman: "01:36"
+    katkilar:
+      - { oyuncu: Devin Vassell, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Brook Lopez hustles back to deny an alley-oop at one end, which leads to a fast-break alley-oop finish by Derrick Jones Jr. at the other.
+  # eylem oyu 2/3
+  - sira: 5
+    eylem: alley_oop
+    etiketler: [ clutch, hizli_hucum ]
+    aciklama: Brook Lopez blocks an alley-oop at the rim in a clutch moment and Derrick Jones Jr. finishes an alley-oop at the other end.
+    zaman: "01:20"
+    katkilar:
+      - { oyuncu: Brook Lopez, takim: LAC, rol: bloklayan, pay: 50 }
+      - { oyuncu: Derrick Jones Jr., takim: LAC, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Brook Lopez hustles back to deny an alley-oop at one end, which leads to a fast-break alley-oop finish by Derrick Jones Jr. at the other."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ windmill, hizli_hucum ]
+    aciklama: Justin Edwards breaks away in transition and elevates off two feet for a smooth windmill dunk.
+    zaman: "01:01"
+    katkilar:
+      - { oyuncu: Justin Edwards, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Kyle Kuzma attacks right down the lane and throws down a violent one-handed dunk over Mohamed Diawara.
+    rakip: Mohamed Diawara
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: Kyle Kuzma, takim: MIL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Tacko Fall swats a shot at the rim to trigger a fast break finished with an explosive dunk by V.J. Edgecombe.
+  - sira: 8
+    eylem: smac
+    etiketler: [ poster, hizli_hucum ]
+    aciklama: Tacko Fall blocks a shot inside and V.J. Edgecombe finishes the transition with a poster dunk over Nikola Jokic.
+    rakip: Nikola Jokic
+    zaman: "00:30"
+    katkilar:
+      - { oyuncu: Tacko Fall, takim: PHI, rol: bloklayan, pay: 50 }
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Tacko Fall swats a shot at the rim to trigger a fast break finished with an explosive dunk by V.J. Edgecombe."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ ters ]
+    aciklama: Aaron Nesmith drives along the baseline and elevates for an emphatic reverse slam.
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: Aaron Nesmith, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ putback ]
+    aciklama: Derrick Jones Jr. soars into the lane to throw down a high-flying putback slam.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Derrick Jones Jr., takim: LAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek

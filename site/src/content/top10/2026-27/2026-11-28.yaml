@@ -1,0 +1,184 @@
+# Gemini ile üretildi: 2026-11-29T15:58:21.594Z, model gemini-3.8-flash
+
+tarih: 2026-11-28
+video: https://www.youtube.com/watch?v=2nyDZj0OQuE
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Alperen Sengun rips through the defense and throws down a thunderous two-handed poster dunk over Adem Bona.
+    rakip: Rayan Rupert
+    zaman: "02:02"
+    katkilar:
+      - { oyuncu: Alperen Sengun, takim: HOU, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: AJ Dybantsa curls off a screen and detonates a massive poster slam over Goga Bitadze.
+    zaman: "01:48"
+    katkilar:
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Jordan Hawkins sprints back on defense to pin T.J. McConnell's fast-break layup against the glass.
+    rakip: T.J. McConnell
+    zaman: "01:31"
+    katkilar:
+      - { oyuncu: Jordan Hawkins, takim: CHI, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ clutch ]
+    aciklama: Coby White chases down and blocks Day'Ron Sharpe's dunk attempt at the rim in the final seconds.
+    rakip: Day'Ron Sharpe
+    zaman: "01:17"
+    katkilar:
+      - { oyuncu: Coby White, takim: CHA, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Grant Nelson hustles back and swats Grant Williams' shot attempt at the rim.
+    rakip: Grant Williams
+    zaman: "01:05"
+    katkilar:
+      - { oyuncu: Grant Nelson, takim: BKN, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Matas Buzelis drives down the middle of the paint and throws down a soaring one-handed slam.
+    zaman: "00:51"
+    katkilar:
+      - { oyuncu: Matas Buzelis, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Aaron Nesmith elevates and pins Tre Jones' driving layup against the glass.
+    rakip: Tre Jones
+    zaman: "00:40"
+    katkilar:
+      - { oyuncu: Aaron Nesmith, takim: IND, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: calim
+    etiketler: [ crossover ]
+    aciklama: Tyrese Maxey drops Jabari Smith Jr. with a nasty crossover before stepping back to hit the three.
+    rakip: Jabari Smith Jr.
+    zaman: "00:26"
+    katkilar:
+      - { oyuncu: Tyrese Maxey, takim: PHI, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Handles 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 9
+    eylem: calim
+    etiketler: [ crossover ]
+    aciklama: Coby White creates space off the dribble against Yegor Demin and sinks the step-back three-pointer.
+    rakip: Egor Demin
+    zaman: "00:13"
+    katkilar:
+      - { oyuncu: Coby White, takim: CHA, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Handles 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Anthony Gill 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Will Riley attacks the rim and throws down a strong dunk.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Will Riley, takim: WAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Anthony Gill 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek

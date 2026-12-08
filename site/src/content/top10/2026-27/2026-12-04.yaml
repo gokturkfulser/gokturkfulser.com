@@ -1,0 +1,198 @@
+# Gemini ile üretildi: 2026-12-05T16:00:57.768Z, model gemini-3.8-flash
+
+tarih: 2026-12-04
+video: https://www.youtube.com/watch?v=Uw5_fRgg_wo
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: orta (oy 2/3)
+  # diğer: Kyrie Irving + Daniel Gafford 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Daniel Gafford rises up and hammers home an explosive two-handed poster dunk over Victor Wembanyama.
+    rakip: Victor Wembanyama
+    zaman: "01:59"
+    katkilar:
+      - { oyuncu: Daniel Gafford, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Kyrie Irving + Daniel Gafford 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: LeBron James drives down the lane and throws down a ferocious one-handed poster dunk over Onyeka Okongwu.
+    zaman: "01:49"
+    katkilar:
+      - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ tek_el, poster ]
+    aciklama: Cooper Flagg drives baseline and elevates over Victor Wembanyama for a strong one-handed slam.
+    rakip: Victor Wembanyama
+    zaman: "01:38"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Adem Bona pins Kingston Flemings' driving layup attempt against the backboard for a huge block.
+    rakip: Kingston Flemings
+    zaman: "01:27"
+    katkilar:
+      - { oyuncu: Adem Bona, takim: PHI, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: calim
+    etiketler: [ crossover ]
+    aciklama: Jalen Johnson shakes Jabari Walker out of his shoes with a sharp crossover before sinking the fadeaway.
+    rakip: Jabari Walker
+    zaman: "01:12"
+    katkilar:
+      - { oyuncu: Jalen Johnson, takim: ATL, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: blok
+    aciklama: Victor Wembanyama elevates at the rim to emphatically reject Cooper Flagg's shot attempt.
+    rakip: Cooper Flagg
+    zaman: "00:59"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 30/70 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Edgecombe pushes the fast break and lofts a perfect alley-oop pass.
+  # pay oyu 2/3
+  - sira: 7
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: V.J. Edgecombe lofts a fast-break alley-oop pass to LeBron James for a two-handed slam.
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: pasor, pay: 30 }
+      - { oyuncu: LeBron James, takim: PHI, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 30/70 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Edgecombe pushes the fast break and lofts a perfect alley-oop pass."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: ucluk
+    etiketler: [ son_saniye ]
+    aciklama: Cooper Flagg banks in a deep contested three-pointer over two defenders at the first-quarter buzzer.
+    zaman: "00:30"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: V.J. Edgecombe 1/3
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Maxey spots Edgecombe cutting and delivers the high lob from beyond the arc.
+  # eylem oyu 2/3
+  - sira: 9
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: V.J. Edgecombe skies for a high-flying two-handed alley-oop finish off the lob from Tyrese Maxey.
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: Tyrese Maxey, takim: PHI, rol: pasor, pay: 30 }
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: V.J. Edgecombe 1/3"
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Maxey spots Edgecombe cutting and delivers the high lob from beyond the arc."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Maxey creates the fast break with a steal and delivers a precise transition lob.
+  - sira: 10
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: Tyrese Maxey steals the ball and feeds V.J. Edgecombe for an alley-oop dunk on the break.
+    zaman: "00:00"
+    katkilar:
+      - { oyuncu: Tyrese Maxey, takim: PHI, rol: pasor, pay: 50 }
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Maxey creates the fast break with a steal and delivers a precise transition lob."

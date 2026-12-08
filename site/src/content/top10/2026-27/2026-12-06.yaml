@@ -1,0 +1,211 @@
+# Gemini ile üretildi: 2026-12-07T20:23:11.795Z, model gemini-3.8-flash
+
+tarih: 2026-12-06
+video: https://www.youtube.com/watch?v=ee-9VPdE1DY
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, hizli_hucum, tek_el ]
+    aciklama: Jonathan Kuminga secures the loose ball, pushes in transition, and detonates a one-handed poster dunk over Brook Lopez.
+    rakip: Brook Lopez
+    zaman: "02:18"
+    katkilar:
+      - { oyuncu: Jonathan Kuminga, takim: MIN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ putback, ters ]
+    aciklama: Aaron Gordon crashes in from the perimeter to cleanly throw down a ferocious two-handed putback dunk.
+    zaman: "02:05"
+    katkilar:
+      - { oyuncu: Aaron Gordon, takim: DEN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Aday Mara crashes the glass and throws down a thunderous putback slam over Walker Kessler.
+    rakip: Walker Kessler
+    zaman: "01:48"
+    katkilar:
+      - { oyuncu: Aday Mara, takim: OKC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Dunn delivers the lob pass into the paint off the drive.
+  - sira: 4
+    eylem: alley_oop
+    etiketler: [ poster, tek_el ]
+    aciklama: Isaiah Jackson reaches way back to corral an alley-oop pass from Kris Dunn and slams it over Rudy Gobert.
+    rakip: Rudy Gobert
+    zaman: "01:34"
+    katkilar:
+      - { oyuncu: Kris Dunn, takim: LAC, rol: pasor, pay: 30 }
+      - { oyuncu: Isaiah Jackson, takim: LAC, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Dunn delivers the lob pass into the paint off the drive."
+  # güven: orta (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # pay diğer: 50/50 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Gobert lofts a perfect alley-oop pass from the paint.
+  # eylem oyu 2/3
+  # pay oyu 2/3
+  - sira: 5
+    eylem: smac
+    etiketler: [ clutch, mac_kazandiran ]
+    aciklama: Rudy Gobert finds Jonathan Kuminga for a clutch, go-ahead alley-oop dunk with seconds remaining.
+    zaman: "01:19"
+    katkilar:
+      - { oyuncu: Rudy Gobert, takim: MIN, rol: pasor, pay: 30 }
+      - { oyuncu: Jonathan Kuminga, takim: MIN, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+        - pay oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+        - "pay diğer: 50/50 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Gobert lofts a perfect alley-oop pass from the paint."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: blok
+    aciklama: Goga Bitadze meets Jaylon Tyson at the apex and swats away his layup attempt at the rim.
+    rakip: Jaylon Tyson
+    zaman: "01:03"
+    katkilar:
+      - { oyuncu: Goga Bitadze, takim: ORL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Sengun throws a pinpoint alley-oop pass over the defense.
+  - sira: 7
+    eylem: alley_oop
+    aciklama: Alperen Sengun lofts a high lob to Amen Thompson for a powerful alley-oop dunk.
+    zaman: "00:48"
+    katkilar:
+      - { oyuncu: Alperen Sengun, takim: HOU, rol: pasor, pay: 50 }
+      - { oyuncu: Amen Thompson, takim: HOU, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Sengun throws a pinpoint alley-oop pass over the defense."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Ousmane Dieng glides into the lane and hammers down a one-handed poster dunk.
+    zaman: "00:34"
+    katkilar:
+      - { oyuncu: Ousmane Dieng, takim: MIL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: George delivers the bounce pass to Bailey cutting along the baseline.
+  # eylem oyu 2/3
+  - sira: 9
+    eylem: alley_oop
+    etiketler: [ ters, tek_el ]
+    aciklama: Keyonte George feeds Ace Bailey along the baseline for an emphatic one-handed reverse dunk.
+    zaman: "00:20"
+    katkilar:
+      - { oyuncu: Keyonte George, takim: UTA, rol: pasor, pay: 30 }
+      - { oyuncu: Ace Bailey, takim: UTA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: George delivers the bounce pass to Bailey cutting along the baseline."
+  # güven: orta (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # pay diğer: 70/30 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Johnson makes the chase-down block from behind to trigger the fast break.
+  # eylem oyu 2/3
+  # pay oyu 2/3
+  - sira: 10
+    eylem: blok
+    etiketler: [ hizli_hucum, clutch ]
+    aciklama: AJ Johnson rejects Josh Hart at the rim to spark a fast-break dunk for Bilal Coulibaly.
+    rakip: Josh Hart
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+        - pay oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+        - "pay diğer: 70/30 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Johnson makes the chase-down block from behind to trigger the fast break."

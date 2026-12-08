@@ -1,0 +1,93 @@
+# Gemini ile üretildi: 2026-12-06T16:02:06.322Z, model gemini-3.8-flash
+
+tarih: 2026-12-05
+video: https://www.youtube.com/watch?v=nbVaDexzyv8
+tur: top5
+kaynak: gemini
+inceleme: onaylandi
+elle_duzenlendi: true
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: calim
+    etiketler: [ bacak_arasi, and_one ]
+    aciklama: Paul George beats Duncan Robinson with a between-the-legs dribble and euro-steps past Tolu Smith to convert an and-one layup.
+    rakip: Duncan Robinson
+    zaman: "01:20"
+    katkilar:
+      - { oyuncu: Paul George, takim: BOS, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Ausar Thompson elevates from the weak side to swat away Neemias Queta's dunk attempt at the rim.
+    rakip: Neemias Queta
+    zaman: "01:01"
+    katkilar:
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ putback, poster, tek_el ]
+    aciklama: Zach Edey cleans up a miss with a ferocious one-handed putback slam over Donovan Clingan.
+    rakip: Donovan Clingan
+    zaman: "00:43"
+    katkilar:
+      - { oyuncu: Zach Edey, takim: MEM, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: orta_mesafe
+    etiketler: [ son_saniye ]
+    aciklama: Payton Pritchard side-steps Isaiah Joe and sinks a buzzer-beating teardrop from just inside the elbow to beat the third-quarter horn.
+    zaman: "00:19"
+    katkilar:
+      - { oyuncu: Payton Pritchard, takim: BOS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Huerter executes a spectacular wrap-around pass along the baseline around Tatum to set up the corner shot.
+  - sira: 5
+    eylem: pas
+    aciklama: Kevin Huerter delivers a brilliant wrap-around baseline pass around Jayson Tatum to Duncan Robinson for a corner three.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Kevin Huerter, takim: DET, rol: pasor, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Huerter executes a spectacular wrap-around pass along the baseline around Tatum to set up the corner shot."
