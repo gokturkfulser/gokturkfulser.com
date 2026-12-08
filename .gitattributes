@@ -4,3 +4,19 @@
 infra/** text eol=lf
 services/** text eol=lf
 .github/workflows/*.yml text eol=lf
+
+# İkili dosyalar: yukarıdaki "services/** text eol=lf" kuralı bunları da metin sayıp CRLF -> LF çevirerek bozuyordu (yazı tipleri).
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.gz binary
+*.sqlite binary
+*.db binary

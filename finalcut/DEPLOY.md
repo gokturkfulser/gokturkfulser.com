@@ -45,9 +45,9 @@ Gerekmiyor. Servis adresi (`wrapped.gokturkfulser.com`) kodda sabittir; Worker'�
 
 `lab.gokturkfulser.com/wrapped/*` → finalcut 301'leri `lab/public/_redirects`'tedir; **lab Worker'ının yeniden deploy edilmesiyle** devreye girer (lab build'i bu değişiklikle tetiklenir). Finalcut custom domain'i bağlanmadan lab'ı deploy ederseniz eski linkler henüz açılmayan bir adrese gider; sırayı bu şekilde tutun: önce finalcut deploy + domain, sonra lab.
 
-## 7. Servis CORS (VPS)
+## 7. Servis (VPS, Contabo)
 
-`services/wrapped` yeni imajla (CORS origin'i `https://finalcut.gokturkfulser.com`, OG uçları) VPS'te güncellenmeden Final Cut veri çekemez ve OG görselleri çalışmaz. `service-wrapped.yml` main'de imajı üretir; VPS'te güncelleme `infra/` akışıyla yapılır. `CORS_ORIGINS` ortam değişkenini elle ayarladıysanız `https://lab.gokturkfulser.com`'u `https://finalcut.gokturkfulser.com` ile değiştirin.
+Final Cut'ın verisi `wrapped.gokturkfulser.com`'dan gelir; servis ayakta olmadan form, hikâyeler ve OG görselleri çalışmaz. VPS kurulumu ve servis adımları [infra/README.md](../infra/README.md) "VPS alındığı gün (Contabo)" bölümündedir (7. adım: `wrapped` + `CORS_ORIGINS=https://finalcut.gokturkfulser.com`). **Sıra:** önce servis ve 7. adımdaki `curl` kontrolleri, sonra bu Worker'ın domain'i, en son lab yeniden deploy.
 
 ## 8. Doğrulama
 

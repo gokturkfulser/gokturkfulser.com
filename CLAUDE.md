@@ -17,6 +17,7 @@ Sonraki tüm görevler adları buradan okur; başka yerde sabit kodlamak yerine 
   - nba-daily-top10-control → nba-daily-top10-control.gokturkfulser.com (Cloudflare Access arkasında; yalnızca sahibi)
 - servis image'ları: `ghcr.io/gokturkfulser/gokturkfulser-<app>`, adresleri `<app>.gokturkfulser.com`
 - tunnel: gokturkfulser-vps
+- VPS: Contabo (x86, Ubuntu 24.04, Almanya); kurulum `infra/README.md` "VPS alındığı gün (Contabo)"
 - yedek bucket: gokturkfulser-backup
 
 ## Repo yapısı

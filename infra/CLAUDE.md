@@ -1,6 +1,6 @@
 # infra/
 
-Tek Hetzner VPS'in altyapı kodu. Adlar kök CLAUDE.md'den okunur (tunnel `gokturkfulser-vps`, bucket
+Tek VPS'in (şu an Contabo, x86, Ubuntu 24.04) altyapı kodu; sağlayıcıya özgü kod yoktur. Adlar kök CLAUDE.md'den okunur (tunnel `gokturkfulser-vps`, bucket
 `gokturkfulser-backup`, image `ghcr.io/gokturkfulser/gokturkfulser-<app>`, `<app>.gokturkfulser.com`).
 Kullanım ve VPS günü adımları: [README.md](README.md).
 

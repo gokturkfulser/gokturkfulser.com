@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Ubuntu 24.04 (x86_64 veya arm64) VPS ilk kurulumu. root olarak çalıştır. Idempotent.
+# Ubuntu 24.04 (x86_64 veya arm64; şu an Contabo x86) VPS ilk kurulumu. root olarak çalıştır. Idempotent.
 #
 #   sudo DEPLOY_SSH_PUBKEY="ssh-ed25519 AAAA... kullanici" ./bootstrap.sh
 #
 # Ortam değişkenleri (hepsi isteğe bağlı):
 #   DEPLOY_USER        deploy kullanıcı adı            (varsayılan: deploy)
 #   DEPLOY_SSH_PUBKEY  deploy'a yetkilendirilecek açık anahtar. Verilmezse root'un
-#                      authorized_keys dosyası (Hetzner'in eklediği anahtar) kopyalanır.
+#                      authorized_keys dosyası (sağlayıcının siparişte eklediği anahtar) kopyalanır;
+#                      o da boşsa script SSH'ı sertleştirmeden durur (kilitlenmeyi önler).
 #   SSH_PORT           SSH portu                       (varsayılan: 22)
 #   TIMEZONE           saat dilimi                     (varsayılan: Europe/Istanbul)
 #   INFRA_PATH         repo/infra'nın konacağı dizin   (varsayılan: /opt/gokturkfulser)
