@@ -333,6 +333,32 @@ dump korunur) ama script sonda `exit 1` verir, yani `gokturkfulser-backup.servic
 yüklemede dump'ı kullan (`restore.sh` volume'u geri koyar; Postgres için `pg_restore`, SQLite için `dump.sqlite`'ı
 `app.db` yap). Şablonlardaki compose.yml'lerde bu etiket yorum satırı olarak örneklenir; `ornek`/`ornek-api` kullanmaz.
 
+#### wrapped yedeği ve geri yükleme testi (SQLite)
+
+`apps/wrapped/compose.yml`: `wrapped-data` volume'u yedek etiketli (içinde `app.db` + yedek öncesi üretilen `dump.sqlite`),
+`wrapped-posters` (poster/portre/OG önbelleği) **etiketsiz = yedeğe girmez** (yeniden indirilir/üretilir). Volume adı
+`gokturkfulser-wrapped_wrapped-data` (compose proje adı + volume adı; `docker volume ls` ile doğrula). Yedek sırasında
+`backup.sh` önce konteynerde `sqlite3 .backup` ile tutarlı `dump.sqlite` üretir (WAL açıkken `app.db`'yi doğrudan kopyalamak
+tutarsız olabilir; kurtarmada **dump.sqlite** kullanılır).
+
+1. **R2 token (yalnızca bu bucket):** Cloudflare → R2 → bucket `gokturkfulser-backup` → **Manage API tokens → Create API token**:
+   Permission **Object Read & Write**, *Specify bucket(s)* → yalnızca `gokturkfulser-backup`. Çıkan **Access Key ID** ve
+   **Secret Access Key**'i bir kez görürsün; ayrıca R2 sayfasındaki **Account ID**'yi not al.
+2. **Dosya (VPS):** `cd ~/gokturkfulser.com/infra/backup && cp .env.example .env && chmod 600 .env && nano .env`. Doldurulacak satırlar
+   (tırnaksız): `RESTIC_REPOSITORY=s3:https://<ACCOUNT_ID>.r2.cloudflarestorage.com/gokturkfulser-backup`,
+   `AWS_ACCESS_KEY_ID=<access key id>`, `AWS_SECRET_ACCESS_KEY=<secret>`, `AWS_DEFAULT_REGION=auto` (hazır),
+   `RESTIC_PASSWORD=<uzun rastgele parola; parola yöneticisine de kaydet, kaybedersen yedekler açılmaz>`.
+   `KEEP_*` varsayılanları (7/4/6) kalabilir. Değerleri sohbete/repo'ya yazma.
+3. **İlk yedek:** `./backup.sh` (repo yoksa `restic init` yapar; sonda `restic check` + snapshot listesi). Çıktıda
+   `Yedek öncesi komut [...wrapped...]` ve `Yedeklenen volume'lar: ... gokturkfulser-wrapped_wrapped-data` görünmeli.
+4. **Zamanlayıcı:** `sudo ./install-timer.sh` (günlük ~03:30). `systemctl list-timers gokturkfulser-backup.timer` ve ertesi gün
+   `journalctl -u gokturkfulser-backup.service -n 50`.
+5. **Geri yükleme testi (canlıya dokunmadan):** `./restore-test.sh gokturkfulser-wrapped_wrapped-data` — `dump.sqlite`'ı geçici bir klasöre
+   çıkarır, salt-okunur açar, `integrity_check: ok` ve tablo satır sayılarını (films, diary_entries, ...) yazar, klasörü siler.
+   Gerçek geri yükleme (felaket): `../scripts/app-down.sh wrapped`, `./restore.sh gokturkfulser-wrapped_wrapped-data`, sonra
+   `dump.sqlite`'ı `app.db` yap (`docker run --rm -v gokturkfulser-wrapped_wrapped-data:/d alpine sh -c "cd /d && rm -f app.db-wal app.db-shm && cp dump.sqlite app.db"`),
+   `../scripts/app-up.sh wrapped`. Testi ayda bir tekrarla; ayrıca R2 panelinde bucket boyutunun büyüdüğüne bak.
+
 ### 10. Uptime Kuma ve Access koruması (lansmandan sonraki ilk hafta)
 
 Wildcard açık olduğu için `status.gokturkfulser.com` Uptime Kuma'yı başlatır başlatmaz internete açılır ve ilk

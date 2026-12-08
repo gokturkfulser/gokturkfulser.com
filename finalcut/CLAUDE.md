@@ -54,6 +54,10 @@ Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 
 - **Spektrum:** poster baskın renkleri tonda sıralı dikey şeritler (griler sona), kenardan kenara, 250 px (`--bant: min(250px, 34cqh)`).
 - **İçe aktarma:** ZIP yolunda Letterboxd'a istek yok (`ZIP_LETTERBOXD_RESOLVE=false`); istenen yıl önce (`ready_year`, `background_progress`); hikâye `ready_year` ile açılabilir. Arka plan ilerlemesini story'de izleme yok (yalnızca içe aktarma ekranında).
 
+## Verin (gizlilik) ve hata kodu `busy`
+
+Ana sayfada iki dilli "Your data / Verin" bölümü (`lp_veri_*`, `.lp-veri`): ne saklanır (yorum METNİ değil), 120 gün sonra otomatik silinir (servis `SNAPSHOT_RETENTION_DAYS`; metindeki sayı onunla birlikte güncellenir), link bilen herkes görür, nasıl silinir. Kapanış slaytında silme anahtarı o tarayıcıdaysa (`tokenOku`) "Delete my data" bağlantısı ham veri sayfasına (silme düğmesi orada) götürür. ZIP kuyruğu doluysa servis 503 `busy` döner; `hata_busy` iki dilde "birkaç dakika sonra dene".
+
 ## Paylaşım kartları
 
 - `src/kartlar.ts` (canvas 2D) + `src/kart-duzen.ts` (saf, testli yerleşim) + `src/paylas.ts` (arayüz). Üç 1080×1920 PNG, story dilinde (tam ekran palet zemini, Bricolage, kart/kenarlık yok; temalar `tema.ts`'in aynı fonksiyonlarıyla): **Summary** (ad + yıl, 2×2 dev sayı, altta spektrum), **Colours** (baskın renk kelimesi o renkte + büyük spektrum + 5 adlı renk; zemin 5 renkten biri olamaz: `renklerTemasi`), **Top 5** (1. büyük + 4 küçük poster, liste). Yazı tipi `FontFace` + `document.fonts.ready`; posterler `crossorigin="anonymous"` (servis CORS'lu), canvas kirlenmez (`toBlob` testli). Paylaşım: `navigator.canShare({files})` varsa Web Share, yoksa `a[download]` + Blob URL.

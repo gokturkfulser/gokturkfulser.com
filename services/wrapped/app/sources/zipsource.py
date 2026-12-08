@@ -186,11 +186,11 @@ class ZipSource:
 
         likes_uris = {r.get("letterboxd uri", "") for r in files.get("likes/films.csv", [])}
         have_likes = "likes/films.csv" in files
-        reviews: dict[tuple[str, dt.date | None], str] = {}
-        for r in files.get("reviews.csv", []):
-            reviews[(r.get("letterboxd uri", ""), _date(r.get("watched date", "")))] = r.get(
-                "review", ""
-            )
+        # Yalnızca "yorum var mı" bilgisi: yorum METNİ okunmaz, saklanmaz (gizlilik).
+        reviews: set[tuple[str, dt.date | None]] = {
+            (r.get("letterboxd uri", ""), _date(r.get("watched date", "")))
+            for r in files.get("reviews.csv", [])
+        }
 
         result = SourceResult(username=username.lower(), kind="zip", years=[])
         for r in files["diary.csv"]:
@@ -198,7 +198,7 @@ class ZipSource:
             watched = _date(r.get("watched date", "")) or _date(r.get("date", ""))
             if film is None or watched is None:
                 continue
-            text = reviews.get((film.uri or "", watched))
+            has_review = (film.uri or "", watched) in reviews
             result.diary.append(
                 DiaryRecord(
                     film=film,
@@ -207,8 +207,7 @@ class ZipSource:
                     rating=_rating(r.get("rating", "")),
                     rewatch=r.get("rewatch", "").lower() == "yes",
                     liked=(film.uri in likes_uris) if have_likes else None,
-                    has_review=text is not None,
-                    review_text=text or None,
+                    has_review=has_review,
                     tags=[t.strip() for t in r.get("tags", "").split(",") if t.strip()],
                 )
             )

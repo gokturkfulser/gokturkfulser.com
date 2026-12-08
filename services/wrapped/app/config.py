@@ -78,11 +78,20 @@ class Settings(BaseSettings):
     # Kişi verisi (director_people/cast_people + portre) olmayan eski filmleri düşük öncelikle
     # doldurur (import varken durur; turda en çok `batch` film, turlar arası `interval` dakika).
     people_backfill_enabled: bool = True
-    people_backfill_batch: int = Field(100, ge=1)
+    people_backfill_batch: int = Field(25, ge=1)  # küçük partiler: API'yi aç bırakır
+    people_backfill_workers: int = Field(2, ge=1, le=32)  # arka plan işi az iş parçacığı kullanır
+    people_backfill_initial_delay_seconds: float = 60  # açılıştan sonra ilk tur gecikmesi
+    people_backfill_pause_seconds: float = 20  # ilerleyen turlar arası bekleme
     people_backfill_interval_minutes: float = 5
 
     # ZIP sınırları
     zip_max_bytes: int = 20 * 1024 * 1024
+    # Bellekte bekleyen ZIP üst sınırı (her biri ≤ zip_max_bytes RAM); aşılırsa 503 busy
+    snapshot_retention_days: int = Field(120, ge=1)  # snapshot bu kadar gün sonra silinir
+    # /stats/summary için Bearer belirteci; boşsa uç kapalı (404). Elle: `python -m app.summary`.
+    stats_token: str = ""
+    og_cache_max_files: int = Field(1500, ge=10)  # OG disk önbelleği (≈ 60-100 KB/dosya)
+    zip_queue_max: int = Field(8, ge=1)
     zip_max_files: int = 50
     zip_max_uncompressed: int = 100 * 1024 * 1024
     # İçe aktarma uçları için IP başına: pencere içinde en çok bu kadar istek.

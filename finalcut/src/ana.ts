@@ -225,6 +225,12 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
       mobil ? null : h('p', { class: 'lp-birak-not' }, t('lp_birak')),
       mesaj,
       kullaniciBolumu,
+      h(
+        'section',
+        { class: 'lp-veri' },
+        h('h2', null, t('lp_veri_baslik')),
+        h('ul', null, ...(['lp_veri_ne', 'lp_veri_sure', 'lp_veri_kim', 'lp_veri_sil'] as const).map((k) => h('li', null, t(k)))),
+      ),
       h('details', { class: 'lp-gizlilik' }, h('summary', null, t('lp_gizlilik')), h('p', null, t('not_zip'))),
     ),
     h('footer', { class: 'lp-alt' }, h('p', null, t('lp_alt')), markaYazisi(true), atifBlogu()),

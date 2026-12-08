@@ -336,12 +336,27 @@ a {
   display: grid;
 }
 
+.lp-veri,
 .lp-gizlilik,
 .lp-kullanici {
   margin-top: 1.75rem;
   max-width: 34rem;
   font-size: 0.9375rem;
   color: var(--ikincil-k);
+}
+
+.lp-veri h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--murekkep);
+}
+
+.lp-veri ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
 }
 
 .lp-gizlilik summary,

@@ -150,7 +150,7 @@ def test_people_endpoint_serves_with_poster_rules(pclient):
     )
     assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg"
     assert r.headers["cache-control"].startswith("public, max-age=2592000")
-    assert r.headers["access-control-allow-origin"] == "https://finalcut.gokturkfulser.com"
+    assert r.headers["access-control-allow-origin"] == "*"  # herkese açık görsel: sabit *
     r2 = pclient.get("/people/990001/w185.jpg", headers={"If-None-Match": r.headers["etag"]})
     assert r2.status_code == 304 and len(pclient.calls) == 1  # ikinci istek diskten
     assert (app.state.portreler.root / "w185" / "990001.jpg").is_file()
@@ -295,7 +295,9 @@ def test_worker_backfill_runs_only_when_enabled_and_idle(database):
     )
     out = acik.maybe_backfill_people(force=True)
     assert out["updated"] == 1 and calls == [7]
-    assert acik._last_people is None  # iş sürdü: bir sonraki turda hemen devam
+    assert acik._last_people is None  # iş sürdü: duraklayıp sonraki tur
+    assert acik.maybe_backfill_people() is None  # duraklama (ve açılış gecikmesi) sürüyor
+    acik._people_not_before = 0
     assert acik.maybe_backfill_people()["todo"] == 0
     assert acik._last_people is not None  # iş bitti: aralığa girer
     assert acik.maybe_backfill_people() is None

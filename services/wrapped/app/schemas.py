@@ -101,7 +101,6 @@ class DiaryItem(BaseModel):
     rewatch: bool
     liked: bool | None  # scrape'te bilinmiyor (None)
     has_review: bool
-    review_text: str | None
     tags: list[str]
     source: Literal["scrape", "zip"]
     film: FilmInfo

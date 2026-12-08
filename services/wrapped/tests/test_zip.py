@@ -71,7 +71,7 @@ def test_zip_normalizes_everything(database):
     assert len(result.diary) == 3
     bir = next(d for d in result.diary if d.film.title == "Film Bir")
     assert bir.rating == 4.5 and bir.liked is True and bir.has_review
-    assert bir.review_text == "Cok guzeldi"
+    assert not hasattr(bir, "review_text")  # yorum metni hiç okunmaz/saklanmaz
     assert bir.tags == ["yaz", "sinema"]
     assert bir.watched_date == dt.date(2026, 3, 1) and bir.logged_date == dt.date(2026, 3, 2)
     iki = next(d for d in result.diary if d.film.title == "Film Iki")

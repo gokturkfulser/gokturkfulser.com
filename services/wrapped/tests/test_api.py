@@ -285,3 +285,59 @@ def test_stats_404_codes(client):
     assert client.get("/profiles/yokyok/years/2026/stats").json()["detail"] == {
         "code": "profile_not_found"
     }
+
+
+def test_zip_kuyrugu_dolunca_503_busy(client, monkeypatch):
+    from app import main
+
+    monkeypatch.setattr(main.settings, "zip_queue_max", 2)
+    z = make_zip(SYNTH_ZIP)
+    for _ in range(2):  # worker kapalı: payload'lar bellekte bekler
+        assert client.post("/imports/zip", files={"file": ("x.zip", z)}).status_code == 202
+    r = client.post("/imports/zip", files={"file": ("x.zip", z)})
+    assert r.status_code == 503
+    assert r.json()["detail"]["code"] == "busy" and r.headers["retry-after"]
+    app.state.worker._payloads.clear()
+    assert client.post("/imports/zip", files={"file": ("x.zip", z)}).status_code == 202
+    app.state.worker._payloads.clear()
+    while app.state.worker.run_once():  # artakalan bekleyen işleri boşalt (ortak DB)
+        pass
+
+
+def test_health_async_ve_ready_db(client):
+    import inspect
+
+    from app import main
+
+    assert inspect.iscoroutinefunction(main.health)  # iş parçacığı havuzunu beklemez
+    assert client.get("/health").json()["status"] == "ok"
+    assert client.get("/ready").json() == {"status": "ready"}
+
+
+def test_stats_summary_kapali_ve_tokenli(client, monkeypatch):
+    from app import main
+
+    assert client.get("/stats/summary").status_code == 404  # token yok: uç kapalı
+    monkeypatch.setattr(main.settings, "stats_token", "sir")
+    assert client.get("/stats/summary").status_code == 401
+    assert client.get("/stats/summary", headers={"Authorization": "Bearer x"}).status_code == 401
+    h = {"Authorization": "Bearer sir"}
+    once = client.get("/stats/summary", headers=h).json()
+    upload_zip(client)
+    j = client.get("/stats/summary", headers=h).json()
+    assert j["total"]["ok"] == once["total"]["ok"] + 1
+    assert j["today"]["ok"] == once["today"]["ok"] + 1
+    assert j["total"]["films"] > once["total"]["films"]
+    assert "username" not in str(j)
+
+
+def test_gorsel_yollari_acao_yildiz_ve_vary_origin_yok(client):
+    r = client.get("/og/default.png", headers={"Origin": "https://finalcut.gokturkfulser.com"})
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "*"
+    assert "origin" not in r.headers.get("vary", "").lower()
+    assert "public" in r.headers["cache-control"] and "set-cookie" not in r.headers
+    r2 = client.get(
+        "/og/default.png"
+    )  # Origin'siz de aynı başlık: önbellekteki kopya her yerde geçerli
+    assert r2.headers["access-control-allow-origin"] == "*"

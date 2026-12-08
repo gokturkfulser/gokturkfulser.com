@@ -148,15 +148,15 @@ def test_og_profile_endpoint_cache_and_invalidation(client):  # noqa: F811
     assert a.status_code == 200 and a.headers["content-type"] == "image/png"
     assert _boyut(a.content) == ("PNG", (1200, 630))
     assert "max-age" in a.headers["cache-control"]
-    import_id, png = _og_cache[("u", "ogkullanici", 2026, "en")]
-    assert import_id == r["id"] and png == a.content
+    assert _og_cache.get(("u", "ogkullanici", 2026, "en"), r["id"]) == a.content
+    assert _og_cache.get(("u", "ogkullanici", 2026, "en"), "baska-import") is None
     b = client.get(
         "/og/profiles/ogkullanici/2026.png", headers={"If-None-Match": a.headers["etag"]}
     )
     assert b.status_code == 304
     tr = client.get("/og/profiles/ogkullanici/2026.png?dil=tr")
     assert tr.status_code == 200 and tr.content != a.content
-    assert ("u", "ogkullanici", 2026, "tr") in _og_cache
+    assert _og_cache.get(("u", "ogkullanici", 2026, "tr"), r["id"]) == tr.content
 
 
 def test_og_without_data_returns_generic_image(client):  # noqa: F811
@@ -171,4 +171,20 @@ def test_og_without_data_returns_generic_image(client):  # noqa: F811
 
 def test_og_cors_for_finalcut_origin(client):  # noqa: F811
     r = client.get("/og/default.png", headers={"Origin": "https://finalcut.gokturkfulser.com"})
-    assert r.headers["access-control-allow-origin"] == "https://finalcut.gokturkfulser.com"
+    assert r.headers["access-control-allow-origin"] == "*"  # herkese açık görsel: sabit *
+
+
+def test_og_disk_cache_temizlik_ve_silme(tmp_path):
+    from app.og_cache import OgDiskCache
+
+    c = OgDiskCache(tmp_path, max_files=3)
+    for i in range(6):
+        c.put(("z", f"s{i}", 2026, "en"), "imp", b"png%d" % i)
+    assert c.prune() == 3 and c.count() == 3
+    c.put(("z", "x", 2026, "en"), "i1", b"a")
+    c.put(("z", "x", 2026, "en"), "i2", b"b")  # yeni import eskisini değiştirir
+    assert (
+        c.get(("z", "x", 2026, "en"), "i1") is None and c.get(("z", "x", 2026, "en"), "i2") == b"b"
+    )
+    c.delete_snapshot("x")
+    assert c.get(("z", "x", 2026, "en"), "i2") is None

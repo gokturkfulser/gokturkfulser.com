@@ -15,7 +15,6 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
-    Text,
     UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -83,6 +82,18 @@ class Import(Base):
     username: Mapped[str | None] = mapped_column(String(64))
     # ZIP içeriği diske/DB'ye yazılmaz; yalnızca ayrıştırılmış normalize veri çalışma süresince
     # bellekte (worker kuyruğu) tutulur. Restart'ta bekleyen ZIP işi kaybolur -> failed.
+
+
+class ImportDaily(Base):
+    """Günlük import sayaçları (kişisel veri yok). Snapshot silinse de (retention) kalır."""
+
+    __tablename__ = "import_daily"
+
+    day: Mapped[dt.date] = mapped_column(Date, primary_key=True)
+    ok: Mapped[int] = mapped_column(Integer, default=0)
+    failed: Mapped[int] = mapped_column(Integer, default=0)
+    seconds: Mapped[float] = mapped_column(Float, default=0.0)  # başarılı importların toplam süresi
+    films: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class LetterboxdRequest(Base):
@@ -167,7 +178,6 @@ class DiaryEntry(Base):
     # scrape'te anonim diary görünümü beğeniyi göstermez -> None (bilinmiyor)
     liked: Mapped[bool | None] = mapped_column(Boolean)
     has_review: Mapped[bool] = mapped_column(Boolean, default=False)
-    review_text: Mapped[str | None] = mapped_column(Text)  # yalnızca ZIP
     tags: Mapped[list] = mapped_column(JSON, default=list)
     source: Mapped[str] = mapped_column(String(8))
     import_id: Mapped[str | None] = mapped_column(ForeignKey("imports.id", ondelete="SET NULL"))

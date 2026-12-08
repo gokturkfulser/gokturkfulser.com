@@ -19,7 +19,7 @@ def film(slug="f", **kw) -> FilmInfo:
 def entry(f: FilmInfo, date: str, rating=None, liked=None, rewatch=False) -> DiaryItem:
     return DiaryItem(
         watched_date=dt.date.fromisoformat(date), logged_date=None, rating=rating,
-        rewatch=rewatch, liked=liked, has_review=False, review_text=None, tags=[],
+        rewatch=rewatch, liked=liked, has_review=False, tags=[],
         source="scrape", film=f,
     )  # fmt: skip
 

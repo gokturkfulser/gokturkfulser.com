@@ -81,7 +81,6 @@ class DiaryRecord:
     rewatch: bool = False
     liked: bool | None = None
     has_review: bool = False
-    review_text: str | None = None
     tags: list[str] = field(default_factory=list)
 
 

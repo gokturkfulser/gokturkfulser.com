@@ -1,16 +1,19 @@
+import asyncio
 import datetime as dt
 import hashlib
 import hmac
 import logging
 import re
 import secrets
+import threading
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
-from sqlalchemy import extract, select
+from sqlalchemy import extract, select, text
 from sqlalchemy.orm import Session
 
 from app import db, og
@@ -27,6 +30,7 @@ from app.models import (
     WatchlistItem,
     utcnow,
 )
+from app.og_cache import OgDiskCache
 from app.posters import BOYUTLAR, PORTRE_BOYUTLAR, PortreStore, PosterStore
 from app.ratelimit import RateLimiter, client_ip
 from app.schemas import (
@@ -43,6 +47,7 @@ from app.schemas import (
 )
 from app.stats import compute as compute_stats
 from app.stats.modeller import Stats
+from app.summary import summary as summarize
 from app.worker import Worker
 
 settings = get_settings()
@@ -95,8 +100,65 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+async def health() -> dict[str, str]:
+    """Canlılık: async ve anlık; ne DB'ye ne worker'a dokunur (iş parçacığı havuzunu beklemez)."""
     return {"status": "ok", "service": settings.app_name, "version": settings.version}
+
+
+@app.get("/stats/summary")
+def stats_summary(
+    authorization: str | None = Header(None), session: Session = Depends(db.get_session)
+) -> dict[str, object]:
+    """Genel DEĞİL: STATS_TOKEN boşsa uç yok (404); doluysa `Authorization: Bearer <token>`."""
+    token = settings.stats_token
+    if not token:
+        raise HTTPException(404)
+    verilen = (authorization or "").removeprefix("Bearer ").strip()
+    if not hmac.compare_digest(verilen.encode(), token.encode()):
+        raise HTTPException(401)
+    return summarize(session)
+
+
+@app.get("/ready")
+def ready() -> dict[str, str]:
+    """Hazırlık: DB'ye `SELECT 1` atar. Healthcheck değil, elle/izleme içindir."""
+    try:
+        with db.session_scope() as s:
+            s.execute(text("SELECT 1"))
+    except Exception as exc:
+        raise HTTPException(503, "db_unavailable") from exc
+    return {"status": "ready"}
+
+
+HERKESE_ACIK_YOLLAR = ("/posters/", "/people/", "/og/")
+# Aynı anda en çok bu kadar istek işlenir (fazlası olay döngüsünde bekler: ucuz). Sınır, anyio iş
+# parçacığı havuzundan (40) küçük olmalı: yield'li `get_session` bağımlılıklarının kapanışı da iş
+# parçacığı ister; havuz tamamen dolarsa bağlantılar bırakılamaz ve istekler kilitlenir (ölçüldü).
+_istek_siniri = asyncio.Semaphore(20)
+
+
+@app.middleware("http")
+async def gorsel_cors(request: Request, call_next):  # noqa: ANN001, ANN201
+    """Poster/portre/OG görselleri herkese açık, çerezsizdir: `ACAO: *` sabit, `Vary: Origin` yok.
+    Cloudflare kenar önbelleği tek kopya tutar; ilk isteyen Origin'siz olsa da (img etiketi)
+    sonradan gelen `crossorigin` canvas isteği (paylaşım kartı) CORS hatası almaz."""
+    if request.url.path in ("/health", "/ready"):
+        return await call_next(request)  # canlılık hiçbir şeyi beklemez
+    async with _istek_siniri:
+        response = await call_next(request)
+    if request.url.path.startswith(HERKESE_ACIK_YOLLAR) and response.status_code in (200, 304):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        if "vary" in response.headers:
+            vary = [
+                v.strip()
+                for v in response.headers["vary"].split(",")
+                if v.strip().lower() != "origin"
+            ]
+            if vary:
+                response.headers["Vary"] = ", ".join(vary)
+            else:
+                del response.headers["vary"]
+    return response
 
 
 @app.get("/")
@@ -247,6 +309,13 @@ def _hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def _kuyruk_dolu_mu(request: Request) -> None:
+    if request.app.state.worker.zip_queue_len() >= settings.zip_queue_max:
+        raise HTTPException(
+            503, detail={"code": "busy"}, headers={"Retry-After": "120"}
+        )  # ZIP baytları bellekte bekler: kuyruk sınırsız büyürse OOM
+
+
 @app.post("/imports/zip", response_model=ZipImportCreated, status_code=202)
 async def import_zip(
     request: Request,
@@ -257,6 +326,7 @@ async def import_zip(
     """`year` (isteğe bağlı): önce hazırlanacak yıl (story'nin açılacağı yıl); yoksa ZIP'teki en
     son izleme yılı. Diğer yıllar ve watchlist arka planda sürer (bkz. ImportStatus.ready_year)."""
     limiter.check(client_ip(request))
+    _kuyruk_dolu_mu(request)  # gövdeyi okumadan reddet
     limit = settings.zip_max_bytes
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > limit + 64 * 1024:
@@ -266,6 +336,7 @@ async def import_zip(
         raise HTTPException(413, detail={"code": "zip_too_large"})
     if not data.startswith(b"PK"):
         raise HTTPException(400, detail={"code": "zip_invalid"})
+    _kuyruk_dolu_mu(request)  # okurken başkaları dolduruduysa
     # ZIP verisi kullanıcı adına değil, tahmin edilemez bir snapshot'a yazılır.
     snapshot = Snapshot(id=secrets.token_urlsafe(SNAPSHOT_ID_BYTES), owner_token_hash="")
     owner_token = secrets.token_urlsafe(OWNER_TOKEN_BYTES)
@@ -413,9 +484,10 @@ def snapshot_stats(
 # --- Link önizleme görseli (Open Graph, 1200x630 PNG) ---
 OG_CACHE_CONTROL = "public, max-age=3600, stale-while-revalidate=86400"
 OG_DEFAULT_CACHE_CONTROL = "public, max-age=86400"
-OG_CACHE_MAX = 128
-# (tür, anahtar, yıl, dil) -> (import_id, png); stats cache'iyle aynı geçersizleşme (import id'si)
-_og_cache: dict[tuple[str, str, int, str], tuple[str, bytes]] = {}
+# Disk önbelleği (poster volume'u, yedeksiz): RAM şişmez, restart'ta kaybolmaz; import id'si
+# değişince geçersiz (stats cache'iyle aynı kural).
+_og_render = threading.Semaphore(2)
+_og_cache = OgDiskCache(Path(settings.poster_dir) / "og", settings.og_cache_max_files)
 
 
 def _og_response(png: bytes, etag: str, cache_control: str, request: Request) -> Response:
@@ -435,15 +507,12 @@ def _og_kart(
     key: tuple[str, str, int, str], import_id: str | None, stats: Stats, request: Request
 ) -> Response:
     dil = key[3]
-    hit = _og_cache.get(key)
-    if import_id is not None and hit is not None and hit[0] == import_id:
-        png = hit[1]
-    else:
-        png = og.kart(stats, dil)
+    png = _og_cache.get(key, import_id) if import_id is not None else None
+    if png is None:
+        with _og_render:  # aynı anda en çok 2 çizim: CPU/GIL tüm API'yi yutmasın
+            png = og.kart(stats, dil)
         if import_id is not None:
-            if len(_og_cache) >= OG_CACHE_MAX:
-                _og_cache.clear()
-            _og_cache[key] = (import_id, png)
+            _og_cache.put(key, import_id, png)
     etag = '"' + hashlib.sha256(png).hexdigest()[:24] + '"'
     return _og_response(png, etag, OG_CACHE_CONTROL, request)
 
@@ -536,8 +605,7 @@ def remove_snapshot(
     session.commit()
     for key in [k for k in _stats_cache if k[0] == "z" and k[1] == snapshot_id]:
         _stats_cache.pop(key, None)
-    for okey in [k for k in _og_cache if k[0] == "z" and k[1] == snapshot_id]:
-        _og_cache.pop(okey, None)
+    _og_cache.delete_snapshot(snapshot_id)
 
 
 def _year_data(session: Session, username: str, year: int, diary_where, wl_where) -> YearData:
@@ -576,7 +644,6 @@ def _year_data(session: Session, username: str, year: int, diary_where, wl_where
             rewatch=e.rewatch,
             liked=e.liked,
             has_review=e.has_review,
-            review_text=e.review_text,
             tags=e.tags or [],
             source=e.source,  # type: ignore[arg-type]
             film=info(f),

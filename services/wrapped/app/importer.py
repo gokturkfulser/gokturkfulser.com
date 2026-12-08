@@ -210,7 +210,6 @@ def _insert_diary(
                 rewatch=d.rewatch,
                 liked=d.liked,
                 has_review=d.has_review,
-                review_text=d.review_text,
                 tags=d.tags,
                 source=source,
                 import_id=import_id,
@@ -237,7 +236,7 @@ def store_matches(refs: list[FilmRef]) -> None:
         _upsert_films(s, refs)
 
 
-_YAZMA_PARTISI = 25  # havuz sonuçları bu kadarlık gruplar halinde tek transaction'da yazılır
+_YAZMA_PARTISI = 10  # havuz sonuçları bu kadarlık gruplar halinde tek transaction'da yazılır
 
 
 class _Sonuc:

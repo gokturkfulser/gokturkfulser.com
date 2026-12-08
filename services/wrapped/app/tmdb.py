@@ -53,6 +53,7 @@ class TmdbClient:
         self._clock = clock
         self._lock = threading.Lock()
         self._cooldown_until = 0.0
+        self.requests = 0  # bu istemcinin attığı TMDB isteği sayısı (import özet logu için)
         self._client = httpx.Client(
             base_url=base.rstrip("/"),
             params={"api_key": api_key},
@@ -82,6 +83,7 @@ class TmdbClient:
     def _get(self, path: str, **params: object) -> httpx.Response:
         for attempt in range(4):
             self._wait_turn()
+            self.requests += 1
             resp = self._client.get(path, params=params)
             if resp.status_code == 429:
                 until = self._clock() + self._retry_after(resp, attempt)

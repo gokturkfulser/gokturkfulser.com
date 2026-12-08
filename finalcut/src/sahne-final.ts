@@ -9,6 +9,7 @@ import { paylasBlogu } from './paylas.ts';
 import { posterKutu } from './poster.ts';
 import { buyuk, sayi, t } from './metinler.ts';
 import { ara, baslik, dipnot, ic, metin, slaytKok, srMetin, varsayilanGiris, type Baglam, type Slayt } from './slayt.ts';
+import { tokenOku } from './api.ts';
 import { ana } from './yollar.ts';
 
 // ---------- 15. ödüller ----------
@@ -139,7 +140,15 @@ export function jenerikSlayt(b: Baglam): Slayt {
       return oge;
     }),
   );
-  const eylemler = h('p', { class: 'eylemler' }, h('a', { href: ana(), class: 'kapanis-baglanti' }, t('kapanis_basa')), h('a', { href: `${yol}/ham`, class: 'kapanis-baglanti' }, t('kapanis_ham')));
+  const snapId = /\/z\/([A-Za-z0-9_-]{8,64})\/\d+/.exec(yol)?.[1];
+  const eylemler = h(
+    'p',
+    { class: 'eylemler' },
+    h('a', { href: ana(), class: 'kapanis-baglanti' }, t('kapanis_basa')),
+    h('a', { href: `${yol}/ham`, class: 'kapanis-baglanti' }, t('kapanis_ham')),
+    // silme anahtarı yalnızca yüklenen tarayıcıdadır; yoksa bağlantı gösterilmez
+    snapId && tokenOku(snapId) ? h('a', { href: `${yol}/ham`, class: 'kapanis-baglanti' }, t('kapanis_sil')) : null,
+  );
   const paylas = paylasBlogu(st, eylemler);
   paylas.setAttribute('data-g', '');
 

@@ -8,7 +8,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
-from sqlalchemy import select, text
+from sqlalchemy import select
 
 from app import db
 from app.importer import poster_colors
@@ -139,7 +139,7 @@ def test_poster_endpoint_serves_with_cache_headers_etag_and_cors(client):
     )
     assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg"
     assert "max-age" in r.headers["cache-control"]
-    assert r.headers["access-control-allow-origin"] == "https://finalcut.gokturkfulser.com"
+    assert r.headers["access-control-allow-origin"] == "*"  # herkese açık görsel: sabit *
     etag = r.headers["etag"]
     r2 = client.get("/posters/424242/w92.jpg", headers={"If-None-Match": etag})
     assert r2.status_code == 304 and len(client.calls) == 1
@@ -172,28 +172,6 @@ def test_poster_colors_stage_writes_once_per_film(tmp_path, database):
         assert a.poster_dominant and len(a.poster_palette) >= 1 and a.poster_gray is False
         assert s.get(Film, "b").poster_dominant is None
     assert poster_colors(st, ["a"], lambda *a: None, 95, 99) == 0 and len(calls) == 1
-
-
-def test_missing_columns_are_added_idempotently(tmp_path):
-    from sqlalchemy import create_engine
-
-    path = tmp_path / "old"
-    path.mkdir()
-    eng = create_engine(f"sqlite:///{(path / 'app.db').as_posix()}")
-    with eng.begin() as c:
-        c.execute(
-            text(
-                "CREATE TABLE films (letterboxd_slug VARCHAR(200) PRIMARY KEY, title VARCHAR(300))"
-            )
-        )
-    eng.dispose()
-    db.init_db(str(path))
-    db.dispose()
-    db.init_db(str(path))  # ikinci kez: hata yok
-    with db.session_scope() as s:
-        cols = {r[1] for r in s.execute(text("PRAGMA table_info(films)"))}
-    db.dispose()
-    assert {"poster_dominant", "poster_colors_at", "tmdb_json"} <= cols
 
 
 # --- TMDB 6 ay kuralı: yenileme / silme / poster temizliği ---

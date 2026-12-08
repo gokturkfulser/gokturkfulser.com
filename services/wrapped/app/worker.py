@@ -19,6 +19,7 @@ restart'ta kaybolduğu için bekleyen ZIP işleri `failed`/`zip_lost` olur.
 
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import threading
 import time
@@ -45,7 +46,7 @@ from app.importer import (
 )
 from app.letterboxd import LetterboxdClient
 from app.matching import search_match
-from app.models import Import, utcnow
+from app.models import Import, ImportDaily, Snapshot, utcnow
 from app.posters import PortreStore, PosterStore
 from app.sources.scrape import ScrapeSource
 from app.sources.zipsource import ZipSource
@@ -82,6 +83,10 @@ class Worker:
         self.timings: dict[str, dict[str, float]] = {}
         self._last_refresh: float | None = None
         self._last_people: float | None = None
+        # açılıştan ~5 dk sonra ilk tur, sonra günde bir
+        self._last_retention: float | None = time.monotonic() - 86400 + 300
+        # açılışta hemen değil: API/healthcheck ısınsın diye ilk tur gecikmeli başlar
+        self._people_not_before = time.monotonic() + settings.people_backfill_initial_delay_seconds
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -139,6 +144,10 @@ class Worker:
         self._payloads[import_id] = data
         self.wake()
 
+    def zip_queue_len(self) -> int:
+        """Henüz işlenmeyip bellekte bekleyen ZIP sayısı (RAM'i tutan tek şey bu)."""
+        return len(self._payloads)
+
     def wake(self) -> None:
         self._wake.set()
 
@@ -148,6 +157,7 @@ class Worker:
             if self.tick():
                 continue
             self.maybe_refresh()
+            self.maybe_retention()
             self.maybe_backfill_people()
             self._wake.wait(timeout=2.0)
             self._wake.clear()
@@ -214,6 +224,8 @@ class Worker:
         if not st.people_backfill_enabled or not st.tmdb_api_key:
             return None
         now = time.monotonic()
+        if not force and now < self._people_not_before:
+            return None
         if (
             not force
             and self._last_people is not None
@@ -226,13 +238,14 @@ class Worker:
             out = backfill_people(
                 tmdb,
                 limit=st.people_backfill_batch,
-                workers=st.tmdb_concurrency,
+                workers=st.people_backfill_workers,
                 should_stop=lambda: self._stop.is_set() or self._import_pending(),
             )
             if out["todo"]:
                 logger.info("people backfill turu", extra=out)
                 if out["updated"] + out["not_found"] > 0:
-                    self._last_people = None  # iş sürüyor: bir sonraki turda hemen devam
+                    self._last_people = None  # iş sürüyor: duraklayıp sonraki tur
+                    self._people_not_before = time.monotonic() + st.people_backfill_pause_seconds
             return out
         except Exception:
             logger.exception("people backfill turu başarısız")
@@ -306,6 +319,8 @@ class Worker:
             kind, username, year, snapshot_id = job.kind, job.username, job.year, job.snapshot_id
         self._set(job_id, status="running", progress=1, stage_code="starting")
         conc = self.settings.tmdb_concurrency
+        t_basla = time.monotonic()
+        film_sayisi = 0
 
         def progress(
             pct: int, code: str, current: int | None = None, total: int | None = None
@@ -351,6 +366,7 @@ class Worker:
             if isinstance(source, ZipSource):
                 for stage, sec in source.timings.items():
                     self.timings.setdefault(job_id, {})[f"  {stage}"] = sec
+            film_sayisi = len(result.diary)
             progress(40 if kind == "zip" else 85, "writing")
             with self._timed(job_id, "write_db"), session_scope() as s:
                 if kind == "scrape":
@@ -379,6 +395,7 @@ class Worker:
                     poster_colors(posters, slugs, progress, *hi, workers=conc)
             finally:
                 posters.close()
+            self._ozet(job_id, kind, t_basla, film_sayisi, tmdb.requests, "ok", None)
             if isinstance(source, ZipSource):
                 self._zip_ready(job_id, source)
             else:
@@ -389,14 +406,87 @@ class Worker:
             self._set(job_id, status="pending", progress=0, stage_code="waiting_letterboxd")
         except ImportError_ as exc:
             logger.warning("import başarısız", extra={"code": exc.code, "import_id": job_id})
+            self._ozet(job_id, kind, t_basla, film_sayisi, tmdb.requests, "failed", exc.code)
             self._fail(job_id, exc.code)
         except Exception:
             logger.exception("import beklenmedik hata", extra={"import_id": job_id})
+            self._ozet(
+                job_id, kind, t_basla, film_sayisi, tmdb.requests, "failed", "internal_error"
+            )
             self._fail(job_id, "internal_error")
         finally:
             if client is not None:
                 client.close()
             tmdb.close()
+
+    def _ozet(
+        self,
+        job_id: str,
+        kind: str,
+        t_basla: float,
+        films: int,
+        tmdb_requests: int,
+        sonuc: str,
+        error_code: str | None,
+    ) -> None:
+        """Import başına TEK JSON özet satırı + günlük sayaç. Kullanıcı adı/dosya adı asla yazılmaz.
+        `duration_s` öncelikli aşamanın (ZIP'te ready_year'a kadar) süresidir."""
+        sure = round(time.monotonic() - t_basla, 2)
+        logger.info(
+            "import ozeti",
+            extra={
+                "import_id": job_id,
+                "kind": kind,
+                "duration_s": sure,
+                "films": films,
+                "result": sonuc,
+                "error_code": error_code,
+                "tmdb_requests": tmdb_requests,
+            },
+        )
+        try:
+            with session_scope() as s:
+                gun = utcnow().date()
+                row = s.get(ImportDaily, gun)
+                if row is None:
+                    row = ImportDaily(day=gun, ok=0, failed=0, seconds=0.0, films=0)
+                    s.add(row)
+                if sonuc == "ok":
+                    row.ok += 1
+                    row.seconds += sure
+                    row.films += films
+                else:
+                    row.failed += 1
+        except Exception:
+            logger.exception("günlük sayaç yazılamadı")
+
+    def maybe_retention(self, *, force: bool = False) -> int | None:
+        """Günde bir: `snapshot_retention_days`ten eski snapshot'ları (ve bağlı kayıtları) siler.
+        Küçük partiler halinde, her parti ayrı transaction (yazma kilidi kısa tutulur)."""
+        st = self.settings
+        now = time.monotonic()
+        if not force and self._last_retention is not None and now - self._last_retention < 86400:
+            return None
+        self._last_retention = now
+        silinen = 0
+        try:
+            sinir = utcnow() - dt.timedelta(days=st.snapshot_retention_days)
+            while not self._stop.is_set():
+                with session_scope() as s:
+                    ids = list(
+                        s.scalars(select(Snapshot.id).where(Snapshot.created_at < sinir).limit(20))
+                    )
+                    for sid in ids:
+                        delete_snapshot(s, sid)
+                if not ids:
+                    break
+                silinen += len(ids)
+                time.sleep(0.05)
+            if silinen:
+                logger.info("retention: eski snapshot'lar silindi", extra={"deleted": silinen})
+        except Exception:
+            logger.exception("retention turu başarısız")
+        return silinen
 
     def _done(self, job_id: str) -> None:
         self._set(

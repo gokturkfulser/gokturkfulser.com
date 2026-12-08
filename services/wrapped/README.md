@@ -145,6 +145,90 @@ Hata kodları (`imports.error_code`, `ImportStatus.error_code`): `profile_not_fo
 
 Aşama kodları (`ImportStatus.stage_code` + `stage_current`/`stage_total`): `queued`, `starting`, `waiting_letterboxd`, `diary_page` (current = sayfa), `tmdb_match`, `tmdb_enrich`, `tmdb_skipped`, `writing`, `zip_reading`, `zip_match` (cache eşleştirme), `zip_links` / `film_pages` (yalnızca `ZIP_LETTERBOXD_RESOLVE=true`), `zip_search`, `poster_colors`, `background` (ZIP: öncelikli yıl hazır, arka plan sürüyor; `stage_current`/`stage_total` = biten/toplam parça), `done`, `failed`.
 
+## Lansman sertleştirmesi (Faz 5)
+
+### Healthcheck ve arka plan işi (API'yi kilitlememe)
+
+- `GET /health` **async** ve anlıktır: DB'ye de worker'a da dokunmaz, iş parçacığı havuzunu beklemez.
+  `GET /ready` DB'ye `SELECT 1` atar (izleme/elle; healthcheck onu kullanmaz).
+- `python -m app.healthcheck` artık `app.config`'i (pydantic-settings) import etmez: soğuk Python başlangıcı
+  0,5 CPU sınırı altında ~2 sn'den ~0,6 sn'ye indi (ölçüm: aşağıdaki tablo). Port `PORT` ortam değişkeninden (varsayılan 8000).
+- Kişi backfill'i (`maybe_backfill_people`): açılıştan sonra `PEOPLE_BACKFILL_INITIAL_DELAY_SECONDS` (60) sn
+  beklenir; parti `PEOPLE_BACKFILL_BATCH` (25); havuz `PEOPLE_BACKFILL_WORKERS` (2) iş parçacığı (importlar
+  `TMDB_CONCURRENCY` kullanmaya devam eder); ilerleyen turlar arası `PEOPLE_BACKFILL_PAUSE_SECONDS` (20) sn.
+  Yazma transaction'ları 10 film ile sınırlıdır (`_YAZMA_PARTISI`). Yeni import görünce backfill zaten bırakır.
+- Compose healthcheck'inde `start_period: 60s` (Dockerfile'da da) — gerçek çözüm değil, soğuk açılış payı.
+- OG çizimi aynı anda en çok 2 iş parçacığında (`_og_render` semaforu) yapılır.
+
+### Migration (Alembic)
+
+Şema kaynağı `app/models.py`; değişiklik = yeni migration (`app/migrations/versions/`). Alembic yapılandırması
+kodla verilir (`app/migrate.py`; `alembic.ini` yok), SQLite için batch modu açıktır. Konteyner her açılışta
+lifespan'da `upgrade head` çalıştırır: **başarısız olursa uygulama hiç açılmaz, süreç çıkar** (API/worker başlamaz).
+Elle: `docker compose exec wrapped python -m app.migrate current|upgrade|stamp|diff|check`.
+
+Yeni migration üretme (yerelde): modelleri değiştir; geçici boş bir DB'yi önceki head'e yükselt ve
+`alembic.command.revision(cfg, autogenerate=True, rev_id=...)` çağır (`cfg` = `app.migrate._config(connection)`; Faz 5'te `0002`/`0003` böyle üretildi).
+Revizyon dosyasını gözden geçir; `app/migrations/versions` ruff'tan hariçtir.
+
+Revizyonlar: `0001` baseline (Faz 5 öncesi canlı şema), `0002` `diary_entries.review_text` kaldırılır (yorum metni
+artık hiç saklanmaz), `0003` `import_daily` (günlük sayaçlar).
+
+**Canlı DB'yi damgalama (bir kerelik; canlı DB zaten 0001 şemasındadır).** Damgasız (tabloları var,
+`alembic_version`'ı yok) DB'de `upgrade` bilerek `table ... already exists` ile düşer: veri riske girmez, önce `stamp` gerekir.
+VPS'te, `infra/apps/wrapped` klasöründe:
+
+1. Yedek: `docker compose exec wrapped python -c "import sqlite3;sqlite3.connect('/data/app.db').backup(sqlite3.connect('/data/oncesi.sqlite'))"`
+   (ya da `sudo ../../backup/backup.sh`).
+2. Yeni image'ı çek ama **başlatma**: `docker compose pull`. Eski konteyner çalışırken `docker compose run --rm --no-deps wrapped python -m app.migrate diff`
+   (yalnızca okur): beklenen çıktı tam olarak `remove_column ... 'diary_entries', Column('review_text'...)` ve `import_daily` tablosunun eklenmesi;
+   başka fark çıkarsa DUR (baseline canlı şemadan farklı demektir).
+3. `docker compose down`, sonra `docker compose run --rm --no-deps wrapped python -m app.migrate stamp` (sadece `alembic_version` tablosunu `0001` olarak ekler; veriye dokunmaz) → çıktı `current=0001 head=0003`.
+4. `docker compose up -d`: açılışta `0002` (review_text sütunu kalkar, tablo yeniden kurulur) ve `0003` uygulanır. `docker compose logs wrapped | head` içinde `Running upgrade 0001 -> 0002`, `0002 -> 0003` görünür.
+5. Doğrula: `docker compose exec wrapped python -m app.migrate check; echo $?` → `0`; `/ready` → `{"status":"ready"}`.
+6. İsteğe bağlı: silinen yorum metninin dosyadan da gitmesi için `docker compose exec wrapped python -c "import sqlite3;sqlite3.connect('/data/app.db').execute('VACUUM')"` (gevşek sayfaları temizler; çalışırken kısa kilit alır, gece yap).
+
+Geri alma: `oncesi.sqlite` dosyasını `app.db` yap (konteyner durmuşken). Taze kurulumda (boş volume) hiçbir adım gerekmez: `upgrade` her şeyi kurar.
+
+Testler (`tests/test_migrate.py`): boş DB `upgrade head` ⇒ `compare_metadata` boş (şema == modeller); damgasız DB
+`upgrade`'de düşer; `stamp 0001` + `upgrade` ⇒ satırlar korunur, `review_text` gider.
+
+### ZIP kuyruğu ve bellek
+
+ZIP baytları diske yazılmaz: kabul edilen her ZIP işlenmeye başlayana kadar `Worker._payloads`'ta (bellek) bekler
+(≤ `ZIP_MAX_BYTES` = 20 MB). Sınır yoktu; `ZIP_QUEUE_MAX` (8) bekleyen ZIP'e ulaşılınca `POST /imports/zip`
+**503** `{"detail":{"code":"busy"}}` + `Retry-After: 120` döner (arayüz `hata_busy`: "Final Cut is busy right now. Please try again in a few minutes." / TR karşılığı). Gövde okunmadan reddedilir.
+Alternatif (geçici dosya) seçilmedi: RAM tavanı sınırla zaten kontrol altında, restart'ta kaybolma davranışı (`zip_lost`) değişmez. 
+**Yük ölçümü (yerel Docker, `--cpus 0.5 --memory 384m`, sahte TMDB, named volume).** 30 eşzamanlı ZIP (300 film) + 150 snapshot, sonra 300 eşzamanlı istek (100 stats + 100 farklı OG + 100 poster):
+
+| | önce | sonra |
+| --- | --- | --- |
+| 30 ZIP | 28 kabul (kuyruk sınırsız), bellek tepesi 277 MiB | 9 kabul, 21 × 503 `busy`; bellek tepesi 237 MiB |
+| 300 istek | `/health` 10 sn zaman aşımı, konteyner `unhealthy`, istekler 500/zaman aşımı | 600/600 `200`; `/health` p50 22 ms, p95 185 ms |
+| stats / OG / poster (soğuk) p95 | zaman aşımı | 11,7 sn / 13,5 sn / 11,8 sn (0,5 CPU'da 300 eşzamanlı: sıra bekleme) |
+| ılık (aynı linkler) p95 | zaman aşımı | 6,7 sn / 6,7 sn / 6,4 sn |
+
+Kök neden: anyio iş parçacığı havuzu (40) dolunca yield'li `get_session` bağımlılıklarının kapanışı iş parçacığı bulamıyor; bağlantılar bırakılamıyor, havuz tükeniyor, `/health` (eski hâli senkron) da aynı havuzda sıraya giriyordu. Çözüm: eşzamanlı istek sınırı 20 (`_istek_siniri`; `/health`,`/ready` hariç), bağlantı havuzu 64, `/health` async. Dikkat: Docker Desktop'ta SQLite'ı Windows bind-mount'ta çalıştırmak WAL'da sahte `unable to open database file` hataları üretir; ölçümde named volume kullan.
+
+### OG önbelleği
+
+Bellek önbelleği (128 girişte tümünü sil) yerine **disk**: `POSTER_DIR/og/*.png` (poster volume'u; yedeksiz, silinirse yeniden üretilir).
+Anahtar (tür, id, yıl, dil) + import id'si; aynı anahtarın eski import'u dosyayla birlikte silinir; dosya sayısı `OG_CACHE_MAX_FILES`'i (1500) aşınca en eski (kullanım zamanı) silinir; snapshot silinince dosyaları da silinir (`app/og_cache.py`).
+
+### Saklama süresi ve gizlilik
+
+- `SNAPSHOT_RETENTION_DAYS` (120): worker günde bir (açılıştan ~5 dk sonra ilk tur) bundan eski snapshot'ları ve bağlı
+  satırları (günlük, watchlist, rating, like, import) 20'lik partilerle siler (`Worker.maybe_retention`). `films`/`people` (TMDB önbelleği) kişisel veri değildir, kalır.
+- **Yorum metni** (`review_text`) hiçbir slaytta ya da API'de kullanılmıyordu (yalnızca `has_review` bayrağı): artık ZIP'ten
+  okunmaz, saklanmaz, API'de dönmez; `0002` mevcut metinleri siler. `reviews.csv` yalnızca "hangi kayıtta yorum var" için anahtar olarak okunur.
+- Arayüz: ana sayfada iki dilli "Your data / Verin" bölümü (ne saklanır, ne kadar, kim görür, nasıl silinir); kapanış slaytında (yalnızca silme anahtarı o tarayıcıdaysa) "Delete my data" bağlantısı ham veri sayfasındaki silme düğmesine götürür.
+
+### Gözlemlenebilirlik
+
+- Her import sonunda tek JSON satır (`message: "import ozeti"`): `import_id`, `kind`, `duration_s` (ZIP'te öncelikli yıl hazır olana kadar), `films`, `result` (`ok|failed`), `error_code`, `tmdb_requests` (arka plan parçaları hariç). Kullanıcı adı ya da dosya adı **asla** yazılmaz.
+- Günlük sayaçlar `import_daily` tablosunda (kişisel veri yok; snapshot silinse de kalır). `python -m app.summary` (sunucu içinden, ağsız) ya da `GET /stats/summary` (yalnızca `STATS_TOKEN` doluysa; `Authorization: Bearer <token>`; boşsa 404) bugün/toplam import, başarılı/başarısız, ortalama süre, film sayısı döner.
+- Edge önbelleği: `/posters/*`, `/people/*` → `Cache-Control: public, max-age=2592000, stale-while-revalidate=86400` + ETag; `/og/*` → `public, max-age=3600, stale-while-revalidate=86400` (varsayılan OG 1 gün). Cloudflare, uzantısı `.jpg`/`.png` olan yolları varsayılan olarak önbelleğe alır; bkz. rapordaki kontrol ve (gerekirse) Cache Rule adımları.
+
 ## API
 
 CORS yalnızca `https://finalcut.gokturkfulser.com` (+ yerel dev origin'leri; `CORS_ORIGINS`). İçe aktarma uçlarında IP
@@ -153,7 +237,7 @@ başına 10 istek / 10 dk (`CF-Connecting-IP`, yoksa `X-Forwarded-For`; bellekte
 | Uç | Açıklama |
 | --- | --- |
 | `POST /imports/scrape` `{"username","year"}` | `202` + `ImportStatus` (`pending`). Aynı kullanıcı+yıl için bekleyen iş varsa onu döndürür |
-| `POST /imports/zip` (multipart `file`, isteğe bağlı `year`) | `202` + `ImportStatus` + `owner_token`; `400` ZIP değil, `413` > 20 MB. `year`: önce hazırlanacak yıl (yoksa ZIP'teki en son yıl) |
+| `POST /imports/zip` (multipart `file`, isteğe bağlı `year`) | `202` + `ImportStatus` + `owner_token`; `400` ZIP değil, `413` > 20 MB, `503 busy` bekleyen ZIP sayısı `ZIP_QUEUE_MAX`'ta (+ `Retry-After`). `year`: önce hazırlanacak yıl (yoksa ZIP'teki en son yıl) |
 | `GET /imports/{id}` | `ImportStatus` (ZIP'te `snapshot_id` dolu; `owner_token` içermez) |
 | `GET /profiles/{username}/years/{year}` | Scrape verisi, `YearData`; yoksa `404` |
 | `GET /snapshots/{id}/years/{year}` | ZIP verisi, `YearData` (aynı şema); id'yi bilen herkes okur (link paylaşımı) |
@@ -162,7 +246,9 @@ başına 10 istek / 10 dk (`CF-Connecting-IP`, yoksa `X-Forwarded-For`; bellekte
 | `DELETE /snapshots/{id}` | `Authorization: Bearer <owner_token>`; `204`; token yok/biçim hatalı `401`, yanlış `403`, id yok `404` |
 | `GET /posters/{tmdb_id}/{boyut}.jpg` | Poster (aşağıda "Poster, renk") |
 | `GET /people/{tmdb_person_id}/w185.jpg` | Kişi portresi (aşağıda "Kişi verisi ve portreler"); `404 person_not_found` |
-| `GET /health` | `{"status":"ok",...}` |
+| `GET /health` | `{"status":"ok",...}`; async, DB/worker'a dokunmaz (healthcheck bunu kullanır) |
+| `GET /ready` | DB `SELECT 1`; `503 db_unavailable` |
+| `GET /stats/summary` | `Authorization: Bearer $STATS_TOKEN`; token boşsa `404`. Bugün/toplam import sayaçları (bkz. Faz 5 "Gözlemlenebilirlik") |
 
 `ImportStatus`: `id, kind, year, username, snapshot_id, status (pending|running|done|failed), progress (0-100), stage_code,
 stage_current, stage_total, error_code, created_at, finished_at` (+ kuyruk alanları) + **`ready_year`** (yalnızca ZIP: bu
@@ -205,7 +291,7 @@ başka `import_id` üretince önbellek geçersizleşir, snapshot silinince düş
 
 ### Poster, renk (Faz 3)
 
-**Poster cache.** `poster_colors` aşaması (`app/importer.py`, TMDB zenginleştirmeden sonra; progress `poster_colors`) posteri bilinen ve rengi çıkarılmamış her film için w185 posteri `https://image.tmdb.org/t/p/w185/...` adresinden indirir, `POSTER_DIR/<boyut>/<tmdb_id>.jpg` olarak saklar (Docker'da `/posters`) ve Pillow ile rengi `films` tablosuna yazar (`poster_dominant`, `poster_palette` [3 hex], `poster_hue`, `poster_lightness`, `poster_saturation`, `poster_gray`, `poster_colors_at`). Film başına bir kez (cache ortaktır); indirilemeyen film sonraki importta yeniden denenir. Yeni sütunlar `db.init_db`'te idempotent `ALTER TABLE ... ADD COLUMN` ile eklenir (migration aracı yok).
+**Poster cache.** `poster_colors` aşaması (`app/importer.py`, TMDB zenginleştirmeden sonra; progress `poster_colors`) posteri bilinen ve rengi çıkarılmamış her film için w185 posteri `https://image.tmdb.org/t/p/w185/...` adresinden indirir, `POSTER_DIR/<boyut>/<tmdb_id>.jpg` olarak saklar (Docker'da `/posters`) ve Pillow ile rengi `films` tablosuna yazar (`poster_dominant`, `poster_palette` [3 hex], `poster_hue`, `poster_lightness`, `poster_saturation`, `poster_gray`, `poster_colors_at`). Film başına bir kez (cache ortaktır); indirilemeyen film sonraki importta yeniden denenir. Şema değişiklikleri Alembic migration'larıyla yapılır (bkz. "Migration (Alembic)").
 
 **Neden ayrı volume ve neden yedeksiz:** posterler TMDB'den her an yeniden indirilebilir, kaynağı biz değiliz; yedek bucket'ına koymak maliyet ve TMDB'nin cache süresi kuralıyla çelişir (aşağıya bakın). Bu yüzden `wrapped-posters` volume'u `/posters`'a bağlanır ve `com.gokturkfulser.backup` etiketi **yoktur** (SQLite verisi `wrapped-data`'dadır ve yedeklenir). Konteyner `read_only` kalır; yazılabilir yalnızca `/data`, `/posters`, `/tmp`. Poster cache'i repoya girmez.
 

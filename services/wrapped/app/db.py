@@ -6,47 +6,37 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from sqlalchemy import Engine, create_engine, event, inspect, text
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
-
-from app.models import Base
 
 _engine: Engine | None = None
 _factory: sessionmaker[Session] | None = None
 
 
-def init_db(data_dir: str) -> Engine:
-    """Motoru kurar ve tabloları oluşturur (idempotent)."""
-    global _engine, _factory
+def make_engine(data_dir: str) -> Engine:
     path = Path(data_dir)
     path.mkdir(parents=True, exist_ok=True)
-    engine = create_engine(f"sqlite:///{(path / 'app.db').as_posix()}")
+    # Havuz iş parçacığı sayısından (anyio 40 + worker) büyük olmalı: istek boyunca oturum tutan
+    # uçlar (örn. OG çizimini bekleyen) havuzu tüketirse diğer tüm istekler 30 sn sonra 500 alır.
+    engine = create_engine(
+        f"sqlite:///{(path / 'app.db').as_posix()}", pool_size=64, max_overflow=0, pool_timeout=30
+    )
     _install_pragmas(engine)
-    Base.metadata.create_all(engine)
-    _ekle_eksik_sutunlar(engine)
-    _engine = engine
-    _factory = sessionmaker(engine, expire_on_commit=False)
     return engine
 
 
-def _ekle_eksik_sutunlar(engine: Engine) -> None:
-    """Migration aracı yok: create_all var olan tabloya sütun eklemez -> eksikleri ekler.
+def init_db(data_dir: str, *, migrate: bool = True) -> Engine:
+    """Motoru kurar ve Alembic ile şemayı `head`e getirir. Migration başarısızsa istisna fırlar
+    (lifespan düşer, süreç çıkar; API/worker açılmaz)."""
+    global _engine, _factory
+    engine = make_engine(data_dir)
+    if migrate:
+        from app.migrate import upgrade_to_head
 
-    Yalnızca nullable sütunlar eklenir (ALTER TABLE ... ADD COLUMN); idempotent.
-    """
-    insp = inspect(engine)
-    for tablo in Base.metadata.sorted_tables:
-        if not insp.has_table(tablo.name):
-            continue
-        var = {c["name"] for c in insp.get_columns(tablo.name)}
-        for kol in tablo.columns:
-            if kol.name in var:
-                continue
-            if not kol.nullable or kol.primary_key:
-                raise RuntimeError(f"{tablo.name}.{kol.name}: otomatik eklenemez")
-            tur = kol.type.compile(dialect=engine.dialect)
-            with engine.begin() as conn:
-                conn.execute(text(f'ALTER TABLE "{tablo.name}" ADD COLUMN "{kol.name}" {tur}'))
+        upgrade_to_head(engine)
+    _engine = engine
+    _factory = sessionmaker(engine, expire_on_commit=False)
+    return engine
 
 
 def _install_pragmas(engine: Engine) -> None:
