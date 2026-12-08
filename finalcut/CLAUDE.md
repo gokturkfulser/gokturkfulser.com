@@ -30,6 +30,10 @@ Türkçe karşılıkları `/tr/` önekiyle. Çözümleme `worker/rota.ts`'tedir 
 - CSP: sıkı (`default-src 'self'`, `style-src 'self'`, satır içi stil/betik yok) + `img-src`/`connect-src`'ta `https://wrapped.gokturkfulser.com`, `frame-ancestors 'none'`. Bu yüzden **`style` özniteliği kullanılmaz** (`src/dom.ts` `h()` reddeder; stil CSSOM ile ya da sınıfla).
 - Servis CORS'u (`services/wrapped`): izinli origin `https://finalcut.gokturkfulser.com` (+ yerel dev); lab origin'i kaldırıldı.
 
+## Telefonda export rehberi ve `/export`
+
+Letterboxd uygulaması kuruluysa `letterboxd.com/settings/data/` bağlantısı uygulamayı açar ve uygulamada export yoktur. Bu yüzden `mobilMi()` (`pointer: coarse` + `max-width: 820px`, `src/ana.ts`) doğruysa ZIP bölümünde bağlantı yerine 3 adımlı rehber (`exportRehberi()`) çizilir: bağlantıyı kopyala (`navigator.clipboard`; desteklenmezse URL seçilebilir metin olarak çıkar), Safari/Chrome'da yapıştır, ZIP'i yükle. Masaüstünde eski bağlantı kalır. Rehberdeki ikincil bağlantı Worker'ın `/export` ucuna gider: 302 → `EXPORT_HEDEF` (`worker/rota.ts`'te; **Worker modülü işleyici dışında adlandırılmış export edemez**, workerd çöker, yalnız `wrangler dev` yakalar), CSP/güvenlik başlıklarıyla, `no-store`. `/export` ve `/export/` `run_worker_first` listesindedir. Form durumu (kullanıcı adı, yıl, açık/kapalı) uygulamadan dönüşte kaybolmasın diye `sessionStorage` `finalcut-form` anahtarında tutulur.
+
 ## Servis ayarı ve ana sayfa
 
 Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 3 sn zaman aşımı). `scrape_enabled: false` ise kullanıcı adı sekmesi/formu hiç çizilmez, ZIP formu tek yoldur; yanıt okunamazsa ya da bozuksa güvenli varsayılan aynıdır (ZIP). ZIP sekmesinde export adımları ve `https://letterboxd.com/settings/data/` bağlantısı (yeni sekme) vardır. Servis kapalıyken `/imports/scrape` 503 `scrape_disabled` döner; metin `hata_scrape_disabled`.

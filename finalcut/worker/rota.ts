@@ -2,6 +2,9 @@
 // Gerçek yollar: /, /import/<id>, /u/<kullanici>/<yil>[/ham], /z/<id>/<yil>[/ham]; Türkçe aynıları /tr/ önekiyle.
 // Başka her yol gerçek 404'tür. Kanonik biçim: sonda eğik çizgi yok (yalnızca / ve /tr/ hariç).
 
+/** Letterboxd export sayfası; `/export` buraya 302 verir (Worker modülü işleyici dışında export alamaz, bu yüzden burada). */
+export const EXPORT_HEDEF = 'https://letterboxd.com/settings/data/';
+
 export type Dil = 'en' | 'tr';
 
 export type Rota =

@@ -19,6 +19,67 @@ import { asamaMetni, hataMetni, t } from './metinler.ts';
 const VARSAYILAN_YIL = 2026;
 const LETTERBOXD_EXPORT = 'https://letterboxd.com/settings/data/';
 
+/** Dokunmatik + dar ekran: Letterboxd uygulaması bağlantıyı yakalayabilir, bu yüzden adım adım rehber gösterilir. */
+export function mobilMi(): boolean {
+  try {
+    return window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 820px)').matches;
+  } catch {
+    return false;
+  }
+}
+
+/** Form durumu uygulamadan dönüldüğünde (sayfa yeniden yüklense de) kaybolmasın: sessionStorage. */
+const FORM_ANAHTAR = 'finalcut-form';
+function formDurumu(): { ad?: string; yil?: string; acik?: boolean } {
+  try {
+    return JSON.parse(sessionStorage.getItem(FORM_ANAHTAR) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+function formDurumuYaz(parca: { ad?: string; yil?: string; acik?: boolean }): void {
+  try {
+    sessionStorage.setItem(FORM_ANAHTAR, JSON.stringify({ ...formDurumu(), ...parca }));
+  } catch {
+    /* depolama kapalıysa durum yalnızca bellekte kalır */
+  }
+}
+
+export function exportRehberi(): HTMLElement {
+  const durum = h('p', { class: 'lp-rehber-durum', role: 'status', 'aria-live': 'polite' });
+  const adres = h('input', { class: 'lp-rehber-adres', type: 'text', readonly: '', value: LETTERBOXD_EXPORT, 'aria-label': LETTERBOXD_EXPORT, hidden: '' });
+  const kopyala = h('button', { type: 'button', class: 'lp-rehber-buton' }, t('lp_rehber_1_kopyala'));
+  const elleGoster = (): void => {
+    adres.hidden = false;
+    durum.textContent = t('lp_rehber_1_elle');
+    adres.focus();
+    adres.select();
+  };
+  kopyala.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('yok');
+      await navigator.clipboard.writeText(LETTERBOXD_EXPORT);
+      kopyala.textContent = t('lp_rehber_1_kopyalandi');
+      durum.textContent = '';
+      window.setTimeout(() => (kopyala.textContent = t('lp_rehber_1_kopyala')), 2500);
+    } catch {
+      elleGoster();
+    }
+  });
+  return h(
+    'section',
+    { class: 'lp-rehber', 'aria-label': t('lp_rehber_baslik') },
+    h(
+      'ol',
+      { class: 'lp-rehber-adimlar' },
+      h('li', null, h('span', { class: 'lp-rehber-no', 'aria-hidden': 'true' }, '1'), h('div', null, h('p', { class: 'lp-rehber-metin' }, t('lp_rehber_1')), kopyala, adres, durum)),
+      h('li', null, h('span', { class: 'lp-rehber-no', 'aria-hidden': 'true' }, '2'), h('div', null, h('p', { class: 'lp-rehber-metin' }, t('lp_rehber_2')))),
+      h('li', null, h('span', { class: 'lp-rehber-no', 'aria-hidden': 'true' }, '3'), h('div', null, h('p', { class: 'lp-rehber-metin' }, t('lp_rehber_3')))),
+    ),
+    h('p', { class: 'lp-rehber-ikincil' }, h('a', { href: '/export', target: '_blank', rel: 'noopener noreferrer' }, t('lp_rehber_dogrudan'))),
+  );
+}
+
 export function sayfa(kok: HTMLElement, ...icerik: (Node | null)[]): void {
   kok.replaceChildren(
     h('div', { class: 'sayfa' }, h('div', { class: 'sayfa-ust' }, dilBagi()), ...icerik),
@@ -113,7 +174,11 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
       pattern: '[A-Za-z0-9_]{2,32}',
       placeholder: t('yer_tutucu_kullanici'),
     });
-    const yilAlani = h('input', { id: 'yil', name: 'yil', type: 'number', required: '', min: '1990', max: '2100', value: String(VARSAYILAN_YIL) });
+    const kayitli = formDurumu();
+    const yilAlani = h('input', { id: 'yil', name: 'yil', type: 'number', required: '', min: '1990', max: '2100', value: kayitli.yil || String(VARSAYILAN_YIL) });
+    if (kayitli.ad) adAlani.value = kayitli.ad;
+    adAlani.addEventListener('input', () => formDurumuYaz({ ad: adAlani.value }));
+    yilAlani.addEventListener('input', () => formDurumuYaz({ yil: yilAlani.value }));
     const form = h(
       'form',
       { id: 'panel-kullanici' },
@@ -134,7 +199,8 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
         mesaj.replaceChildren(hataKutusu(apiHatasi(e)));
       }
     });
-    kullaniciBolumu = h('details', { class: 'lp-kullanici', ...(sekme === 'kullanici' ? { open: '' } : {}) }, h('summary', null, t('sekme_kullanici')), form);
+    kullaniciBolumu = h('details', { class: 'lp-kullanici', ...(sekme === 'kullanici' || kayitli.acik ? { open: '' } : {}) }, h('summary', null, t('sekme_kullanici')), form);
+    kullaniciBolumu.addEventListener('toggle', () => formDurumuYaz({ acik: (kullaniciBolumu as HTMLDetailsElement).open }));
   }
 
   const bantlar = h(
@@ -143,6 +209,7 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
     h('div', { class: 'lp-bant-serit' }, ...[...ORNEK_PALET, ...ORNEK_PALET].map((c) => renkKutusu('lp-bant', c))),
   );
 
+  const mobil = mobilMi();
   sayfa(
     kok,
     bantlar,
@@ -152,9 +219,10 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
       h('p', { class: 'lp-ust' }, t('lp_ust', { year: VARSAYILAN_YIL })),
       h('h1', { class: 'lp-baslik' }, t('lp_baslik')),
       h('p', { class: 'lp-aciklama' }, t('lp_aciklama')),
+      mobil ? exportRehberi() : null,
       h('div', { class: 'lp-eylem' }, dosya, buton),
-      h('p', { class: 'lp-adim' }, t('lp_adim'), ' ', h('a', { href: LETTERBOXD_EXPORT, target: '_blank', rel: 'noopener noreferrer' }, t('lp_export_link'))),
-      h('p', { class: 'lp-birak-not' }, t('lp_birak')),
+      mobil ? null : h('p', { class: 'lp-adim' }, t('lp_adim'), ' ', h('a', { href: LETTERBOXD_EXPORT, target: '_blank', rel: 'noopener noreferrer' }, t('lp_export_link'))),
+      mobil ? null : h('p', { class: 'lp-birak-not' }, t('lp_birak')),
       mesaj,
       kullaniciBolumu,
       h('details', { class: 'lp-gizlilik' }, h('summary', null, t('lp_gizlilik')), h('p', null, t('not_zip'))),

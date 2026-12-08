@@ -3,7 +3,7 @@
 // uğramaz (wrangler.jsonc run_worker_first) ve public/_headers ile sunulur.
 import { basliklariUygula } from './basliklar.ts';
 import { metaKur } from './meta.ts';
-import { rotaCoz } from './rota.ts';
+import { EXPORT_HEDEF, rotaCoz } from './rota.ts';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -25,6 +25,11 @@ export default {
       return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
     const url = new URL(request.url);
+    if (url.pathname === '/export' || url.pathname === '/export/') {
+      const h = new Headers({ Location: EXPORT_HEDEF });
+      basliklariUygula(h, 'no-store');
+      return new Response(null, { status: 302, headers: h });
+    }
     const sonuc = rotaCoz(url.pathname);
     if (sonuc.tip === 'yok') return bulunamadi(env, url);
     if (sonuc.tip === 'yonlendir') {
