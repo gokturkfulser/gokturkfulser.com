@@ -1,0 +1,66 @@
+# infra/apps/<ad>/compose.yml olarak üretilir (pnpm service:new <ad>); apps/_template ile aynı kurallar.
+# Image: ghcr.io/gokturkfulser/gokturkfulser-wrapped (private; VPS'te önce scripts/ghcr-login.sh).
+# Yerelde: image'ı yerelde build et (services/wrapped/README.md), sonra bu compose'u çalıştır.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+name: gokturkfulser-wrapped
+
+services:
+  wrapped:
+    image: ghcr.io/gokturkfulser/gokturkfulser-wrapped:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+      POSTER_DIR: /posters
+    volumes:
+      - wrapped-data:/data
+      # TMDB poster cache: yeniden indirilebilir -> yedek etiketi YOK (README "Poster cache")
+      - wrapped-posters:/posters
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: edge
+      traefik.http.routers.wrapped.rule: Host(`wrapped.${DOMAIN:-gokturkfulser.com}`)
+      traefik.http.routers.wrapped.entrypoints: web
+      traefik.http.services.wrapped.loadbalancer.server.port: "8000"
+      # SQLite: yedekten ÖNCE konteynerde çalışan tutarlı dump (python imajında sqlite3 CLI yok).
+      # Dump, yedeklenen (etiketli) wrapped-data volume'una yazılır; compose'ta "$" için "$$".
+      com.gokturkfulser.backup.pre: >-
+        python -c "import sqlite3;
+        sqlite3.connect('/data/app.db').backup(sqlite3.connect('/data/dump.sqlite'))"
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - edge
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 384M
+    logging: *logging
+
+volumes:
+  wrapped-data:
+    labels:
+      com.gokturkfulser.backup: "true"
+  wrapped-posters: {}
+
+networks:
+  edge:
+    external: true

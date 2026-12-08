@@ -1,0 +1,47 @@
+[project]
+name = "wrapped"
+version = "0.1.0"
+description = "gokturkfulser FastAPI servisi"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "pydantic-settings>=2.11",
+    "httpx>=0.29.0",
+    "sqlalchemy>=2",
+    "python-multipart>=0.0.34",
+    "beautifulsoup4>=4.15.0",
+    "pillow>=13.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.0",
+    "pytest>=8.4",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+# Uygulama bir paket değil; yalnızca bağımlılıklar kurulur (Docker'da .venv kopyalanır).
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"scripts/**" = ["E501", "S", "T20"]
+
+

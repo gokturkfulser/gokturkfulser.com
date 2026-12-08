@@ -28,16 +28,27 @@ for (const u of uygulamalar) {
     process.exit(1);
   }
   // base path doğrulaması: kök-mutlak (/assets/…) bağlantı varsa app /<slug>/ ile build edilmemiştir.
-  const html = readFileSync(index, 'utf8');
-  const kokMutlak = [...html.matchAll(/(?:src|href)="(\/[^"/][^"]*)"/g)]
-    .map((m) => m[1])
-    .filter((y) => !y.startsWith(`/${u.slug}/`));
-  if (kokMutlak.length > 0) {
-    console.error(
-      `lab/apps/${u.slug}: index.html /${u.slug}/ dışında kök-mutlak yollar içeriyor (${kokMutlak.join(', ')}). ` +
-        `Vite'te base: '/${u.slug}/' olmalı.`,
+  // Yalnızca index.html değil, dist altındaki TÜM .html dosyaları (ör. çok dilli app'lerde /tr/index.html).
+  const sayfalar = (dizin) =>
+    readdirSync(dizin, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory()
+        ? sayfalar(join(dizin, e.name))
+        : e.name.endsWith('.html')
+          ? [join(dizin, e.name)]
+          : [],
     );
-    process.exit(1);
+  for (const dosya of sayfalar(join(u.dizin, 'dist'))) {
+    const html = readFileSync(dosya, 'utf8');
+    const kokMutlak = [...html.matchAll(/(?:src|href)="(\/[^"/][^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((y) => !y.startsWith(`/${u.slug}/`));
+    if (kokMutlak.length > 0) {
+      console.error(
+        `lab/apps/${u.slug}: ${dosya.slice(u.dizin.length + 1)} /${u.slug}/ dışında kök-mutlak yollar içeriyor (${kokMutlak.join(', ')}). ` +
+          `Vite'te base: '/${u.slug}/' olmalı.`,
+      );
+      process.exit(1);
+    }
   }
 }
 

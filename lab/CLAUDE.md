@@ -20,7 +20,7 @@ pnpm lab:build           # tüm app'ler + lab/dist
 
 ## Kurallar
 
-- **Çıktı statik, base path `/<slug>/`.** Her app `vite.config`'te (ya da kendi aracında) `base: '/<slug>/'` ile `dist/` klasörüne build eder. Araç serbest (vanilla, Vite, Phaser, React…). `build.mjs` `dist/index.html` içinde `/<slug>/` dışında kök-mutlak (`/assets/…`) yol bulursa build'i durdurur.
+- **Çıktı statik, base path `/<slug>/`.** Her app `vite.config`'te (ya da kendi aracında) `base: '/<slug>/'` ile `dist/` klasörüne build eder. Araç serbest (vanilla, Vite, Phaser, React…). `build.mjs` app'in `dist/` altındaki **her `.html` dosyasında** (çok girişli app'lerde `tr/index.html` gibi) `/<slug>/` dışında kök-mutlak (`/assets/…`) yol bulursa build'i durdurur.
 - **Tek Worker'da path fallback yoktur** (`/<slug>/yol` bir dosyaya denk gelmezse 404). SPA'lar **hash routing** (`#/…`) kullanır; `history` API ile yol üretilmez.
 - **Her app'te `meta.json`**: `ad`, `ozet`, `tur` (`oyun`, `arac`, `uygulama`, `site`), `kapak` (`public/` içindeki görsel dosya adı; liste sayfasında 4:3 gösterilir). Eksik alan ya da bulunmayan kapak build'i durdurur.
 - Paket adı `lab-<slug>` olmalı; app'in `build` script'i bulunmalı.
@@ -47,4 +47,6 @@ Hatasız geçmeden görev bitmiş sayılmaz. Bir app değiştiyse production ç�
 - Düzen `container query` birimleriyle ölçeklenir: dar/uzun ekranda yığılı, geniş ve alçak (iframe, telefon yatay) ekranda tahta solda klavye sağda. Tam ekran düğmesi yalnızca iframe dışında görünür; iframe'de `site/`'ın `OyunKutusu` bileşeni kendi "Tam ekran" düğmesini sunar.
 - Kapak ve `site/`'daki proje ekran görüntüleri gerçek oyundan alınmıştır (Playwright, sabit tarihle: 2026-10-24, kelime `IRMAK`). Oyunun görünümü değişirse yeniden alınır: `lab/apps/kelime-avi/public/kapak.png` ve `site/src/content/projeler/kelime-avi/{kapak,oyun-1,oyun-2}.png`.
 
+## wrapped → Final Cut (taşındı)
 
+`wrapped` uygulaması Faz 4'te kök `finalcut/` paketine (Worker `gokturkfulser-finalcut` → finalcut.gokturkfulser.com) taşındı; bkz. [finalcut/CLAUDE.md](../finalcut/CLAUDE.md). `lab/public/_redirects` eski `lab.gokturkfulser.com/wrapped/*` (ve `/wrapped/tr/*`) adreslerini yeni alan adına 301'ler (Workers static assets `_redirects`: kural başına tek splat, sorgu dizesi korunur, `_redirects` yalnızca static asset yanıtlarına uygulanır; lab'ın Worker kodu olmadığı için hepsine uygulanır). Lab liste sayfasında Final Cut kartı **yok**: kart `meta.json` + `dist/` olan bir app ister, dış site için mekanizma yok.

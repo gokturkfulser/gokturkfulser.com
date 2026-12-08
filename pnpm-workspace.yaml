@@ -3,6 +3,7 @@ packages:
   - lab
   - lab/apps/*
   - kontrol
+  - finalcut
 allowBuilds:
   esbuild: true
   sharp: true

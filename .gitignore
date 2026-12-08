@@ -24,3 +24,11 @@ site/scripts/top10/cikti/
 # Python
 .pytest_cache/
 .ruff_cache/
+
+# wrapped: kişisel Letterboxd verisi (export ZIP, SQLite, scrape çıktıları) repoya girmez
+*.zip
+services/wrapped/posters/
+services/wrapped/data/
+services/wrapped/cikti/
+services/wrapped/**/*.db
+services/wrapped/**/*.sqlite

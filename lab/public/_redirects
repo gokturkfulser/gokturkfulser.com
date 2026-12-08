@@ -1,0 +1,6 @@
+# wrapped Final Cut adıyla finalcut.gokturkfulser.com'a taşındı (Faz 4). Sıra önemli: özel kural önce.
+# Sorgu dizesi korunur; eski hash bağlantılarını (#/z/<id>/2026/s/3) yeni sitenin istemcisi çevirir.
+/wrapped/tr https://finalcut.gokturkfulser.com/tr/ 301
+/wrapped/tr/* https://finalcut.gokturkfulser.com/tr/:splat 301
+/wrapped https://finalcut.gokturkfulser.com/ 301
+/wrapped/* https://finalcut.gokturkfulser.com/:splat 301

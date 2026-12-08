@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gokturkfulser-finalcut",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-24",
+  // finalcut.gokturkfulser.com custom domain (dashboard'dan; bkz. DEPLOY.md).
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Yalnızca gerçek sayfa yolları Worker'dan geçer (HTML + OG meta enjeksiyonu + başlıklar);
+    // /assets/*, yazı tipleri, favicon vb. doğrudan statik sunulur (public/_headers).
+    // Eşleşmeyen yol: 404.html ile gerçek 404.
+    "run_worker_first": ["/", "/tr", "/tr/*", "/u/*", "/z/*", "/import/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

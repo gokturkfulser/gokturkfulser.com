@@ -1,0 +1,74 @@
+"""Ortam değişkenlerinden okunan ayarlar (pydantic-settings)."""
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    # Ortam değişkeni adları alan adlarıdır: APP_NAME, ENVIRONMENT, LOG_LEVEL, PORT.
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_name: str = "wrapped"
+    environment: str = "production"
+    log_level: str = "INFO"
+    # uvicorn portu Dockerfile CMD'inde sabit (8000); değiştirirsen ikisini birlikte değiştir.
+    port: int = 8000
+    # Dağıtılan image'ın sürümü; CI build-arg ile gömer (bkz. Dockerfile).
+    version: str = "dev"
+
+    worker_enabled: bool = True  # testlerde kapatılır
+    # SQLite dosyası bu klasörde (Docker'da /data volume'u; yerelde ./data).
+    data_dir: str = "./data"
+    # Yalnızca https://finalcut.gokturkfulser.com + yerel geliştirme origin'leri (virgülle ayrık).
+    cors_origins: str = (
+        "https://finalcut.gokturkfulser.com,http://localhost:5173,http://localhost:8787,http://localhost:8788,"
+        "http://127.0.0.1:5173,http://127.0.0.1:8787,http://127.0.0.1:8788"
+    )
+
+    # Letterboxd: dürüst User-Agent, tek eşzamanlı istek, istekler arası en az scrape_delay sn.
+    letterboxd_base: str = "https://letterboxd.com"
+    boxd_base: str = "https://boxd.it"
+    user_agent: str = "gokturkfulser-wrapped/0.1 (kisisel proje; +https://gokturkfulser.com)"
+    scrape_delay: float = 1.1
+    # Aynı kullanıcı+yıl için bu süre içinde başarılı bir scrape varsa yenisi başlatılmaz.
+    scrape_fresh_hours: float = 12
+    # Letterboxd'a giden TÜM istekler (scrape, boxd.it, film sayfası) için kayan 1 saatlik üst
+    # sınır; sayaç DB'de tutulur (restart sıfırlamaz). Gözlem: ~450 istek/saatte engel geldi.
+    letterboxd_hourly_budget: int = 120
+    # `letterboxd_blocked` sonrası bu kadar dakika Letterboxd'a hiç istek atılmaz.
+    letterboxd_breaker_minutes: int = 30
+    # ZIP'te boxd.it -> slug çözümü yalnızca bu yıllardaki izlemeler için (virgülle ayrık;
+    # boş = bu yıl ve önceki yıl). Diğer filmler boxd-<kod> anahtarıyla kalır.
+    zip_resolve_years: str = ""
+
+    # TMDB (https://developer.themoviedb.org); yoksa enrichment ve başlık araması atlanır.
+    tmdb_api_key: str = ""
+    tmdb_base: str = "https://api.themoviedb.org/3"
+    tmdb_delay: float = 0.1
+
+    # Poster cache (ayrı volume, yedeksiz; Docker'da /posters). TMDB şartı: bilgi en çok 6 ay
+    # cache'lenir -> bu süreyi (gün) aşan dosya yeniden indirilir. 150 < 180.
+    poster_dir: str = "./posters"
+    poster_cache_days: float = 150
+    tmdb_image_base: str = "https://image.tmdb.org/t/p"
+    # TMDB şartı (6 ay): `tmdb_fetched_at` bu kadar günden eskiyse yenilenir; yenileme başarısızsa
+    # (404 dahil) `tmdb_delete_days`'i geçen TMDB verisi silinir. Poster dosyaları da aynı süreyle
+    # silinir. Yenileme günde bir (düşük öncelik; import varken durur), turda en çok `batch` film.
+    tmdb_refresh_days: float = 150
+    tmdb_delete_days: float = 180
+    tmdb_refresh_batch: int = 200
+    tmdb_refresh_interval_hours: float = 24
+
+    # ZIP sınırları
+    zip_max_bytes: int = 20 * 1024 * 1024
+    zip_max_files: int = 50
+    zip_max_uncompressed: int = 100 * 1024 * 1024
+    # İçe aktarma uçları için IP başına: pencere içinde en çok bu kadar istek.
+    rate_limit_count: int = 10
+    rate_limit_window: int = 600
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
