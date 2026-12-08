@@ -3,7 +3,8 @@
 tarih: 2026-12-06
 video: https://www.youtube.com/watch?v=ee-9VPdE1DY
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -26,7 +27,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 2
     eylem: smac
-    etiketler: [ putback ]
+    etiketler: [ putback, ters ]
     aciklama: Aaron Gordon crashes in from the perimeter to cleanly throw down a ferocious two-handed putback dunk.
     zaman: "02:05"
     katkilar:
@@ -42,7 +43,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 3
     eylem: smac
-    etiketler: [ poster, putback ]
+    etiketler: [ poster ]
     aciklama: Aday Mara crashes the glass and throws down a thunderous putback slam over Walker Kessler.
     rakip: Walker Kessler
     zaman: "01:48"
@@ -83,7 +84,7 @@ oyunlar:
   # eylem oyu 2/3
   # pay oyu 2/3
   - sira: 5
-    eylem: alley_oop
+    eylem: smac
     etiketler: [ clutch, mac_kazandiran ]
     aciklama: Rudy Gobert finds Jonathan Kuminga for a clutch, go-ahead alley-oop dunk with seconds remaining.
     zaman: "01:19"
@@ -193,8 +194,7 @@ oyunlar:
     rakip: Josh Hart
     zaman: "00:03"
     katkilar:
-      - { oyuncu: AJ Johnson, takim: WAS, rol: bloklayan, pay: 50 }
-      - { oyuncu: Bilal Coulibaly, takim: WAS, rol: bitiren, pay: 50 }
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bloklayan, pay: 100 }
     kontrol:
       guven: orta
       oy: 3/3
