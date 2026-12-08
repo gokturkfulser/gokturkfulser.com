@@ -1,9 +1,9 @@
-// Ödüller ("zarf": her dokunuş bir sonraki ödülü açar) ve Jenerik + kapanış ("gerçek jenerik yukarı akar,
+// Ödüller (perdeli sahneler: her dokunuş bir sonraki ödülü açar) ve Jenerik + kapanış ("gerçek jenerik yukarı akar,
 // sonunda özet, paylaş/indir/ham veri") slaytları.
 import { h } from './dom.ts';
 import { atifBlogu, markaYazisi } from './atif.ts';
 import { ulkeAdi } from './bicim.ts';
-import { EASE_YAY, EASE_YUMUSAK } from './hareket.ts';
+import { EASE_CIKIS, EASE_YAY, EASE_YUMUSAK, type Oynatici } from './hareket.ts';
 import { filmAdi, odulSatirlari, ozetSayilari } from './ozet-veri.ts';
 import { paylasBlogu } from './paylas.ts';
 import { posterKutu } from './poster.ts';
@@ -12,39 +12,64 @@ import { ara, baslik, dipnot, ic, metin, slaytKok, srMetin, varsayilanGiris, typ
 import { ana } from './yollar.ts';
 
 // ---------- 15. ödüller ----------
+// Her ödül tam ekran bir "sahne": üstte "And the award goes to…", ortada büyük poster, altında dev ödül adı ve film
+// adı, en altta 1/5 noktaları. Sahne iki yandan kayan velvet perdeyle açılır; her dokunuş perdeyi kapatıp
+// bir sonraki ödülü açar, son ödülden sonra slayt geçer.
 export function odullerSlayt(b: Baglam): Slayt | null {
   const { st } = b;
   const o = st.oduller;
   const satirlar = odulSatirlari(st);
   if (!o || satirlar.length === 0) return null;
 
-  const kartlar = satirlar.map((a) => {
-    const li = h(
+  const sahneler = satirlar.map((a) =>
+    h(
       'li',
       { class: 'odul' },
-      h('h3', { class: 't-baslik odul-etiket' }, a.etiket),
-      h('div', { class: 'odul-govde' }, posterKutu(a.odul.film, 'w185', 'odul-p', true), h('div', { class: 'odul-yazi' }, h('p', { class: 'odul-film' }, filmAdi(a.odul.film)), h('p', { class: 't-metin odul-gerekce' }, a.gerekce))),
-    );
-    return li;
-  });
-  const liste = h('ol', { class: 'odul-liste' }, ...kartlar);
-  const kapak = h('div', { class: 'zarf-kapak' });
-  const zarf = h('div', { class: 'zarf', 'aria-hidden': 'true', 'data-etiket': t('s_odul_zarf') }, h('div', { class: 'zarf-arka' }), kapak, h('div', { class: 'zarf-on' }));
+      h('div', { class: 'odul-afis' }, posterKutu(a.odul.film, 'w185', 'odul-p', true)),
+      h('h3', { class: 'odul-ad' }, a.etiket),
+      h('p', { class: 'odul-film' }, filmAdi(a.odul.film)),
+      h('p', { class: 't-metin soluk odul-gerekce' }, a.gerekce),
+    ),
+  );
+  const liste = h('ol', { class: 'odul-liste' }, ...sahneler);
+  const ara1 = ara(t('s_odul_ara'));
+  const noktalar = satirlar.map(() => h('li', { class: 'odul-nokta' }));
+  const ilerleme = h('ol', { class: 'odul-noktalar', 'aria-hidden': 'true' }, ...noktalar);
+  const sol = h('div', { class: 'perde perde-sol', 'aria-hidden': 'true' });
+  const sag = h('div', { class: 'perde perde-sag', 'aria-hidden': 'true' });
   const ipucu = h('p', { class: 't-metin odul-ipucu', role: 'status' }, t('s_odul_dokun'));
   const x = o.excluded;
   let sira = 0;
 
   const goster = (k: number): void => {
-    kartlar.forEach((li, j) => (li.hidden = j !== k));
-    ipucu.hidden = k >= kartlar.length - 1;
+    sahneler.forEach((li, j) => (li.hidden = j !== k));
+    noktalar.forEach((n, j) => n.classList.toggle('acik', j <= k));
+    ipucu.hidden = k >= sahneler.length - 1;
   };
 
   const el = slaytKok(
     'oduller',
-    ic(ara(t('s_odul_ara')), h('div', { class: 'zarf-sahne' }, liste, zarf), ipucu, srMetin(t('odul_baslik'))),
+    ic(ara1, liste, ilerleme, ipucu, srMetin(t('odul_baslik'))),
+    sol,
+    sag,
     dipnot(t('odul_dipnot', { unrated: sayi(x['unrated'] ?? 0), no_runtime: sayi(x['no_runtime'] ?? 0), no_release_date: sayi(x['no_release_date'] ?? 0), short: sayi(x['short_films'] ?? 0) })),
   );
   goster(0);
+
+  // perde kapalı = translateX(0); açık hâl CSS'te (ekran dışı) ve slaytın doğal hâlidir. Kapanış ile açılış arasında
+  // ekran çizilmez (aynı mikro görev); açılışın backwards dolgusu kapalı hâli tutar.
+  const kapat = (x2: Oynatici, sure: number): Promise<boolean> => {
+    void x2.oyna(sol, [{ transform: 'translateX(-101%)' }, { transform: 'translateX(0)' }], { duration: sure, easing: EASE_YUMUSAK });
+    return x2.oyna(sag, [{ transform: 'translateX(101%)' }, { transform: 'translateX(0)' }], { duration: sure, easing: EASE_YUMUSAK });
+  };
+  const ac = (x2: Oynatici, sure: number, gecikme = 0): Promise<boolean> => {
+    void x2.oyna(sol, [{ transform: 'translateX(0)' }, { transform: 'translateX(-101%)' }], { duration: sure, delay: gecikme, easing: EASE_CIKIS, fill: 'backwards' });
+    return x2.oyna(sag, [{ transform: 'translateX(0)' }, { transform: 'translateX(101%)' }], { duration: sure, delay: gecikme, easing: EASE_CIKIS, fill: 'backwards' });
+  };
+  const sahneGirisi = (x2: Oynatici, s: HTMLElement, gecikme: number): void => {
+    void x2.oyna(s.querySelector('.odul-afis'), [{ opacity: 0, transform: 'translateY(40px) scale(0.92)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 800, delay: gecikme, easing: EASE_YAY });
+    x2.girisSirali(s.querySelectorAll('.odul-ad, .odul-film, .odul-gerekce'), gecikme + 450);
+  };
 
   return {
     anahtar: 'oduller',
@@ -55,19 +80,16 @@ export function odullerSlayt(b: Baglam): Slayt | null {
       goster(0);
     },
     oynat: async (o2) => {
-      const ilk = kartlar[0];
-      o2.girisSirali(el.querySelectorAll('.t-ara'), 0);
-      void o2.oyna(zarf, [{ opacity: 0, transform: 'translateY(40px) scale(0.92)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 650, delay: 250 });
-      void o2.oyna(kapak, [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], { duration: 650, delay: 900, easing: EASE_YUMUSAK });
-      void o2.oyna(ilk, [{ opacity: 0, transform: 'translateY(70px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 700, delay: 1350, easing: EASE_YAY });
-      o2.girisSirali(ilk.querySelectorAll('.odul-p, .odul-film, .odul-gerekce'), 1900);
+      o2.girisSirali([ara1], 0);
+      void o2.oyna(ilerleme, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 900 });
       void o2.oyna(ipucu, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 2300 });
+      // perdeler baştan kapalı; sahneyi açar gibi kayarak açılır
+      void ac(o2, 1100, 350);
+      sahneGirisi(o2, sahneler[0], 900);
     },
     dokun: (o2) => {
-      if (sira >= kartlar.length - 1) return false;
-      const onceki = kartlar[sira];
+      if (sira >= sahneler.length - 1) return false;
       sira += 1;
-      const yeni = kartlar[sira];
       const hedef = sira;
       if (o2.azHareket) {
         goster(hedef);
@@ -75,12 +97,10 @@ export function odullerSlayt(b: Baglam): Slayt | null {
       }
       o2.baslat(async (x2) => {
         x2.son(() => goster(hedef));
-        yeni.hidden = false;
-        ipucu.hidden = hedef >= kartlar.length - 1;
-        void x2.oyna(onceki, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 280, fill: 'both' });
-        void x2.oyna(zarf, [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(6px) scale(0.985)', offset: 0.3 }, { transform: 'translateY(0) scale(1)' }], { duration: 420 });
-        const bitti = await x2.oyna(yeni, [{ opacity: 0, transform: 'translateY(70px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 620, delay: 180, easing: EASE_YAY, fill: 'both' });
-        if (bitti) goster(hedef);
+        if (!(await kapat(x2, 380))) return;
+        goster(hedef);
+        sahneGirisi(x2, sahneler[hedef], 350);
+        await ac(x2, 800, 80);
       });
       return true;
     },

@@ -1,6 +1,4 @@
 // Paylaşım kartı düzen hesapları (saf: DOM/Canvas yok, testlenir). 1080x1920 tuval; çizim kartlar.ts'te.
-import { izgaraHesapla } from './mozaik-hesap.ts';
-
 export const KART_W = 1080;
 export const KART_H = 1920;
 export const KENAR = 80;
@@ -81,103 +79,91 @@ export function sigan(olc: (metin: string, boyut: number) => number, metin: stri
   return b;
 }
 
-// ---------- (a) Özet ----------
-export interface OzetDuzeni {
+// Üç kart: kenarlık/kutu yok; tam ekran tema zemini, dev rakamlar. Çizim kartlar.ts'te.
+const BANT_Y = 1600;
+export const ATIF_Y = 1500;
+
+export interface Cerceve {
   marka: { x: number; y: number };
-  kicker: { x: number; y: number };
-  ad: { x: number; y: number; enFazla: number };
-  hucreler: Kutu[];
-  afis: Kutu | null;
-  afisMetin: Kutu | null;
-  alanAdi: { x: number; y: number };
+  adres: { x: number; y: number }; // sağa hizalı
   atif: Kutu;
 }
 
-const ALT_ALAN = { alanAdi: 1790, atifY: 1822 };
+const cerceve = (atifY: number): Cerceve => ({ marka: { x: KENAR, y: 130 }, adres: { x: KART_W - KENAR, y: 128 }, atif: { x: KENAR, y: atifY, w: KART_W - 2 * KENAR, h: 80 } });
 
-export function ozetDuzeni(sayiAdedi: number, afisVar: boolean): OzetDuzeni {
-  const ust = 500;
-  const alt = afisVar ? 1060 : 1500;
-  const kol = 2;
-  const satir = Math.max(1, Math.ceil(sayiAdedi / kol));
-  const hucreH = Math.min(210, (alt - ust) / satir);
+// ---------- (a) Özet ----------
+export interface OzetDuzeni extends Cerceve {
+  ad: { x: number; y: number; enFazla: number };
+  yil: { x: number; y: number };
+  hucreler: Kutu[]; // 2x2 (en çok 4)
+  bant: Kutu; // spektrum, kenardan kenara
+}
+
+export function ozetDuzeni(sayiAdedi: number): OzetDuzeni {
+  const n = Math.min(4, Math.max(1, sayiAdedi));
+  const ust = 560;
+  const kol = n === 1 ? 1 : 2;
+  const satir = Math.ceil(n / kol);
+  const hucreH = Math.min(420, 840 / satir);
   const hucreW = (KART_W - 2 * KENAR) / kol;
   const hucreler: Kutu[] = [];
-  for (let i = 0; i < sayiAdedi; i++) hucreler.push({ x: KENAR + (i % kol) * hucreW, y: ust + Math.floor(i / kol) * hucreH, w: hucreW, h: hucreH });
-  const afis: Kutu | null = afisVar ? { x: KENAR, y: 1110, w: 380, h: 570 } : null;
+  for (let i = 0; i < n; i++) hucreler.push({ x: KENAR + (i % kol) * hucreW, y: ust + Math.floor(i / kol) * hucreH, w: hucreW, h: hucreH });
   return {
-    marka: { x: KENAR, y: 150 },
-    kicker: { x: KENAR, y: 262 },
-    ad: { x: KENAR, y: 410, enFazla: KART_W - 2 * KENAR },
+    ...cerceve(ATIF_Y),
+    ad: { x: KENAR, y: 380, enFazla: KART_W - 2 * KENAR },
+    yil: { x: KENAR, y: 470 },
     hucreler,
-    afis,
-    afisMetin: afis ? { x: afis.x + afis.w + 50, y: afis.y, w: KART_W - KENAR - (afis.x + afis.w + 50), h: afis.h } : null,
-    alanAdi: { x: KENAR, y: ALT_ALAN.alanAdi },
-    atif: { x: KENAR, y: ALT_ALAN.atifY, w: KART_W - 2 * KENAR, h: 80 },
+    bant: { x: 0, y: BANT_Y, w: KART_W, h: KART_H - BANT_Y },
   };
 }
 
-// ---------- (b) Mozaik + yılın renkleri ----------
-export interface MozaikDuzeni {
+// ---------- (b) Renkler ----------
+export interface RenklerDuzeni extends Cerceve {
+  ust: { x: number; y: number };
+  kelime: { x: number; y: number; enFazla: number };
+  bant: Kutu;
+  ornekler: Kutu[]; // 5 renk karesi
+  adY: number;
+  adGenislik: number;
+}
+
+export function renklerDuzeni(n: number): RenklerDuzeni {
+  const adet = Math.min(5, Math.max(1, n));
+  const bosluk = 20;
+  const w = (KART_W - 2 * KENAR - (5 - 1) * bosluk) / 5;
+  const ornekler: Kutu[] = [];
+  for (let i = 0; i < adet; i++) ornekler.push({ x: KENAR + i * (w + bosluk), y: 1380, w, h: w });
+  return {
+    ...cerceve(1800),
+    ust: { x: KENAR, y: 340 },
+    kelime: { x: KENAR, y: 560, enFazla: KART_W - 2 * KENAR },
+    bant: { x: 0, y: 700, w: KART_W, h: 600 },
+    ornekler,
+    adY: 1380 + w + 52,
+    adGenislik: w + bosluk - 4,
+  };
+}
+
+// ---------- (c) İlk 5 ----------
+export interface Top5Duzeni extends Cerceve {
   baslik: { x: number; y: number };
-  hucreler: Kutu[];
-  kol: number;
-  satir: number;
-  hucre: number;
-  palet: Kutu;
-  paletBaslik: { x: number; y: number };
-  alanAdi: { x: number; y: number };
-  atif: Kutu;
+  bir: Kutu;
+  kucukler: Kutu[]; // 2x2
+  satirlar: { no: { x: number; y: number }; ad: { x: number; y: number; enFazla: number }; puan: { x: number; y: number } }[];
 }
 
-const MOZAIK_ALAN: Kutu = { x: KENAR, y: 300, w: KART_W - 2 * KENAR, h: 1150 };
-
-export function mozaikDuzeni(n: number): MozaikDuzeni {
-  const g = izgaraHesapla(n, MOZAIK_ALAN.w, MOZAIK_ALAN.h, 2);
-  const genislik = g.kol * g.hucre + (g.kol - 1) * 2;
-  const yukseklik = g.satir * g.hucre * 1.5 + (g.satir - 1) * 2;
-  const x0 = MOZAIK_ALAN.x + (MOZAIK_ALAN.w - genislik) / 2;
-  const y0 = MOZAIK_ALAN.y;
-  const hucreler: Kutu[] = [];
-  for (let i = 0; i < n; i++) {
-    hucreler.push({ x: x0 + (i % g.kol) * (g.hucre + 2), y: y0 + Math.floor(i / g.kol) * (g.hucre * 1.5 + 2), w: g.hucre, h: g.hucre * 1.5 });
+export function top5Duzeni(n: number): Top5Duzeni {
+  const adet = Math.min(5, Math.max(1, n));
+  const bir: Kutu = { x: KENAR, y: 400, w: 460, h: 690 };
+  const kw = 200;
+  const kh = 300;
+  const x0 = KART_W - KENAR - 2 * kw - 20;
+  const kucukler: Kutu[] = [];
+  for (let i = 0; i < Math.min(4, adet - 1); i++) kucukler.push({ x: x0 + (i % 2) * (kw + 20), y: 400 + Math.floor(i / 2) * (kh + 90), w: kw, h: kh });
+  const satirlar = [];
+  for (let i = 0; i < adet; i++) {
+    const y = 1170 + i * 106;
+    satirlar.push({ no: { x: KENAR, y: y + 60 }, ad: { x: KENAR + 90, y: y + 60, enFazla: KART_W - 2 * KENAR - 90 - 190 }, puan: { x: KART_W - KENAR, y: y + 60 } });
   }
-  const paletY = Math.max(y0 + yukseklik + 130, 1540);
-  return {
-    baslik: { x: KENAR, y: 262 },
-    hucreler,
-    kol: g.kol,
-    satir: g.satir,
-    hucre: g.hucre,
-    palet: { x: KENAR, y: paletY, w: KART_W - 2 * KENAR, h: 80 },
-    paletBaslik: { x: KENAR, y: paletY - 24 },
-    alanAdi: { x: KENAR, y: ALT_ALAN.alanAdi },
-    atif: { x: KENAR, y: ALT_ALAN.atifY, w: KART_W - 2 * KENAR, h: 80 },
-  };
-}
-
-// ---------- (c) Ödüller ----------
-export interface OdulSatirDuzeni {
-  satir: Kutu;
-  afis: Kutu;
-  metin: Kutu;
-}
-
-export function odulDuzeni(n: number): { baslik: { x: number; y: number }; satirlar: OdulSatirDuzeni[]; alanAdi: { x: number; y: number }; atif: Kutu } {
-  const ust = 330;
-  const alt = 1740;
-  const sat = Math.min(300, (alt - ust) / Math.max(1, n));
-  const afisH = sat - 30;
-  const afisW = Math.round((afisH * 2) / 3);
-  const satirlar: OdulSatirDuzeni[] = [];
-  for (let i = 0; i < n; i++) {
-    const y = ust + i * sat;
-    const afis = { x: KENAR, y: y + 10, w: afisW, h: afisH };
-    satirlar.push({
-      satir: { x: KENAR, y, w: KART_W - 2 * KENAR, h: sat },
-      afis,
-      metin: { x: afis.x + afis.w + 40, y: y + 10, w: KART_W - KENAR - (afis.x + afis.w + 40), h: afisH },
-    });
-  }
-  return { baslik: { x: KENAR, y: 262 }, satirlar, alanAdi: { x: KENAR, y: ALT_ALAN.alanAdi }, atif: { x: KENAR, y: ALT_ALAN.atifY, w: KART_W - 2 * KENAR, h: 80 } };
+  return { ...cerceve(1790), baslik: { x: KENAR, y: 330 }, bir, kucukler, satirlar };
 }

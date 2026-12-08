@@ -171,7 +171,7 @@ export type Stats = {
     unknown_episodes: number;
     excluded: Excluded;
   } | null;
-  kisiler: { yonetmen: Kisi | null; oyuncu: Kisi | null } | null;
+  kisiler: { yonetmen: Kisi | null; oyuncu: Kisi | null; yonetmen_diger?: KisiOzet[]; oyuncu_diger?: KisiOzet[] } | null;
   oduller: {
     yilin_filmi: FilmOdulu | null;
     hayal_kirikligi: FilmOdulu | null;
@@ -190,11 +190,6 @@ export type Stats = {
     voters: number;
     gray_films: number;
     without_color: number;
-  } | null;
-  ag: {
-    nodes: { id: string; role: 'director' | 'actor'; films: number; degree: number }[];
-    edges: { a: string; b: string; films: number }[];
-    strongest: { a: string; b: string; films: number }[];
   } | null;
   /** Yılın favorileri (3–5 film; puan desc). Eski servis sürümlerinde yok olabilir. */
   favoriler?: { films: Favori[] } | null;
@@ -246,10 +241,17 @@ export type Kisi = {
   rated_films: number;
   avg_rating: number | null;
   film_refs: FilmRef[];
+  /** TMDB kişi kimliği; yoksa (eski veri) portre de yoktur. */
+  person_id?: number | null;
+  has_portrait?: boolean;
 };
+export type KisiOzet = { name: string; films: number; person_id?: number | null; has_portrait?: boolean };
 
 /** Poster adresi: kendi servisimizden (TMDB'ye doğrudan istek yok). */
 export const posterUrl = (tmdbId: number, boyut: 'w92' | 'w185'): string => `${API}/posters/${tmdbId}/${boyut}.jpg`;
+
+/** Kişi portresi: kendi servisimizden (yalnızca servis profile_path'i bildiği kişiler için; yoksa 404). */
+export const portreUrl = (kisiId: number): string => `${API}/people/${kisiId}/w185.jpg`;
 
 export class ApiError extends Error {
   constructor(

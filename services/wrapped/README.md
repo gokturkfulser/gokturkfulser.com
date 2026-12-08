@@ -95,7 +95,7 @@ sonraki fazın işidir. Arayüz: `finalcut/` (Final Cut; gerçek yollar `/`, `/i
 ### Veri modeli (`app/models.py`)
 
 `profiles`, `snapshots`, `imports`, `films` (cache), `diary_entries`, `watchlist_items`, `ratings` (ZIP: tüm
-puanlar), `likes` (ZIP: beğenilen filmler). Veri tablolarında sahip ya `profile_id` ya `snapshot_id`'dir (CHECK:
+puanlar), `likes` (ZIP: beğenilen filmler), `people` (TMDB kişisi: `tmdb_person_id`, `name`, `profile_path`; ortak cache). Veri tablolarında sahip ya `profile_id` ya `snapshot_id`'dir (CHECK:
 ikisinden tam biri dolu). Notlar: scrape'te `diary_entries.liked` **NULL**'dur (anonim diary görünümü
 beğeniyi göstermez); ZIP'te `liked` filmin `likes/films.csv`'de olup olmadığıdır. `review_text` yalnızca ZIP'te
 dolar. SQLite WAL modunda, `DATA_DIR` (Docker'da `/data` volume'u).
@@ -160,6 +160,8 @@ başına 10 istek / 10 dk (`CF-Connecting-IP`, yoksa `X-Forwarded-For`; bellekte
 | `GET /profiles/{username}/years/{year}/stats` | `Stats` (aşağıda); veri yoksa `404 year_no_data` |
 | `GET /snapshots/{id}/years/{year}/stats` | Aynı `Stats`, ZIP verisinden (veri yoksa `404`: `profile_not_found` / `snapshot_not_found` / `year_no_data`) |
 | `DELETE /snapshots/{id}` | `Authorization: Bearer <owner_token>`; `204`; token yok/biçim hatalı `401`, yanlış `403`, id yok `404` |
+| `GET /posters/{tmdb_id}/{boyut}.jpg` | Poster (aşağıda "Poster, renk") |
+| `GET /people/{tmdb_person_id}/w185.jpg` | Kişi portresi (aşağıda "Kişi verisi ve portreler"); `404 person_not_found` |
 | `GET /health` | `{"status":"ok",...}` |
 
 `ImportStatus`: `id, kind, year, username, snapshot_id, status (pending|running|done|failed), progress (0-100), stage_code,
@@ -196,12 +198,12 @@ başka `import_id` üretince önbellek geçersizleşir, snapshot silinince düş
 | `obscurity` | medyan log10(`vote_count`): ≥ `OBS_MAINSTREAM_LOG` → `mainstream`, < `OBS_NICHE_LOG` → `niche`, arası `balanced`; en az oylu film; ≥ `OBS_MIN_FILM` |
 | `sinema_yasi` | medyan (izleme yılı − çıkış yılı); `cerceve`: medyan < `SINEMA_GUNCEL_ESIK` (5) → `guncel` (`recent_share`/`recent_films`: yaş < `SINEMA_GUNCEL_YIL`, `current_year_films`, en eski film), değilse `yas` ("`SINEMA_VIZYON_YASI` yaşında izleyen biri bugün kaç yaşında" = `hypothetical_age`); on yıllar; en eski/en yeni; ≥ `SINEMA_MIN_FILM` |
 | `ulkeler`, `diller` | `production_countries` (ISO 3166-1 alpha-2; ortak yapım her ülkeye), `original_language` (ISO 639-1); ≥ `ULKE_MIN_FILM` |
-| `kisiler` | `yonetmen` / `oyuncu`: en çok film → ort. puan → ad; ≥ `ODUL_KISI_MIN_FILM`; oyuncu yalnızca billing ilk `OYUNCU_BILLING` (ödül değildir) |
+| `kisiler` | `yonetmen` / `oyuncu` (`Kisi`: `name, films, rated_films, avg_rating, film_refs[], person_id, has_portrait`) ve `yonetmen_diger` / `oyuncu_diger` (sıralamada 2. ve 3.; `KisiOzet`: `name, films, person_id, has_portrait`). Sıra: en çok film → ort. puan → ad; her kişi için ≥ `ODUL_KISI_MIN_FILM` film (eşik altı 2./3. kişi listeye girmez, liste boş kalabilir); oyuncu yalnızca billing ilk `OYUNCU_BILLING` (ödül değildir). Gruplama TMDB kişi id'siyle (aynı ad iki kişi olabilir); id'siz eski veride ada düşer, aynı adlı tek bir id biliniyorsa id'siz kayıt ona katılır. `film_refs` kişinin yıldaki tüm filmleri (izleme sırasıyla; `poster_id` ile). `has_portrait` true ise `GET /people/{person_id}/w185.jpg` |
 | `favoriler` | yılın en çok `FAVORI_MAX` (5) favorisi: puanlı ve afişli filmler, film başına tek kayıt (en yüksek puanlı, eşitlikte en son izleme). Sıra: puan ↓ → beğenilmiş önce → \|`diff`\| ↓ (farkı olmayan sona) → erken izleme → slug; < `FAVORI_MIN` (3) uygun film ise `null`. `films[]`: `FilmRef` + `rating`, `liked` (null = bilinmiyor), `diff` (= puan × 2 − `vote_average`, yalnızca `vote_count` ≥ `HOT_MIN_OY`, yoksa `null`), `watched_date` |
 | `jenerik` | kapanış jeneriği: yıldaki benzersiz filmlere göre en çok `JENERIK_MAX` (12) yönetmen ve oyuncu (`directors[]`, `cast[]`: `{name, films}`; film sayısı ↓, ad ↑; oyuncu yalnızca billing ilk `OYUNCU_BILLING`); ikisi de boşsa `null`. Ülkeler `ulkeler`'dedir |
 | `oduller` | yalnızca filmler. **Sabit sırayla dağıtılır, bir film en fazla bir ödül alır** (alan film sonrakilerde atlanır, sıradaki aday seçilir): `yilin_filmi` (en yüksek puan → beğeni → TMDB farkı → erken izleme), `hayal_kirikligi` (en büyük negatif fark, ≥ `HOT_NOTABLE_FARK`; `begenmedigin_klasik` filmi atlanır), `en_uzun_yolculuk`, `en_eski`, `en_kisa` (**yalnızca uzun filmler** arasında; `excluded.short_films` kısa sayısı) |
 
-### Poster, renk, ağ (Faz 3)
+### Poster, renk (Faz 3)
 
 **Poster cache.** `poster_colors` aşaması (`app/importer.py`, TMDB zenginleştirmeden sonra; progress `poster_colors`) posteri bilinen ve rengi çıkarılmamış her film için w185 posteri `https://image.tmdb.org/t/p/w185/...` adresinden indirir, `POSTER_DIR/<boyut>/<tmdb_id>.jpg` olarak saklar (Docker'da `/posters`) ve Pillow ile rengi `films` tablosuna yazar (`poster_dominant`, `poster_palette` [3 hex], `poster_hue`, `poster_lightness`, `poster_saturation`, `poster_gray`, `poster_colors_at`). Film başına bir kez (cache ortaktır); indirilemeyen film sonraki importta yeniden denenir. Yeni sütunlar `db.init_db`'te idempotent `ALTER TABLE ... ADD COLUMN` ile eklenir (migration aracı yok).
 
@@ -218,22 +220,28 @@ başka `import_id` üretince önbellek geçersizleşir, snapshot silinince düş
 
 **Renk (poster başına, `app/posters.py`):** poster 48×72'ye küçültülür; çok koyu (L < 0.12), çok açık (L > 0.92) ve gri (S < 0.15) pikseller **ağırlıksızdır** (sayılmaz). Kalan pikseller RGB 4 bit/kanal kovalanır; en kalabalık kovanın ortalaması baskın renk, birbirine ≥ 56 RGB uzaklıktaki en kalabalık 3 kova palet. Kalan piksel < %5 ise (siyah-beyaz poster) tüm pikseller sayılır ve `poster_gray = true`. Ton/açıklık/doygunluk baskın renkten (HLS).
 
-**İstatistik (`stats/ayarlar.py` "poster_mozaik", "yilin_paleti", "ag"):**
+**İstatistik (`stats/ayarlar.py` "poster_mozaik", "yilin_paleti"):**
 | Metrik | Açıklama |
 | --- | --- |
 | `poster_mozaik` | yılın benzersiz filmleri, sıralı: renkli (ton dilimi 15°, sonra açıklık), gri/renksiz (poster var), posterisiz; her biri `poster_id` (tmdb_id; yoksa null) + `color`; `with_poster`, `without_poster`; posteri bilinen < `MOZAIK_MIN_POSTER` ise `null` |
 | `yilin_paleti` | film başına tek oy (baskın renk, gri olanlar oy vermez); ton 30° × açıklık 2 bant = 24 kova; en çok oy alan 5 kova: kova rengi (üye ortalaması) `hex`, `name` (**renk adı anahtarı**: `RENK_ADLARI`'ndaki ~50 elle seçilmiş renkten CIE Lab'da en yakın; eşitlikte anahtar sırası; küçük harf ascii: `rust`, `straw`, `harbour`, `midnight`, `olive`…; metni arayüz çevirir), `films`, örnek film (baskın rengi ortalamaya en yakın); `voters`, `gray_films`, `without_color`; oy veren < `PALET_MIN_FILM` ya da renk < `PALET_MIN_RENK` ise `null` |
-| `ag` | düğüm: ≥ `AG_YONETMEN_MIN_FILM` filmli yönetmen + billing ilk `OYUNCU_BILLING` olup ≥ `AG_OYUNCU_MIN_FILM` filmde görünen oyuncu (rol `director`/`actor`); kenar: aynı filmde birlikte olma, ağırlık = ortak film; en çok `AG_MAX_DUGUM` (30) düğüm (komşu sayısı, film sayısı, ad); bağlı düğüm < `AG_MIN_DUGUM` (5) ise `null`; `strongest` = en güçlü 5 kenar |
 
 `FilmRef` artık `poster_id` taşır (tmdb_id; posteri yoksa null).
 
 ### Link önizleme görselleri (OG, Faz 4)
 
-- `GET /og/profiles/{username}/{year}.png?dil=en|tr` ve `GET /og/snapshots/{id}/{year}.png?dil=en|tr`: 1200×630 PNG (Pillow; `app/og.py`). Yan bilgi: film/saat sayıları, poster şeridi, renk şeridi. Etiketler dile göre sabittir ve `og.py`'deki küçük sözlüktedir (sunucunun tek metin ürettiği yer). Snapshot görseli yalnızca o linkin zaten gösterdiği veriyi içerir.
-- `GET /og/default.png?dil=`: genel görsel. Profil/snapshot/yıl yoksa ya da veri yoksa 200 ile genel görsel döner (önizleme kırık görünmez).
+- `GET /og/profiles/{username}/{year}.png?dil=en|tr` ve `GET /og/snapshots/{id}/{year}.png?dil=en|tr`: 1200×630 PNG (Pillow; `app/og.py`), story'nin dilinde: zemin kullanıcının yılın paletinin en baskın rengi, ön plan/ikincil/vurgu `app/tema.py` ile (finalcut `tema.ts`'in Python karşılığı: küçük metin ≥ 4.5:1, ≥ 24 px ≥ 3:1, yetmezse HSL açıklığı kaydırma, o da yetmezse `#f6f3ec`/`#141210`), kullanıcı adı + yıl, üç dev sayı (film, saat, ülke; ülke yoksa seri günü), altta kenardan kenara spektrum şeridi (mozaiğin tonda sıralı 40 rengi; mozaik yoksa palet), köşede Final Cut. Palet yoksa krem zemin. Ağ yok, poster dosyası okunmaz (yalnızca stats'taki renkler). Etiketler dile göre sabittir ve `og.py`'deki küçük sözlüktedir (sunucunun tek metin ürettiği yer). Snapshot görseli yalnızca o linkin zaten gösterdiği veriyi içerir.
+- `GET /og/default.png?dil=`: genel görsel (krem zemin, açılış sayfasının 5 renkli bandı). Profil/snapshot/yıl yoksa ya da veri yoksa 200 ile genel görsel döner (önizleme kırık görünmez).
 - Cache: sonuç, istatistik cache'iyle aynı anahtara (import kimliği) bağlıdır; yeni import ya da snapshot silinmesi görseli geçersiz kılar. `ETag` + `If-None-Match` → 304.
-- Yazı tipleri `app/fonts/` altındadır (Cormorant, Hanken Grotesk; OFL lisansları yanlarında: `OFL-*.txt`).
+- **Yazı tipleri (`app/fonts/`):** Bricolage Grotesque, OFL (`OFL-BricolageGrotesque.txt`). Pillow'da değişken font eksen ayarı sorun çıkardığı için **statik** dosyalar kullanılır, `set_variation_by_axes` yoktur: `BricolageGrotesque-SemiBold.ttf` (600) ve `BricolageGrotesque-ExtraBold.ttf` (800). Kaynak: upstream deposu `github.com/ateliertriay/bricolage` → `fonts/ttf/BricolageGrotesque96pt-SemiBold.ttf` ve `…96pt-ExtraBold.ttf` (96 pt optik boyut = büyük/başlık boyutu; OG'de metin ≥ 24 px, sayılar 100 px+). Dosyalar adlandırma için yeniden adlandırıldı, içerik değişmedi; sha256 değerleri `tests/test_og.py`'de sabitlenir. Yeniden üretmek gerekirse: o iki dosyayı aynı yoldan indir (ya da değişken dosyadan `uv run --with fonttools python -m fontTools.varLib.instancer "BricolageGrotesque[opsz,wdth,wght].ttf" opsz=96 wdth=100 wght=600 -o BricolageGrotesque-SemiBold.ttf`, 800 için aynısı) ve testteki özetleri güncelle. Türkçe karakterler (ğ ş ı İ ö ü ç) dosyalarda vardır.
 - Worker (`finalcut/worker/meta.ts`) `og:image`'ı bu uçlara yönlendirir; dil Worker'a yol önekinden gelir (`/tr/` → `?dil=tr`).
+
+### Kişi verisi ve portreler (Faz 7)
+
+- **Veri:** TMDB `credits`'ten `tmdb_json`'a `director_people` (job=Director; dizide `created_by`) ve `cast_people` (billing ilk 10) eklenir: `[{id, name, profile_path}]`; mevcut `directors`/`cast` ad listeleri aynen kalır. `FilmInfo` (YearData) bunları `director_people`/`cast_people: [{id, name, has_portrait}]` olarak sunar (`profile_path` dışarı çıkmaz). Film zenginleştirilirken, TMDB yenilemesinde ve backfill'de kişiler `people` tablosuna upsert edilir (boş gelen `profile_path` mevcut yolu silmez).
+- **Portre ucu:** `GET /people/{tmdb_person_id}/w185.jpg`: yalnızca `people`'da `profile_path`'i bilinen kişiler (açık proxy değil; yol `/<ad>.jpg` biçiminde olmalı), boyut yalnızca `w185` (başka boyut 404), aksi `404 person_not_found`. Poster ucuyla aynı kurallar: `Cache-Control: public, max-age=2592000, stale-while-revalidate=86400`, ETag/304, CORS, disk cache `POSTER_DIR/people/w185/<id>.jpg` (**aynı poster volume'ü, yedeksiz**; compose değişikliği yok), tazelik `POSTER_CACHE_DAYS` (150 < 180), TMDB 6 ay kuralı: günlük bakımda `people/` altındaki 180 günden eski dosyalar ve 180 gündür güncellenmeyen `people` satırları silinir.
+- **Backfill (`PEOPLE_BACKFILL_ENABLED`, varsayılan true):** `tmdb_json`'unda `cast_people` anahtarı olmayan (tmdb_id'li) eski filmler için worker boştayken (import/arka plan işi yokken; import görünce bırakır) turda en çok `PEOPLE_BACKFILL_BATCH` (100) filmi `TMDB_CONCURRENCY` havuzuyla TMDB'den yeniden çeker; `tmdb_json` güncellenir (renk/poster sütunları korunur; poster yolu değişirse renkler sıfırlanır), `tmdb_fetched_at` yenilenir. Tur ilerleme kaydettiyse hemen sonraki tur, iş bittiğinde ya da hata durumunda `PEOPLE_BACKFILL_INTERVAL_MINUTES` (5) sonra (eksik yoksa TMDB isteği yok, tek SQL sorgusu). TMDB'de olmayan (404) kayıt boş kişi listeleriyle işaretlenir (yeniden denenmez); geçici hata işaretlenmez, sonraki tur yeniden dener. Elle: `uv run python scripts/backfill_people.py [--dry-run] [--limit N] [--conc N] [--ozet]` (yerel DB; imaja girmez). Kapatmak için `PEOPLE_BACKFILL_ENABLED=false`.
+- **Ağ (network) grafiği kaldırıldı:** `stats/ag.py`, `Stats.ag`, `AG_*` ayarları ve testleri silindi (arayüz de kullanmıyor).
 
 ### Mozaik sıralaması (Faz 4)
 

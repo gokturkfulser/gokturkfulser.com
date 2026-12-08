@@ -7,7 +7,6 @@ metrikte `excluded` sözlüğünde sayı olarak raporlanır.
 
 from app.schemas import YearData
 from app.stats import (
-    ag,
     en_uzun_seri,
     en_yogun_hafta,
     favoriler,
@@ -53,7 +52,6 @@ def compute(data: YearData) -> Stats:
         oduller=oduller.hesapla(data),
         poster_mozaik=poster_mozaik.hesapla(data),
         yilin_paleti=yilin_paleti.hesapla(data),
-        ag=ag.hesapla(data),
         favoriler=favoriler.hesapla(data),
         jenerik=jenerik.hesapla(data),
     )

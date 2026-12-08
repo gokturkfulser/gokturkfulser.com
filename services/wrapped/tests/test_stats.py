@@ -5,7 +5,6 @@ import datetime as dt
 import pytest
 
 from app.stats import (
-    ag,
     compute,
     en_uzun_seri,
     en_yogun_hafta,
@@ -586,7 +585,7 @@ def test_shortest_award_null_when_no_long_films():
     assert oduller.hesapla(year_data(es)).en_kisa is None
 
 
-# --- poster_mozaik / yilin_paleti / ag ---
+# --- poster_mozaik / yilin_paleti ---
 def renkli(slug, hue, light=0.5, sat=0.6, hexc="#aa3333", **kw):
     return film(
         slug, poster_path=f"/{slug}.jpg", tmdb_id=hash(slug) % 100000, poster_dominant=hexc,
@@ -657,30 +656,3 @@ def test_yilin_paleti_null_when_too_few_votes_or_colors():
     assert yilin_paleti.hesapla(year_data(es)) is None
     es = [entry(renkli(f"r{i}", 10), f"2026-03-{i + 1:02d}") for i in range(8)]  # tek kova
     assert yilin_paleti.hesapla(year_data(es)) is None
-
-
-def test_ag_nodes_edges_and_null():
-    fs = [
-        film("f1", directors=["D1"], cast=["A", "B", "C"]),
-        film("f2", directors=["D1"], cast=["A", "B", "X"]),
-        film("f3", directors=["D2"], cast=["A", "C", "Y"]),
-        film("f4", directors=["D2"], cast=["A", "C", "Z"]),
-    ]
-    es = [entry(f, f"2026-03-{i + 1:02d}") for i, f in enumerate(fs)]
-    a = ag.hesapla(year_data(es))
-    ids = {n.id: n for n in a.nodes}
-    assert set(ids) == {"D1", "D2", "A", "B", "C"}  # X/Y/Z tek filmde: düğüm değil
-    assert ids["D1"].role == "director" and ids["A"].role == "actor"
-    w = {(e.a, e.b): e.films for e in a.edges}
-    assert w[("A", "B")] == 2 and w[("A", "D1")] == 2 and w[("A", "C")] == 3
-    assert a.strongest[0].films == 3 and len(a.strongest) <= 5
-    assert ag.hesapla(year_data(es[:1])) is None
-
-
-def test_ag_caps_nodes_at_thirty():
-    fs = [
-        film(f"f{i}", directors=[f"D{i}"], cast=[f"P{j}" for j in range(5)]) for i in range(2)
-    ] + [film(f"g{i}", directors=["Dx"], cast=[f"Q{i}{j}" for j in range(5)]) for i in range(8)]
-    es = [entry(f, f"2026-03-{i + 1:02d}") for i, f in enumerate(fs)]
-    a = ag.hesapla(year_data(es))
-    assert a is None or len(a.nodes) <= 30

@@ -75,6 +75,11 @@ class Settings(BaseSettings):
     tmdb_delete_days: float = 180
     tmdb_refresh_batch: int = 200
     tmdb_refresh_interval_hours: float = 24
+    # Kişi verisi (director_people/cast_people + portre) olmayan eski filmleri düşük öncelikle
+    # doldurur (import varken durur; turda en çok `batch` film, turlar arası `interval` dakika).
+    people_backfill_enabled: bool = True
+    people_backfill_batch: int = Field(100, ge=1)
+    people_backfill_interval_minutes: float = 5
 
     # ZIP sınırları
     zip_max_bytes: int = 20 * 1024 * 1024

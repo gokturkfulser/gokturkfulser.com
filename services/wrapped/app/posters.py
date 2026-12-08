@@ -26,6 +26,7 @@ from PIL import Image, UnidentifiedImageError
 logger = logging.getLogger(__name__)
 
 BOYUTLAR = ("w92", "w185")
+PORTRE_BOYUTLAR = ("w185",)  # kişi portreleri (profile_path)
 MAX_BYTES = 2 * 1024 * 1024  # w185 poster ~10-20 kB; bunun üstü şüpheli
 
 # --- renk: poster başına ---
@@ -112,6 +113,8 @@ def renk_cikar(data: bytes) -> PosterRenk:
 class PosterStore:
     """Disk cache + CDN indirici. `base`: `https://image.tmdb.org/t/p`."""
 
+    boyutlar: tuple[str, ...] = BOYUTLAR
+
     def __init__(
         self,
         root: str,
@@ -147,7 +150,7 @@ class PosterStore:
 
     def al(self, boyut: str, tmdb_id: int, poster_path: str) -> Path | None:
         """Cache'te taze dosya varsa onu, yoksa indirip yazar; indirilemezse None."""
-        if boyut not in BOYUTLAR:
+        if boyut not in self.boyutlar:
             raise ValueError(boyut)
         hedef = self.path(boyut, tmdb_id)
         if self._taze(hedef):
@@ -195,3 +198,16 @@ class PosterStore:
             n += 1
             b += p.stat().st_size
         return n, b
+
+
+class PortreStore(PosterStore):
+    """Kişi portreleri: aynı kurallar (disk cache, 150 gün tazelik, JPEG doğrulama), ayrı kök.
+
+    `POSTER_DIR/people/<boyut>/<tmdb_person_id>.jpg` (poster volume'ünde; yedeksiz). Kök
+    `PosterStore.root`'tan ayrı olduğundan posterin `*/*.jpg` taraması portrelere dokunmaz.
+    """
+
+    boyutlar = PORTRE_BOYUTLAR
+
+    def __init__(self, poster_root: str, base: str, **kw: object) -> None:
+        super().__init__(str(Path(poster_root) / "people"), base, **kw)  # type: ignore[arg-type]

@@ -149,6 +149,25 @@ class TmdbClient:
         return best if best and best.score > 0 else None
 
 
+# Kişi kayıtları: arayüz portre/kimlik için id + profile_path ister (billing ilk 10 saklanır).
+PEOPLE_CAST_MAX = 10
+
+
+def _kisi(c: dict) -> dict | None:
+    if not c.get("id") or not c.get("name"):
+        return None
+    return {"id": int(c["id"]), "name": c["name"], "profile_path": c.get("profile_path") or None}
+
+
+def _kisiler(items: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    for c in items:
+        k = _kisi(c)
+        if k and all(k["id"] != o["id"] for o in out):
+            out.append(k)
+    return out
+
+
 def trim_movie(raw: dict) -> dict:
     credits = raw.get("credits") or {}
     crew = credits.get("crew") or []
@@ -168,6 +187,8 @@ def trim_movie(raw: dict) -> dict:
         "backdrop_path": raw.get("backdrop_path"),
         "directors": [c["name"] for c in crew if c.get("job") == "Director"],
         "cast": [c["name"] for c in cast[:10]],
+        "director_people": _kisiler([c for c in crew if c.get("job") == "Director"]),
+        "cast_people": _kisiler(cast[:PEOPLE_CAST_MAX]),
     }
 
 
@@ -189,4 +210,6 @@ def trim_tv(raw: dict) -> dict:
         "backdrop_path": raw.get("backdrop_path"),
         "directors": [c["name"] for c in raw.get("created_by") or []],
         "cast": [],
+        "director_people": _kisiler(raw.get("created_by") or []),
+        "cast_people": [],
     }

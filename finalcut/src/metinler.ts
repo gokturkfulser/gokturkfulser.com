@@ -325,26 +325,6 @@ const en = {
   mozaik_dipnot:
     'Posters come from TMDB and are sorted by their most dominant colour (very dark, very light and grey pixels are ignored): colourful ones by hue, then lightness; then grey ones; films without a poster ({none}) are left out of the mosaic. The five colours: every film votes once with its dominant colour, similar hues are grouped, and the five most voted groups are shown with an example film. {voters} films voted; {gray} grey and {nocolor} colourless ones did not.',
 
-  // --- story: yönetmen/oyuncu ağı ---
-  ag_baslik: 'Your film circle',
-  ag_ozet: '{people} names, {links} connections between them.',
-  ag_dusen_one: '{n} less connected name was left out so every label stays readable.',
-  ag_dusen_other: '{n} less connected names were left out so every label stays readable.',
-  ag_etiket: 'Network of directors and actors who share films in your year',
-  ag_lejant_yonetmen: 'Director',
-  ag_lejant_oyuncu: 'Actor',
-  ag_lejant_vurgu: 'Ringed: your director and actor of the year',
-  ag_en_guclu: 'Strongest connections',
-  ag_baglanti_one: '{a} & {b}: {n} film together',
-  ag_baglanti_other: '{a} & {b}: {n} films together',
-  ag_tablo_kisi: 'Person',
-  ag_tablo_rol: 'Role',
-  ag_tablo_film: 'Films',
-  ag_tablo_baglanti: 'Connected to',
-  ag_rol_director: 'director',
-  ag_rol_actor: 'actor',
-  ag_dipnot:
-    'Dots are directors with at least 2 films this year and actors billed in the top 5 of at least 2 films; a line means two people share a film, and thicker lines mean more shared films. At most 30 people are drawn (most connected first); the layout is computed once and does not move.',
 
   // --- TMDB atfı (kapanış slaytı + form sayfası) ---
   tmdb_atif: 'This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.',
@@ -366,8 +346,8 @@ const en = {
   kapanis_ham: 'See the raw data',
   paylas_baslik: 'Share your year',
   paylas_kart_ozet: 'Summary',
-  paylas_kart_mozaik: 'Posters',
-  paylas_kart_oduller: 'Awards',
+  paylas_kart_renkler: 'Colours',
+  paylas_kart_top5: 'Top 5',
   paylas_dugme: 'Share',
   paylas_hazirlaniyor: 'Preparing the image…',
   paylas_paylasildi: 'Shared.',
@@ -375,6 +355,8 @@ const en = {
   paylas_hata: 'The image could not be created. Try again in a moment.',
   paylas_onizleme_alt: 'Preview of the share image',
   kart_alan: 'finalcut.gokturkfulser.com',
+  kart_renk_ust: 'This year you watched in',
+  kart_top5_baslik: 'Your top 5',
 
   // --- ham görünüm ---
   ham_baslik: 'Raw data · {etiket}',
@@ -478,7 +460,6 @@ const en = {
   s_fav_avci: 'Searching your year for the best…',
   s_odul_ara: 'And the award goes to…',
   s_odul_dokun: 'Tap for the next award',
-  s_odul_zarf: 'An envelope with the next award',
   s_jenerik_ad: 'A film by',
   s_jenerik_yonetmen: 'Directed by',
   s_jenerik_oyuncu: 'Starring',
@@ -796,25 +777,6 @@ const tr: Record<Anahtar, string> = {
   mozaik_dipnot:
     'Posterler TMDB’den gelir ve en baskın renklerine göre sıralanır (çok koyu, çok açık ve gri pikseller sayılmaz): önce renkliler ton, sonra açıklığa göre; sonra gri olanlar; posteri olmayan filmler ({none}) mozaiğe girmez. Beş renk: her film baskın rengiyle bir kez oy verir, benzer tonlar gruplanır, en çok oy alan beş grup bir örnek filmle gösterilir. {voters} film oy verdi; {gray} gri ve {nocolor} renksiz film vermedi.',
 
-  ag_baslik: 'Film çevren',
-  ag_ozet: '{people} isim, aralarında {links} bağlantı.',
-  ag_dusen_one: 'Etiketler okunaklı kalsın diye en az bağlantılı {n} isim çıkarıldı.',
-  ag_dusen_other: 'Etiketler okunaklı kalsın diye en az bağlantılı {n} isim çıkarıldı.',
-  ag_etiket: 'Yılında filmleri ortak olan yönetmen ve oyuncuların ağı',
-  ag_lejant_yonetmen: 'Yönetmen',
-  ag_lejant_oyuncu: 'Oyuncu',
-  ag_lejant_vurgu: 'Halkalı: yılın yönetmeni ve oyuncusu',
-  ag_en_guclu: 'En güçlü bağlantılar',
-  ag_baglanti_one: '{a} ve {b}: birlikte {n} film',
-  ag_baglanti_other: '{a} ve {b}: birlikte {n} film',
-  ag_tablo_kisi: 'Kişi',
-  ag_tablo_rol: 'Rol',
-  ag_tablo_film: 'Film',
-  ag_tablo_baglanti: 'Bağlantı',
-  ag_rol_director: 'yönetmen',
-  ag_rol_actor: 'oyuncu',
-  ag_dipnot:
-    'Noktalar bu yıl en az 2 filmi olan yönetmenler ve en az 2 filmde ilk 5 oyuncu arasında yer alan oyunculardır; çizgi, iki kişinin ortak bir filmi olduğunu, kalın çizgi daha çok ortak film olduğunu gösterir. En çok 30 kişi çizilir (en çok bağlantısı olan önce); yerleşim bir kez hesaplanır, hareket etmez.',
 
   tmdb_atif: 'Bu web sitesi TMDB ve TMDB API’lerini kullanır; ancak TMDB tarafından onaylanmamış, sertifikalandırılmamış veya başka şekilde tasdik edilmemiştir.',
   tmdb_atif_resmi: 'This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.',
@@ -834,8 +796,8 @@ const tr: Record<Anahtar, string> = {
   kapanis_ham: 'Ham veriyi gör',
   paylas_baslik: 'Yılını paylaş',
   paylas_kart_ozet: 'Özet',
-  paylas_kart_mozaik: 'Posterler',
-  paylas_kart_oduller: 'Ödüller',
+  paylas_kart_renkler: 'Renkler',
+  paylas_kart_top5: 'İlk 5',
   paylas_dugme: 'Paylaş',
   paylas_hazirlaniyor: 'Görsel hazırlanıyor…',
   paylas_paylasildi: 'Paylaşıldı.',
@@ -843,6 +805,8 @@ const tr: Record<Anahtar, string> = {
   paylas_hata: 'Görsel oluşturulamadı. Biraz sonra yeniden dene.',
   paylas_onizleme_alt: 'Paylaşım görselinin önizlemesi',
   kart_alan: 'finalcut.gokturkfulser.com',
+  kart_renk_ust: 'Bu yıl şu renkte izledin',
+  kart_top5_baslik: 'İlk 5’in',
 
   ham_baslik: 'Ham veri · {etiket}',
   ham_ozet_baslik: 'Özet',
@@ -945,7 +909,6 @@ const tr: Record<Anahtar, string> = {
   s_fav_avci: 'Yılın en iyisini arıyoruz…',
   s_odul_ara: 'Ve ödül şuna gidiyor…',
   s_odul_dokun: 'Sıradaki ödül için dokun',
-  s_odul_zarf: 'Sıradaki ödülün olduğu zarf',
   s_jenerik_ad: 'Bir film:',
   s_jenerik_yonetmen: 'Yöneten',
   s_jenerik_oyuncu: 'Oynayanlar',

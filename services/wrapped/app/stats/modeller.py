@@ -202,11 +202,24 @@ class Kisi(BaseModel):
     rated_films: int
     avg_rating: float | None
     film_refs: list[FilmRef]
+    person_id: int | None = None  # TMDB kişi kimliği (eski/id'siz veride None)
+    has_portrait: bool = False  # true ise GET /people/{person_id}/w185.jpg
+
+
+class KisiOzet(BaseModel):
+    """Sıralamada 2. ve 3. kişi (küçük portre + ad + film sayısı)."""
+
+    name: str
+    films: int
+    person_id: int | None = None
+    has_portrait: bool = False
 
 
 class Kisiler(BaseModel):
     yonetmen: Kisi | None
     oyuncu: Kisi | None
+    yonetmen_diger: list[KisiOzet] = []  # 2. ve 3. (en az ODUL_KISI_MIN_FILM film; yoksa boş)
+    oyuncu_diger: list[KisiOzet] = []
 
 
 class KisaSeri(BaseModel):
@@ -277,25 +290,6 @@ class Jenerik(BaseModel):
     cast: list[JenerikKisi]  # en çok 12 (billing sırası ilk 5 oyuncu)
 
 
-class AgDugum(BaseModel):
-    id: str  # kişi adı
-    role: Literal["director", "actor"]
-    films: int  # yıl içindeki benzersiz film
-    degree: int  # grafikteki komşu sayısı
-
-
-class AgKenar(BaseModel):
-    a: str
-    b: str
-    films: int  # ortak film sayısı
-
-
-class Ag(BaseModel):
-    nodes: list[AgDugum]
-    edges: list[AgKenar]
-    strongest: list[AgKenar]  # metin karşılığı için en güçlü bağlantılar
-
-
 class Stats(BaseModel):
     username: str  # görüntü adı (ZIP'te profile.csv)
     year: int
@@ -318,6 +312,5 @@ class Stats(BaseModel):
     oduller: Oduller | None
     poster_mozaik: PosterMozaik | None
     yilin_paleti: YilinPaleti | None
-    ag: Ag | None
     favoriler: Favoriler | None
     jenerik: Jenerik | None

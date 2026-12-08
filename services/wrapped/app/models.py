@@ -134,6 +134,20 @@ class Film(Base):
     poster_colors_at: Mapped[dt.datetime | None] = mapped_column(DateTime)  # denendi
 
 
+class Person(Base):
+    """TMDB kişisi (yönetmen/oyuncu): portre ucu yalnızca burada profile_path'i bilinenleri sunar.
+
+    Film zenginleştirilirken ve people backfill'inde doldurulur; filmler gibi ortak cache'tir.
+    """
+
+    __tablename__ = "people"
+
+    tmdb_person_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    profile_path: Mapped[str | None] = mapped_column(String(80))
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class DiaryEntry(Base):
     __tablename__ = "diary_entries"
     __table_args__ = (

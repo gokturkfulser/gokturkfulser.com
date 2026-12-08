@@ -21,17 +21,19 @@ from app.models import (
     DiaryEntry,
     Film,
     Import,
+    Person,
     Profile,
     Snapshot,
     WatchlistItem,
     utcnow,
 )
-from app.posters import BOYUTLAR, PosterStore
+from app.posters import BOYUTLAR, PORTRE_BOYUTLAR, PortreStore, PosterStore
 from app.ratelimit import RateLimiter, client_ip
 from app.schemas import (
     DiaryItem,
     FilmInfo,
     ImportStatus,
+    PersonRef,
     ScrapeRequest,
     TmdbCandidate,
     WatchlistEntry,
@@ -65,6 +67,10 @@ async def lifespan(app: FastAPI):
         settings.poster_dir, settings.tmdb_image_base, max_age_days=settings.poster_cache_days
     )
     app.state.posters = posters
+    portreler = PortreStore(
+        settings.poster_dir, settings.tmdb_image_base, max_age_days=settings.poster_cache_days
+    )
+    app.state.portreler = portreler
     worker = Worker(settings)
     app.state.worker = worker
     if settings.worker_enabled:
@@ -74,6 +80,7 @@ async def lifespan(app: FastAPI):
     finally:
         worker.stop()
         posters.close()
+        portreler.close()
         db.dispose()
 
 
@@ -121,6 +128,34 @@ def poster(
     file = request.app.state.posters.al(boyut, tmdb_id, path)
     if file is None:
         raise HTTPException(404, detail={"code": "poster_not_found"})
+    data = file.read_bytes()
+    etag = '"' + hashlib.sha256(data).hexdigest()[:24] + '"'
+    headers = {"ETag": etag, "Cache-Control": POSTER_CACHE_CONTROL}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(data, media_type="image/jpeg", headers=headers)
+
+
+@app.get("/people/{tmdb_person_id}/{boyut}.jpg")
+def portre(
+    tmdb_person_id: int,
+    boyut: str,
+    request: Request,
+    session: Session = Depends(db.get_session),
+) -> Response:
+    """Kişi portresi (w185): poster ucuyla aynı cache/ETag/Cache-Control kuralları.
+
+    Yalnızca `people` tablosunda profile_path'i bilinen kişiler (açık proxy değil).
+    """
+    if boyut not in PORTRE_BOYUTLAR:
+        raise HTTPException(404, detail={"code": "person_not_found"})
+    kisi = session.get(Person, tmdb_person_id)
+    path = kisi.profile_path if kisi else None
+    if not path or not re.fullmatch(r"/[A-Za-z0-9_-]{5,64}\.jpg", path):
+        raise HTTPException(404, detail={"code": "person_not_found"})
+    file = request.app.state.portreler.al(boyut, tmdb_person_id, path)
+    if file is None:
+        raise HTTPException(404, detail={"code": "person_not_found"})
     data = file.read_bytes()
     etag = '"' + hashlib.sha256(data).hexdigest()[:24] + '"'
     headers = {"ETag": etag, "Cache-Control": POSTER_CACHE_CONTROL}
@@ -254,6 +289,13 @@ def get_import(
     return _status(job, session, request)
 
 
+def _kisi_refleri(items: list[dict] | None) -> list[PersonRef]:
+    return [
+        PersonRef(id=p["id"], name=p["name"], has_portrait=bool(p.get("profile_path")))
+        for p in items or []
+    ]
+
+
 def _film_info(f: Film) -> FilmInfo:
     t = f.tmdb_json or {}
     return FilmInfo(
@@ -291,6 +333,8 @@ def _film_info(f: Film) -> FilmInfo:
         poster_gray=f.poster_gray,
         directors=t.get("directors") or [],
         cast=t.get("cast") or [],
+        director_people=_kisi_refleri(t.get("director_people")),
+        cast_people=_kisi_refleri(t.get("cast_people")),
     )
 
 
@@ -395,8 +439,7 @@ def _og_kart(
     if import_id is not None and hit is not None and hit[0] == import_id:
         png = hit[1]
     else:
-        store: PosterStore = request.app.state.posters
-        png = og.kart(stats, dil, lambda tmdb_id: store.varsa("w185", tmdb_id))
+        png = og.kart(stats, dil)
         if import_id is not None:
             if len(_og_cache) >= OG_CACHE_MAX:
                 _og_cache.clear()

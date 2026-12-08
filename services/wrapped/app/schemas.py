@@ -56,6 +56,12 @@ class TmdbCandidate(BaseModel):
     score: float
 
 
+class PersonRef(BaseModel):
+    id: int  # TMDB kişi kimliği
+    name: str
+    has_portrait: bool  # true ise portre GET /people/{id}/w185.jpg
+
+
 class FilmInfo(BaseModel):
     slug: str
     title: str
@@ -84,6 +90,8 @@ class FilmInfo(BaseModel):
     poster_gray: bool | None = None
     directors: list[str] = []
     cast: list[str] = []
+    director_people: list[PersonRef] = []
+    cast_people: list[PersonRef] = []  # billing sırası, en çok 10
 
 
 class DiaryItem(BaseModel):

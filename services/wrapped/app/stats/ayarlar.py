@@ -99,19 +99,6 @@ PALET_MIN_RENK = 3
 PALET_TON_DILIMI = 30
 PALET_ACIKLIK_BANDI = 0.5
 
-# --- ag (yönetmen/oyuncu ağı) ---
-# Düğüm: yıl içinde en az AG_YONETMEN_MIN_FILM filmin yönetmeni olan kişi ve billing sırası ilk
-# OYUNCU_BILLING olan, en az AG_OYUNCU_MIN_FILM filmde görünen oyuncu. Kenar: iki düğümün aynı
-# filmde birlikte bulunması; ağırlık = ortak benzersiz film sayısı. Birden çok roldeki kişi tek
-# düğümdür (yönetmen koşulunu sağlıyorsa rol "director"). En çok AG_MAX_DUGUM düğüm: tam
-# graftaki komşu sayısına (sonra film sayısına, sonra ada) göre seçilir; seçim sonrası kenarsız
-# kalanlar çıkar. Bağlı düğüm < AG_MIN_DUGUM ise ağ yok (None).
-AG_YONETMEN_MIN_FILM = 2
-AG_OYUNCU_MIN_FILM = 2
-AG_MAX_DUGUM = 30
-AG_MIN_DUGUM = 5
-AG_EN_GUCLU = 5  # metin karşılığındaki bağlantı sayısı
-
 # --- renk adları (yilin_paleti.colors[].name) ---
 # Palet renginin adı: aşağıdaki ELLE seçilmiş listeden CIE Lab (D65) uzayında en yakın olan
 # (Öklid, eşitlikte anahtar sırası). Anahtar küçük harf ascii'dir; metni arayüz sözlüğünden çevirir.

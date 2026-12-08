@@ -17,6 +17,7 @@ from app.models import (
     Film,
     Import,
     LikeItem,
+    Person,
     Profile,
     RatingItem,
     Snapshot,
@@ -271,6 +272,36 @@ def _enrich_one(tmdb: TmdbClient, row: tuple) -> _Sonuc | None:
     return _Sonuc(data, tid, kind, match, candidate, dead)
 
 
+def kisileri_yaz(s: Session, data: dict | None) -> int:
+    """tmdb_json'daki director_people/cast_people'ı `people` tablosuna işler (varsa profile_path
+    güncellenir, boş gelen mevcut portre yolunu silmez). Dönen: işlenen kişi sayısı."""
+    n = 0
+    now = utcnow()
+    for k in (data or {}).get("director_people") or [], (data or {}).get("cast_people") or []:
+        for p in k:
+            pid = p.get("id")
+            if not pid or not p.get("name"):
+                continue
+            row = s.get(Person, pid)
+            if row is None:
+                s.add(
+                    Person(
+                        tmdb_person_id=pid,
+                        name=p["name"],
+                        profile_path=p.get("profile_path"),
+                        updated_at=now,
+                    )
+                )
+            else:
+                row.name = p["name"]
+                if p.get("profile_path"):
+                    row.profile_path = p["profile_path"]
+                row.updated_at = now
+            s.flush()
+            n += 1
+    return n
+
+
 def _enrich_yaz(batch: list[tuple[str, _Sonuc]]) -> int:
     done = 0
     with session_scope() as s:
@@ -280,6 +311,7 @@ def _enrich_yaz(batch: list[tuple[str, _Sonuc]]) -> int:
                 continue
             if r.data is not None:
                 film.tmdb_json, film.tmdb_fetched_at = r.data, utcnow()
+                kisileri_yaz(s, r.data)
                 if r.match:
                     film.tmdb_id, film.tmdb_type = r.tid, r.kind
                     film.tmdb_match, film.tmdb_match_confidence = r.match
@@ -482,10 +514,109 @@ def refresh_stale_tmdb(
                 if (film.tmdb_json or {}).get("poster_path") != data.get("poster_path"):
                     _poster_sifirla(film)
                 film.tmdb_json, film.tmdb_fetched_at = data, now
+                kisileri_yaz(s, data)
                 out["refreshed"] += 1
             else:
                 out["failed"] += 1
                 if fetched is None or fetched < delete_cut:
                     _tmdb_sil(film)
                     out["deleted"] += 1
+    # TMDB 6 ay kuralı: yenilenmeyen (hiçbir filmden güncellenmeyen) kişi kayıtları da silinir
+    with session_scope() as s:
+        s.execute(delete(Person).where(Person.updated_at < delete_cut))
+    return out
+
+
+def _kisi_eksik_filmler(limit: int | None) -> list[tuple[str, int, str | None]]:
+    with session_scope() as s:
+        q = (
+            select(Film.letterboxd_slug, Film.tmdb_id, Film.tmdb_type)
+            .where(
+                Film.tmdb_id.is_not(None),
+                Film.tmdb_json.is_not(None),
+                func.json_extract(Film.tmdb_json, "$.cast_people").is_(None),
+            )
+            .order_by(Film.letterboxd_slug)
+        )
+        if limit:
+            q = q.limit(limit)
+        return [(r[0], r[1], r[2]) for r in s.execute(q)]
+
+
+def people_backfill_ozeti() -> dict[str, int]:
+    """Doluluk: kişi verisi eksik/dolu film sayısı, people satırı, portresi bilinen kişi."""
+    with session_scope() as s:
+        zengin = s.scalar(select(func.count()).select_from(Film).where(Film.tmdb_json.is_not(None)))
+        eksik = s.scalar(
+            select(func.count())
+            .select_from(Film)
+            .where(
+                Film.tmdb_json.is_not(None),
+                func.json_extract(Film.tmdb_json, "$.cast_people").is_(None),
+            )
+        )
+        kisi = s.scalar(select(func.count()).select_from(Person))
+        portre = s.scalar(
+            select(func.count()).select_from(Person).where(Person.profile_path.is_not(None))
+        )
+    return {
+        "films_enriched": zengin or 0,
+        "films_missing_people": eksik or 0,
+        "people": kisi or 0,
+        "people_with_portrait": portre or 0,
+    }
+
+
+def backfill_people(
+    tmdb: TmdbClient,
+    *,
+    limit: int | None,
+    workers: int = 1,
+    dry_run: bool = False,
+    should_stop: Callable[[], bool] = lambda: False,
+) -> dict[str, int]:
+    """tmdb_json'unda `cast_people` olmayan (tmdb_id'li) filmler için TMDB'yi yeniden çeker,
+    tmdb_json'u günceller (renk/poster sütunları ayrı alanlardır, korunur; poster yolu
+    değişirse renkler sıfırlanır) ve `people`'ı doldurur. TMDB'de olmayan (404) kayıt boş kişi
+    listeleriyle işaretlenir (her turda yeniden denenmesin); geçici hata sonraki tura kalır.
+    `dry_run`: yalnızca sayar. Dönen: {todo, updated, not_found, failed}."""
+    todo = _kisi_eksik_filmler(limit)
+    out = {"todo": len(todo), "updated": 0, "not_found": 0, "failed": 0}
+    if dry_run or not tmdb.enabled or not todo:
+        return out
+
+    def fetch(row: tuple[str, int, str | None]) -> tuple[bool, dict | None]:
+        return True, tmdb.details(row[1], row[2])
+
+    batch: list[tuple[str, dict | None]] = []
+
+    def yaz() -> None:
+        with session_scope() as s:
+            for slug, data in batch:
+                film = s.get(Film, slug)
+                if film is None or film.tmdb_json is None:
+                    continue
+                if data is None:
+                    film.tmdb_json = {
+                        **film.tmdb_json,
+                        "director_people": [],
+                        "cast_people": [],
+                    }
+                    out["not_found"] += 1
+                    continue
+                if film.tmdb_json.get("poster_path") != data.get("poster_path"):
+                    _poster_sifirla(film)
+                film.tmdb_json, film.tmdb_fetched_at = data, utcnow()
+                kisileri_yaz(s, data)
+                out["updated"] += 1
+
+    for row, res in pmap(fetch, todo, workers, should_stop=should_stop):
+        if res is None:
+            out["failed"] += 1
+            continue
+        batch.append((row[0], res[1]))
+        if len(batch) >= _YAZMA_PARTISI:
+            yaz()
+            batch = []
+    yaz()
     return out

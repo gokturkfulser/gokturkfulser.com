@@ -34,6 +34,7 @@ from app.db import session_scope
 from app.domain import ImportError_, RequestGate, Source
 from app.importer import (
     DbFilmCache,
+    backfill_people,
     delete_snapshot,
     enrich_tmdb,
     poster_colors,
@@ -45,7 +46,7 @@ from app.importer import (
 from app.letterboxd import LetterboxdClient
 from app.matching import search_match
 from app.models import Import, utcnow
-from app.posters import PosterStore
+from app.posters import PortreStore, PosterStore
 from app.sources.scrape import ScrapeSource
 from app.sources.zipsource import ZipSource
 from app.tmdb import TmdbClient
@@ -80,6 +81,7 @@ class Worker:
         # job_id -> {aşama: saniye}; yalnızca log/ölçüm (scripts/olc_import.py). Son 50 iş tutulur.
         self.timings: dict[str, dict[str, float]] = {}
         self._last_refresh: float | None = None
+        self._last_people: float | None = None
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -146,6 +148,7 @@ class Worker:
             if self.tick():
                 continue
             self.maybe_refresh()
+            self.maybe_backfill_people()
             self._wake.wait(timeout=2.0)
             self._wake.clear()
 
@@ -188,6 +191,11 @@ class Worker:
                 should_stop=lambda: self._stop.is_set() or self._import_pending(),
             )
             out["posters_purged"] = posters.purge(st.tmdb_delete_days)
+            portreler = PortreStore(st.poster_dir, st.tmdb_image_base)
+            try:
+                out["portraits_purged"] = portreler.purge(st.tmdb_delete_days)
+            finally:
+                portreler.close()
             logger.info("tmdb yenileme turu", extra=out)
             return out
         except Exception:
@@ -196,6 +204,41 @@ class Worker:
         finally:
             tmdb.close()
             posters.close()
+
+    def maybe_backfill_people(self, *, force: bool = False) -> dict[str, int] | None:
+        """Düşük öncelik: kişi verisi (director_people/cast_people) olmayan eski filmler için
+        TMDB'yi partiler halinde yeniden çeker. Yalnızca boştayken; import görünce bırakır; bir tur
+        ilerleme kaydettiyse hemen sonraki tur; eksik kalmadıysa ya da tur başarısızsa
+        `people_backfill_interval_minutes` sonra (eksik yoksa TMDB isteği yok, tek SQL sorgusu)."""
+        st = self.settings
+        if not st.people_backfill_enabled or not st.tmdb_api_key:
+            return None
+        now = time.monotonic()
+        if (
+            not force
+            and self._last_people is not None
+            and now - self._last_people < st.people_backfill_interval_minutes * 60
+        ):
+            return None
+        self._last_people = now
+        tmdb = self._tmdb_factory()
+        try:
+            out = backfill_people(
+                tmdb,
+                limit=st.people_backfill_batch,
+                workers=st.tmdb_concurrency,
+                should_stop=lambda: self._stop.is_set() or self._import_pending(),
+            )
+            if out["todo"]:
+                logger.info("people backfill turu", extra=out)
+                if out["updated"] + out["not_found"] > 0:
+                    self._last_people = None  # iş sürüyor: bir sonraki turda hemen devam
+            return out
+        except Exception:
+            logger.exception("people backfill turu başarısız")
+            return None
+        finally:
+            tmdb.close()
 
     def _next(self) -> str | None:
         """Sıradaki ÇALIŞTIRILABİLİR iş: bütçe/devre kesici yüzünden bekleyen scrape işleri

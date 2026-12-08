@@ -2,7 +2,6 @@
 // Slayt tanımı: veri var mı (`var`) + üretici; tema (renk) sıra belli olduktan sonra `temalariDagit` ile verilir.
 // Metin yalnızca metinler.ts'ten. Görselin tablo karşılığı .sr-only. Açıklama/"hesaba katılmayan" notları "i" panelinde.
 import { posterUrl, type FarkFilm, type Kisi, type Stats } from './api.ts';
-import { agGrafigi } from './ag.ts';
 import { ayAdi, dilAdi, gunAy, gunKisa, ondalik, puan, sureHm, ulkeAdi, utc } from './bicim.ts';
 import { endeks, olcek, srTablo, sutunlar } from './grafik.ts';
 import { dunyaHaritasi } from './harita.ts';
@@ -11,6 +10,7 @@ import { LOCALE, buyuk, sayi, t, tn, turAdi } from './metinler.ts';
 import { posterKutu } from './poster.ts';
 import { favorilerSlayt } from './sahne-favoriler.ts';
 import { jenerikSlayt, odullerSlayt } from './sahne-final.ts';
+import { kisilerSlayt } from './sahne-kisiler.ts';
 import { kapakSlayt, renklerSlayt, posterliFilmler } from './sahne-kapak.ts';
 import { sureSlayt, takvimSlayt } from './sahne-sure.ts';
 import { ara, baslik, dev, dipnot, ic, kelime, metin, slaytKok, sonra, varsayilanGiris, type Baglam, type Slayt } from './slayt.ts';
@@ -240,52 +240,6 @@ function ulkeSlayt(b: Baglam): Slayt {
   return varsayilan('ulkeler', b, el);
 }
 
-// ---------- 13. kişiler + ağ ----------
-function kisiBlogu(etiket: string, k: Kisi): HTMLElement {
-  return veri(
-    h(
-      'div',
-      { class: 'kisi' },
-      h('p', { class: 't-ara' }, etiket),
-      h('p', { class: 't-baslik kisi-ad' }, k.name),
-      h('p', { class: 't-metin soluk' }, `${tn('kisi_film', k.films)} · ${k.avg_rating === null ? t('kisi_ort_yok') : t('kisi_ort', { avg: puan(k.avg_rating) })}`),
-    ),
-  );
-}
-
-function kisilerSlayt(b: Baglam): Slayt {
-  const st = b.st;
-  const k = st.kisiler;
-  const a = st.ag;
-  const vurgular = new Set<string>([k?.yonetmen?.name, k?.oyuncu?.name].filter((x): x is string => !!x));
-  const sonuc = a ? agGrafigi(a, vurgular, t('ag_etiket')) : null;
-  const komsular = new Map<string, string[]>();
-  for (const e of sonuc?.edges ?? []) {
-    komsular.set(e.a, [...(komsular.get(e.a) ?? []), e.b]);
-    komsular.set(e.b, [...(komsular.get(e.b) ?? []), e.a]);
-  }
-  const el = slaytKok(
-    'kisiler',
-    ic(
-      ara(t('s_kisi_ara')),
-      k?.yonetmen ? kisiBlogu(t('kisi_yonetmen'), k.yonetmen) : null,
-      k?.oyuncu ? kisiBlogu(t('kisi_oyuncu'), k.oyuncu) : null,
-      sonuc ? veri(sonuc.svg) : null,
-      sonuc ? metin(t('ag_ozet', { people: sonuc.nodes.length, links: sonuc.edges.length }), 'soluk') : null,
-      srTablo(t('kisi_baslik'), ['', 'film'], [k?.yonetmen, k?.oyuncu].filter((x): x is Kisi => !!x).flatMap((x) => x.film_refs.map((f) => [x.name, film(f)]))),
-      sonuc
-        ? srTablo(
-            t('ag_baslik'),
-            [t('ag_tablo_kisi'), t('ag_tablo_rol'), t('ag_tablo_film'), t('ag_tablo_baglanti')],
-            sonuc.nodes.map((n) => [n.id, t(n.role === 'director' ? 'ag_rol_director' : 'ag_rol_actor'), n.films, (komsular.get(n.id) ?? []).join(', ')]),
-          )
-        : null,
-    ),
-    dipnot(t('kisi_dipnot'), ...(sonuc ? [t('ag_dipnot')] : [])),
-  );
-  return varsayilan('kisiler', b, el);
-}
-
 // ---------- tanımlar ----------
 type Tanim = {
   anahtar: string;
@@ -307,7 +261,7 @@ const TANIMLAR: Tanim[] = [
   { anahtar: 'obscurity', istek: { tur: 'sabit', ad: 'riso', surum: 0 }, var: (st) => !!st.obscurity, uret: obscuritySlayt },
   { anahtar: 'hot', istek: { tur: 'sabit', ad: 'riso', surum: 1 }, var: (st) => !!st.hot_take, uret: hotSlayt },
   { anahtar: 'ulkeler', istek: { tur: 'sabit', ad: 'night', surum: 0 }, var: (st) => !!st.ulkeler, uret: ulkeSlayt },
-  { anahtar: 'kisiler', istek: { tur: 'sabit', ad: 'night', surum: 1 }, var: (st) => !!st.kisiler || !!st.ag, uret: kisilerSlayt },
+  { anahtar: 'kisiler', istek: { tur: 'sabit', ad: 'night', surum: 1 }, var: (st) => !!st.kisiler, uret: kisilerSlayt },
   { anahtar: 'favoriler', istek: { tur: 'kullanici' }, var: (st) => (st.favoriler?.films.length ?? 0) >= 3, uret: favorilerSlayt },
   { anahtar: 'oduller', istek: { tur: 'sabit', ad: 'velvet', surum: 0 }, var: (st) => odulSatirlari(st).length > 0, uret: odullerSlayt },
   { anahtar: 'jenerik', istek: { tur: 'sabit', ad: 'velvet', surum: 1 }, var: () => true, uret: jenerikSlayt },
