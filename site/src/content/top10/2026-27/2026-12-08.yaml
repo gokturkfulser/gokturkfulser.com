@@ -1,0 +1,91 @@
+# Gemini ile üretildi: 2026-12-09T21:54:21.199Z, model gemini-3.8-flash
+
+tarih: 2026-12-08
+video: https://www.youtube.com/watch?v=gEFGGwBHOVE
+tur: top5
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ putback, poster ]
+    aciklama: Victor Wembanyama taps the ball repeatedly above a crowd of defenders before throwing down an emphatic one-handed putback slam.
+    zaman: "00:53"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: turnike
+    aciklama: Nickeil Alexander-Walker drives into the paint and converts a high-arching, off-balance layup over Neemias Queta.
+    rakip: Neemias Queta
+    zaman: "00:40"
+    katkilar:
+      - { oyuncu: Nickeil Alexander-Walker, takim: ATL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: ucluk
+    etiketler: [ son_saniye ]
+    aciklama: Jayson Tatum pulls up from deep near half court and banks in a buzzer-beater to close the first half.
+    zaman: "00:27"
+    katkilar:
+      - { oyuncu: Jayson Tatum, takim: BOS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Stephon Castle hustles back on the fast break to pin Scotty Pippen Jr.'s layup off the glass.
+    rakip: Scotty Pippen Jr.
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Stephon Castle, takim: SAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Scheierman delivers a pinpoint bounce pass through multiple defenders to set up the score.
+  - sira: 5
+    eylem: pas
+    aciklama: Baylor Scheierman threads a sharp bounce pass through traffic to Derrick White for the dunk.
+    zaman: "00:00"
+    katkilar:
+      - { oyuncu: Baylor Scheierman, takim: BOS, rol: pasor, pay: 70 }
+      - { oyuncu: Derrick White, takim: BOS, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Scheierman delivers a pinpoint bounce pass through multiple defenders to set up the score."
