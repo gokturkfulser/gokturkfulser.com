@@ -3,7 +3,8 @@
 tarih: 2026-12-10
 video: https://www.youtube.com/watch?v=UnpshVFq9UE
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -77,7 +78,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   # eylem oyu 2/3
   - sira: 5
-    eylem: alley_oop
+    eylem: smac
     etiketler: [ tek_el ]
     aciklama: Collin Murray-Boyles leaps high to snag an alley-oop pass out of the air with his left hand for the slam.
     zaman: "01:15"
@@ -99,7 +100,6 @@ oyunlar:
   - sira: 6
     eylem: smac
     aciklama: Tyrese Proctor blows past Bobby Portis along the baseline to throw down a two-handed dunk.
-    rakip: Bobby Portis
     zaman: "01:00"
     katkilar:
       - { oyuncu: Tyrese Proctor, takim: CLE, rol: bitiren, pay: 100 }
