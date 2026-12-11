@@ -1,0 +1,186 @@
+# Gemini ile üretildi: 2026-12-11T13:40:15.740Z, model gemini-3.8-flash
+
+tarih: 2026-12-10
+video: https://www.youtube.com/watch?v=UnpshVFq9UE
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: ucluk
+    etiketler: [ son_saniye, mac_kazandiran, clutch ]
+    aciklama: Keyonte George sinks a game-winning step-back three-pointer as time expires to defeat the Lakers.
+    zaman: "02:16"
+    katkilar:
+      - { oyuncu: Keyonte George, takim: UTA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster, clutch, tek_el ]
+    aciklama: Karl-Anthony Towns drives right down the lane and detonates a one-handed poster dunk over Moussa Diabate.
+    rakip: Moussa Diabate
+    zaman: "01:59"
+    katkilar:
+      - { oyuncu: Karl-Anthony Towns, takim: NYK, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Giannis Antetokounmpo cuts to the basket and hammers down a poster slam over Jarrett Allen.
+    rakip: Jarrett Allen
+    zaman: "01:43"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Cooper Flagg drives into traffic and throws down an emphatic two-handed poster dunk over defenders.
+    rakip: Toumani Camara
+    zaman: "01:29"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 5
+    eylem: alley_oop
+    etiketler: [ tek_el ]
+    aciklama: Collin Murray-Boyles leaps high to snag an alley-oop pass out of the air with his left hand for the slam.
+    zaman: "01:15"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    aciklama: Tyrese Proctor blows past Bobby Portis along the baseline to throw down a two-handed dunk.
+    rakip: Bobby Portis
+    zaman: "01:00"
+    katkilar:
+      - { oyuncu: Tyrese Proctor, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 50/50 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Herro starts the fast break with an accurate full-court outlet pass.
+  # pay oyu 2/3
+  - sira: 7
+    eylem: smac
+    etiketler: [ hizli_hucum ]
+    aciklama: Tyler Herro launches a long outlet pass to Nate Ament for a soaring fast-break dunk.
+    zaman: "00:44"
+    katkilar:
+      - { oyuncu: Tyler Herro, takim: MIL, rol: pasor, pay: 30 }
+      - { oyuncu: Nate Ament, takim: MIL, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 50/50 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Herro starts the fast break with an accurate full-court outlet pass."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Jaxson Hayes elevates inside and slams a one-handed poster dunk over Walker Kessler.
+    rakip: Walker Kessler
+    zaman: "00:30"
+    katkilar:
+      - { oyuncu: Jaxson Hayes, takim: UTA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: blok
+    aciklama: Bilal Coulibaly rises up at the rim to block Pascal Siakam's dunk attempt.
+    rakip: Pascal Siakam
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Bilal Coulibaly, takim: WAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: blok
+    aciklama: Ausar Thompson leaps up to swat away Jabari Walker's layup attempt at the rim.
+    rakip: Jabari Walker
+    zaman: "00:00"
+    katkilar:
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
