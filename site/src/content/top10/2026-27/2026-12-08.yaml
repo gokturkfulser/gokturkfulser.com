@@ -4,14 +4,16 @@ tarih: 2026-12-08
 video: https://www.youtube.com/watch?v=gEFGGwBHOVE
 tur: top5
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
   - sira: 1
     eylem: smac
-    etiketler: [ putback, poster ]
+    etiketler: [ poster ]
     aciklama: Victor Wembanyama taps the ball repeatedly above a crowd of defenders before throwing down an emphatic one-handed putback slam.
+    rakip: Cedric Coward
     zaman: "00:53"
     katkilar:
       - { oyuncu: Victor Wembanyama, takim: SAS, rol: bitiren, pay: 100 }
@@ -79,8 +81,7 @@ oyunlar:
     aciklama: Baylor Scheierman threads a sharp bounce pass through traffic to Derrick White for the dunk.
     zaman: "00:00"
     katkilar:
-      - { oyuncu: Baylor Scheierman, takim: BOS, rol: pasor, pay: 70 }
-      - { oyuncu: Derrick White, takim: BOS, rol: bitiren, pay: 30 }
+      - { oyuncu: Baylor Scheierman, takim: BOS, rol: pasor, pay: 100 }
     kontrol:
       guven: yuksek
       oy: 3/3
