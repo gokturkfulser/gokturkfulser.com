@@ -3,15 +3,15 @@
 tarih: 2026-12-11
 video: https://www.youtube.com/watch?v=_szZNk4WvKY
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
   - sira: 1
     eylem: smac
-    etiketler: [ poster, tek_el ]
+    etiketler: [ tek_el ]
     aciklama: Paul George explodes down the lane and detonates a massive one-handed poster dunk on Victor Wembanyama.
-    rakip: Victor Wembanyama
     zaman: "02:35"
     katkilar:
       - { oyuncu: Paul George, takim: BOS, rol: bitiren, pay: 100 }
@@ -96,7 +96,6 @@ oyunlar:
   - sira: 6
     eylem: turnike
     aciklama: Payton Pritchard drives into the paint and lofts a high-arching rainbow layup off the backboard.
-    rakip: Julian Champagnie
     zaman: "01:13"
     katkilar:
       - { oyuncu: Payton Pritchard, takim: BOS, rol: bitiren, pay: 100 }
