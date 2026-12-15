@@ -3,7 +3,8 @@
 tarih: 2026-12-12
 video: https://www.youtube.com/watch?v=XZnvUpSJm2I
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -125,11 +126,10 @@ oyunlar:
     eylem: alley_oop
     etiketler: [ chase_down_blok, hizli_hucum ]
     aciklama: Cedric Coward blocks a shot against the backboard and runs the floor to finish a fast-break alley-oop.
-    rakip: Ryan Rollins
+    rakip: Brayden Burries
     zaman: "00:40"
     katkilar:
-      - { oyuncu: Jaylen Wells, takim: MEM, rol: pasor, pay: 30 }
-      - { oyuncu: Cedric Coward, takim: MEM, rol: bitiren, pay: 70 }
+      - { oyuncu: Cedric Coward, takim: MEM, rol: bitiren, pay: 100 }
     kontrol:
       guven: yuksek
       oy: 3/3
@@ -142,7 +142,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 8
     eylem: ucluk
-    etiketler: [ son_saniye ]
+    etiketler: [ son_saniye, yari_saha_ve_otesi ]
     aciklama: Cedric Coward launches a running three-pointer off the glass to beat the third-quarter buzzer.
     zaman: "00:30"
     katkilar:
@@ -165,8 +165,8 @@ oyunlar:
     aciklama: Tristan da Silva lofts an alley-oop pass to Wendell Carter Jr. for a powerful one-handed slam.
     zaman: "00:17"
     katkilar:
-      - { oyuncu: Tristan da Silva, takim: ORL, rol: pasor, pay: 30 }
-      - { oyuncu: Wendell Carter Jr., takim: ORL, rol: bitiren, pay: 70 }
+      - { oyuncu: Tristan da Silva, takim: ORL, rol: pasor, pay: 70 }
+      - { oyuncu: Wendell Carter Jr., takim: ORL, rol: bitiren, pay: 30 }
     kontrol:
       guven: orta
       oy: 3/3
