@@ -1,0 +1,180 @@
+# Gemini ile üretildi: 2026-12-15T10:39:55.723Z, model gemini-3.8-flash
+
+tarih: 2026-12-14
+video: https://www.youtube.com/watch?v=_Kkxdj0Rhu8
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: orta_mesafe
+    etiketler: [ son_saniye, mac_kazandiran, clutch ]
+    aciklama: Julius Randle sinks a turnaround mid-range jumper over Simone Fontecchio as time expires to beat the buzzer and win the game.
+    rakip: Simone Fontecchio
+    zaman: "01:50"
+    katkilar:
+      - { oyuncu: Julius Randle, takim: BKN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: White delivers a well-placed lob off the dribble drive.
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ poster ]
+    aciklama: Coby White drives and lofts an alley-oop pass to Moussa Diabate for a ferocious poster jam over Jakob Poeltl.
+    rakip: Jakob Poeltl
+    zaman: "01:40"
+    katkilar:
+      - { oyuncu: Coby White, takim: CHA, rol: pasor, pay: 30 }
+      - { oyuncu: Moussa Diabate, takim: CHA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: White delivers a well-placed lob off the dribble drive."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ hizli_hucum, windmill ]
+    aciklama: Ron Holland II gets the steal, pushes the fast break, and elevates for an emphatic windmill dunk.
+    zaman: "01:26"
+    katkilar:
+      - { oyuncu: Ron Holland, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Keyonte George + Walker Kessler 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Keyonte George slashes right down the middle of the paint and throws down a violent one-handed slam.
+    zaman: "01:16"
+    katkilar:
+      - { oyuncu: Keyonte George, takim: UTA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Keyonte George + Walker Kessler 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: blok
+    aciklama: Derik Queen meets Sandro Mamukelashvili high in the air to deny his dunk attempt at the rim.
+    rakip: Sandro Mamukelashvili
+    zaman: "01:04"
+    katkilar:
+      - { oyuncu: Derik Queen, takim: NOP, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Deandre Ayton + Matisse Thybulle 1/3
+  # model güveni: yüksek; orta (Ayton identified from court positioning and play flow, Thybulle confirmed by commentary.); yüksek
+  # pay: Knecht's spectacular skyhook cross-court pass is the highlight of the play.
+  - sira: 6
+    eylem: pas
+    aciklama: Dalton Knecht launches an acrobatic skyhook pass across the floor to Matisse Thybulle for a corner three.
+    zaman: "00:52"
+    katkilar:
+      - { oyuncu: Dalton Knecht, takim: LAL, rol: pasor, pay: 70 }
+      - { oyuncu: Matisse Thybulle, takim: LAL, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Deandre Ayton + Matisse Thybulle 1/3"
+      model_guveni:
+        - yüksek
+        - orta (Ayton identified from court positioning and play flow, Thybulle confirmed by commentary.)
+        - yüksek
+        - "pay: Knecht's spectacular skyhook cross-court pass is the highlight of the play."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: ucluk
+    aciklama: Stephen Curry drains a deep contested three-pointer and turns to admire his shot before it splashes through the net.
+    zaman: "00:39"
+    katkilar:
+      - { oyuncu: Stephen Curry, takim: GSW, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ putback ]
+    aciklama: Matas Buzelis swoops in from the perimeter to grab an offensive rebound and hammer down a putback dunk.
+    zaman: "00:25"
+    katkilar:
+      - { oyuncu: Matas Buzelis, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: blok
+    aciklama: Moussa Diabate rises at the rim to emphatically reject Jakob Poeltl's dunk attempt.
+    rakip: Jakob Poeltl
+    zaman: "00:13"
+    katkilar:
+      - { oyuncu: Moussa Diabate, takim: CHA, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ sirt_arkasi ]
+    aciklama: Derik Queen hits a behind-the-back dribble to blow past the defender and throw down a two-handed dunk.
+    rakip: Dalton Knecht
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Derik Queen, takim: NOP, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
