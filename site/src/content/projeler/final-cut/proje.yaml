@@ -1,0 +1,12 @@
+# Ortak (dilden bağımsız) alanlar. Metinler metin.tr.mdx / metin.en.mdx dosyalarındadır.
+ad: "Final Cut"
+tur: uygulama
+barindirma: cloudflare
+durum: yayinda
+url: "https://finalcut.gokturkfulser.com/"
+repo: "https://github.com/gokturkfulser/gokturkfulser.com"
+stack: ["TypeScript", "Vite", "Cloudflare Workers", "Python", "FastAPI", "SQLite", "TMDB"]
+gorsel: ./kapak.png
+oneCikan: true
+sira: 1
+taslak: false

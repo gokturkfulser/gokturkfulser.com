@@ -189,7 +189,7 @@ su_siralar:
 projeler:
   # Site içindeki proje sayfalarına bağlanır (slug).
   - slug: cities-of-anatolia
-  - slug: kelime-avi
+  - slug: final-cut
 
 diller:
   - ad:

@@ -7,6 +7,6 @@ url: "https://gokturkfulser.github.io/ece-ismail-wedding/"
 repo: "https://github.com/gokturkfulser/ece-ismail-wedding"
 stack: ["HTML", "CSS", "JavaScript", "Google Apps Script", "Google Sheets", "GitHub Pages"]
 gorsel: ./kapak.png
-oneCikan: true
-sira: 1
+oneCikan: false
+sira: 10
 taslak: false

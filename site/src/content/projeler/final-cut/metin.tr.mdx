@@ -1,0 +1,22 @@
+---
+ozet: "Letterboxd dışa aktarma dosyanı yükle, film yılın renklerin, saatlerin, sıcak fikirlerin ve favorilerinle bir hikâyeye dönüşsün."
+vaka:
+  ne: "Letterboxd ZIP'ini alıp bir yılı 16 slaytlık, dokunarak ilerleyen bir hikâyeye çeviren arayüz: yılın renkleri, toplam süre, takvim ve en uzun seri, maraton, mevsimsellik, ülkeler, yönetmen ve oyuncular, favoriler, ödüller. Hikâye paylaşım kartı olarak da çıkar. Arayüz iki dilli (İngilizce ve Türkçe)."
+  nasil: "İstemci Vite ve TypeScript ile, framework olmadan; küçük bir Cloudflare Worker gerçek yolları, güvenlik başlıklarını ve paylaşım önizlemelerini (OG) yönetiyor. Veri tarafı VPS'te Docker'da çalışan bir FastAPI servisi: ZIP'i bellekte okuyup SQLite'a normalize ediyor, film bilgilerini TMDB'den zenginleştiriyor, poster renklerinden her slayt için palet çıkarıyor. Yüklenen veri 120 gün sonra kendiliğinden siliniyor; kullanıcı isterse daha önce de silebiliyor."
+---
+
+Final Cut, Letterboxd'daki bir yılı tek bir hikâyeye çeviriyor. Dışa aktarma dosyanı sayfaya bırakıyorsun; birkaç saniye sonra yılının renkleri, izlediğin saatler, en yoğun haftan, en çok izlediğin yönetmen ve oyuncu, favorilerin ve filmlerin aldığı ödüller sırayla açılıyor.
+
+## Nasıl çalışıyor?
+
+1. Letterboxd'da Settings → Data → Export ile ZIP'ini indir.
+2. ZIP'i Final Cut'a bırak. Seçtiğin yıl önce hazırlanır, hikâye hemen açılır; diğer yıllar arka planda işlenir.
+3. Slaytlarda dokunarak ilerle. Sonda özeti, renk kartını ya da ilk beş filmini paylaşabilirsin.
+
+## Veri
+
+Günlüğün (film, tarih, puan, tekrar izleme, etiketler), hangi kayıtların yorumu olduğu (yorum metni asla), izleme listen ve beğenilerin saklanıyor. Adın ve e-postan saklanmıyor. Veri 120 gün sonra kendiliğinden silinir; hikâye bağlantısını bilen herkes sonucu görebilir, o yüzden bağlantıyı yalnızca görmesini istediklerinle paylaş. Daha erken silmek için son slayttaki ya da ham veri sayfasındaki "Delete my data" yeterli.
+
+## Notlar
+
+Film bilgileri ve posterler TMDB'den gelir; bu ürün TMDB tarafından onaylanmamıştır. Ziyaretler çerez kullanmayan Cloudflare Web Analytics ile sayılır.

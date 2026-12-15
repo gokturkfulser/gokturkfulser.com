@@ -1,0 +1,22 @@
+---
+ozet: "Drop in your Letterboxd export and watch your year in film turn into a story: your colours, your hours, your hot takes and your favourites."
+vaka:
+  ne: "An interface that takes a Letterboxd ZIP and turns one year into a 16-slide, tap-through story: the colours of your year, total hours, a calendar and your longest streak, a marathon, seasonality, countries, directors and actors, favourites and awards. The story also comes out as share cards. The interface is bilingual (English and Turkish)."
+  nasil: "The client is Vite and TypeScript with no framework; a small Cloudflare Worker handles real URLs, security headers and share previews (OG). The data side is a FastAPI service in Docker on a VPS: it reads the ZIP in memory, normalises it into SQLite, enriches films from TMDB and pulls a palette from poster colours for each slide. Uploaded data is deleted automatically after 120 days, or sooner if the user asks."
+---
+
+Final Cut turns a year on Letterboxd into a single story. You drop your export on the page, and a few seconds later the colours of your year, the hours you watched, your busiest week, your most-watched director and actor, your favourites and the awards your films would win start to unfold, one slide at a time.
+
+## How it works
+
+1. Download your ZIP from Letterboxd: Settings → Data → Export.
+2. Drop the ZIP on Final Cut. The year you pick is prepared first, so the story opens right away; other years are processed in the background.
+3. Tap through the slides. At the end you can share the summary, the colour card or your top five.
+
+## Your data
+
+Your diary (film, date, rating, rewatch, tags), which entries have a review (never the review text), your watchlist and your likes are stored. Your name and email are not. The data is deleted automatically after 120 days; anyone who has your story link can see the result, so share the link only with people you want to see it. To delete sooner, use "Delete my data" on the last slide or on the raw data page.
+
+## Notes
+
+Film data and posters come from TMDB; this product is not endorsed by TMDB. Visits are counted with Cloudflare Web Analytics, which uses no cookies.
