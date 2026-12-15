@@ -3,7 +3,8 @@
 tarih: 2026-12-14
 video: https://www.youtube.com/watch?v=_Kkxdj0Rhu8
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -102,8 +103,7 @@ oyunlar:
     aciklama: Dalton Knecht launches an acrobatic skyhook pass across the floor to Matisse Thybulle for a corner three.
     zaman: "00:52"
     katkilar:
-      - { oyuncu: Dalton Knecht, takim: LAL, rol: pasor, pay: 70 }
-      - { oyuncu: Matisse Thybulle, takim: LAL, rol: bitiren, pay: 30 }
+      - { oyuncu: Austin Reaves, takim: LAL, rol: pasor, pay: 100 }
     kontrol:
       guven: orta
       oy: 2/3
@@ -167,7 +167,6 @@ oyunlar:
     eylem: smac
     etiketler: [ sirt_arkasi ]
     aciklama: Derik Queen hits a behind-the-back dribble to blow past the defender and throw down a two-handed dunk.
-    rakip: Dalton Knecht
     zaman: "00:04"
     katkilar:
       - { oyuncu: Derik Queen, takim: NOP, rol: bitiren, pay: 100 }
