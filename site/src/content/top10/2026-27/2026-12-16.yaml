@@ -1,0 +1,198 @@
+# Gemini ile üretildi: 2026-12-17T13:54:40.814Z, model gemini-3.8-flash
+
+tarih: 2026-12-16
+video: https://www.youtube.com/watch?v=ZithC_jmsjI
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: düşük (oy 1/3)
+  # diğer: Jaylen Slauson + Obi Toppin 1/3
+  # diğer: Jalen Slawson + Obi Toppin 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Slawson's chase-down block starts the fast break, while Toppin caps it off with an elite between-the-legs finish.
+  # uzlaşma yok
+  # ad uyarısı: "Jaylen Slawson", mevcut yazım: Jalen Slawson?
+  # benzer ad, aynı kişi mi? Jaylen Slawson / Jalen Slawson; aynıysa sözlüğe ekle, farklıysa yoksay
+  # doğrulanmamış ad: Jaylen Slawson, Brandin Podziemski (sözlükte ve mevcut veride yok, güven düşük)
+  - sira: 1
+    eylem: smac
+    etiketler: [ chase_down_blok, hizli_hucum, bacak_arasi ]
+    aciklama: Jaylen Slawson tracks back for a massive chase-down block, leading to Obi Toppin throwing down an Eastbay between-the-legs dunk on the break.
+    rakip: Brandin Podziemski
+    zaman: "02:17"
+    katkilar:
+      - { oyuncu: Jaylen Slawson, takim: IND, rol: bloklayan, pay: 30 }
+      - { oyuncu: Obi Toppin, takim: IND, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+        - 'ad uyarısı: "Jaylen Slawson", mevcut yazım: Jalen Slawson?'
+        - benzer ad, aynı kişi mi? Jaylen Slawson / Jalen Slawson; aynıysa sözlüğe ekle, farklıysa yoksay
+        - "doğrulanmamış ad: Jaylen Slawson, Brandin Podziemski (sözlükte ve mevcut veride yok, güven düşük)"
+      alternatifler:
+        - "diğer: Jaylen Slauson + Obi Toppin 1/3"
+        - "diğer: Jalen Slawson + Obi Toppin 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Slawson's chase-down block starts the fast break, while Toppin caps it off with an elite between-the-legs finish."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Julius Randle bullies his way into the lane and hammers down a vicious southpaw poster slam over Daniel Gafford.
+    rakip: Daniel Gafford
+    zaman: "02:01"
+    katkilar:
+      - { oyuncu: Julius Randle, takim: BKN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el, and_one ]
+    aciklama: Stephon Castle powers to the cup and throws down an earth-shattering one-handed poster dunk over Immanuel Quickley.
+    rakip: Immanuel Quickley
+    zaman: "01:48"
+    katkilar:
+      - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: Bilal Coulibaly soars through the air on the break for an emphatic one-handed poster dunk over Jordan Walsh.
+    rakip: Jordan Walsh
+    zaman: "01:37"
+    katkilar:
+      - { oyuncu: Bilal Coulibaly, takim: WAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 5
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: Matas Buzelis flies high on the fast break and rattles the rim with a ferocious one-handed slam.
+    zaman: "01:24"
+    katkilar:
+      - { oyuncu: Matas Buzelis, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: blok
+    aciklama: Jabari Smith Jr. elevates at the rim to execute a two-handed rejection on Caris LeVert's driving layup.
+    rakip: Caris LeVert
+    zaman: "01:11"
+    katkilar:
+      - { oyuncu: Jabari Smith Jr., takim: HOU, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Conley makes a sensational diving floor hustle steal and finds Tatum, who buries the go-ahead clutch triple.
+  - sira: 7
+    eylem: ucluk
+    etiketler: [ clutch ]
+    aciklama: Mike Conley dives on the hardwood to secure a clutch steal and dishes to Jayson Tatum for a go-ahead corner three in the closing seconds.
+    zaman: "00:51"
+    katkilar:
+      - { oyuncu: Mike Conley, takim: BOS, rol: top_calan, pay: 50 }
+      - { oyuncu: Jayson Tatum, takim: BOS, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Conley makes a sensational diving floor hustle steal and finds Tatum, who buries the go-ahead clutch triple."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: AJ Dybantsa attacks the lane aggressively and throws down a thunderous one-handed poster slam over Neemias Queta.
+    rakip: Neemias Queta
+    zaman: "00:38"
+    katkilar:
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: ucluk
+    etiketler: [ son_saniye, yari_saha_ve_otesi ]
+    aciklama: Saddiq Bey launches and drains an incredible heave from well beyond half court at the second-quarter buzzer.
+    zaman: "00:22"
+    katkilar:
+      - { oyuncu: Saddiq Bey, takim: NOP, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: blok
+    aciklama: Victor Wembanyama denies multiple Toronto attempts in the paint, punctuating the sequence with an emphatic block on Elijah Martin.
+    rakip: Elijah Martin
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
