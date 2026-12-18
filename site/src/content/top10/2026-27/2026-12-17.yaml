@@ -1,0 +1,187 @@
+# Gemini ile üretildi: 2026-12-18T13:32:47.144Z, model gemini-3.8-flash
+
+tarih: 2026-12-17
+video: https://www.youtube.com/watch?v=pRJl6xgDU8E
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: ucluk
+    etiketler: [ clutch ]
+    aciklama: Tyrese Maxey catches the ball deep beyond the arc and drains an audacious buzzer-beating three-pointer to beat the shot clock in the final minute.
+    zaman: "02:35"
+    katkilar:
+      - { oyuncu: Tyrese Maxey, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: turnike
+    etiketler: [ sirt_arkasi ]
+    aciklama: Ja Morant executes a slick behind-the-back dribble to blow past Kelly Oubre Jr. and finishes with an acrobatic hanging layup off the window.
+    zaman: "02:14"
+    katkilar:
+      - { oyuncu: Ja Morant, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: VJ Edgecombe slashes into the paint and elevates to hammer down a ferocious one-handed poster dunk over Santi Aldama.
+    rakip: Santi Aldama
+    zaman: "01:58"
+    katkilar:
+      - { oyuncu: V.J. Edgecombe, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: turnike
+    aciklama: Nickeil Alexander-Walker drives and floats a difficult left-handed shot while drifting completely out of bounds behind the backboard.
+    zaman: "01:46"
+    katkilar:
+      - { oyuncu: Nickeil Alexander-Walker, takim: ATL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Jalen Slawson pump-fakes on the wing, drives the baseline, and elevates for an authoritative two-handed reverse dunk.
+    zaman: "01:27"
+    katkilar:
+      - { oyuncu: Jalen Slawson, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: turnike
+    aciklama: Ja Morant showcases exquisite footwork with multiple pivot moves before executing an up-and-under reverse layup off the glass.
+    zaman: "01:05"
+    katkilar:
+      - { oyuncu: Ja Morant, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el, poster ]
+    aciklama: Cooper Flagg steals the outlet pass from Joel Embiid and sprints in for a forceful one-handed dunk over him.
+    rakip: Joel Embiid
+    zaman: "00:44"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: düşük (oy 1/3)
+  # diğer: Dominick Barlow 1/3
+  # diğer: Adem Bona 1/3
+  # model güveni: orta (Commentary mistakenly named Dominick Barlow as the blocker and Morez Johnson as the shooter.); yüksek; orta (The commentator misattributed the block to Dominick Barlow, who was actually the Dallas shooter blocked by PHI #28 Adem Bona.)
+  # uzlaşma yok
+  - sira: 8
+    eylem: blok
+    aciklama: Morez Johnson rotates over and swats Dominick Barlow's layup attempt off the backboard.
+    rakip: Dominick Barlow
+    zaman: "00:30"
+    katkilar:
+      - { oyuncu: Morez Johnson Jr., takim: PHI, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+      alternatifler:
+        - "diğer: Dominick Barlow 1/3"
+        - "diğer: Adem Bona 1/3"
+      model_guveni:
+        - orta (Commentary mistakenly named Dominick Barlow as the blocker and Morez Johnson as the shooter.)
+        - yüksek
+        - "orta (The commentator misattributed the block to Dominick Barlow, who was actually the Dallas shooter blocked by PHI #28 Adem Bona.)"
+  # güven: orta (oy 2/3)
+  # diğer: Nikola Jokic + Treyvon Brazile 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Jokic throws a laser one-handed full-court lead pass.
+  # benzer ad, aynı kişi mi? Trevon Brazile / Treyvon Brazile; aynıysa sözlüğe ekle, farklıysa yoksay
+  - sira: 9
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: Nikola Jokic hurls a full-court pinpoint pass to Trevon Brazile for a high-flying alley-oop finish.
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: Nikola Jokic, takim: DEN, rol: pasor, pay: 50 }
+      - { oyuncu: Trevon Brazile, takim: DEN, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - benzer ad, aynı kişi mi? Trevon Brazile / Treyvon Brazile; aynıysa sözlüğe ekle, farklıysa yoksay
+      alternatifler:
+        - "diğer: Nikola Jokic + Treyvon Brazile 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Jokic throws a laser one-handed full-court lead pass."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Marshall lofts the transition pass right to the rim.
+  - sira: 10
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: Naji Marshall lobs ahead on the fast break to Cooper Flagg for an emphatic two-handed alley-oop slam.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Naji Marshall, takim: DAL, rol: pasor, pay: 50 }
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Marshall lofts the transition pass right to the rim."
