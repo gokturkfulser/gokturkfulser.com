@@ -1,0 +1,177 @@
+# Gemini ile üretildi: 2026-12-19T12:52:53.154Z, model gemini-3.8-flash
+
+tarih: 2026-12-18
+video: https://www.youtube.com/watch?v=zGdsAcjnF0o
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: calim
+    etiketler: [ crossover, clutch ]
+    aciklama: Dylan Harper drops Josh Giddey to the floor with a vicious crossover and steps back to knock down the clutch jumper.
+    rakip: Josh Giddey
+    zaman: "01:59"
+    katkilar:
+      - { oyuncu: Dylan Harper, takim: SAS, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Giannis Antetokounmpo drives into the paint, hangs in the air, and scoops in a delicate reverse left-handed layup.
+    zaman: "01:42"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Trey Murphy III cuts backdoor along the baseline and throws down a thunderous poster slam on Anthony Black.
+    rakip: Anthony Black
+    zaman: "01:29"
+    katkilar:
+      - { oyuncu: Trey Murphy III, takim: BKN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Huerter pushes the fast break and tosses an accurate alley-oop lob.
+  - sira: 4
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: John Collins finishes an athletic transition alley-oop dunk on a lob from Kevin Huerter.
+    zaman: "01:16"
+    katkilar:
+      - { oyuncu: Kevin Huerter, takim: DET, rol: pasor, pay: 30 }
+      - { oyuncu: John Collins, takim: DET, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Huerter pushes the fast break and tosses an accurate alley-oop lob."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ poster, hizli_hucum ]
+    aciklama: Jabari Smith Jr. takes off on the fast break and throws down a vicious poster dunk over Cedric Coward.
+    rakip: Cedric Coward
+    zaman: "01:03"
+    katkilar:
+      - { oyuncu: Jabari Smith Jr., takim: HOU, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Jordan Walsh soars above the defense to hammer down a high-flying putback slam.
+    zaman: "00:51"
+    katkilar:
+      - { oyuncu: Jordan Walsh, takim: BOS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: blok
+    aciklama: Victor Wembanyama uses his incredible reach to swat away Matas Buzelis' driving layup attempt at the rim.
+    rakip: Matas Buzelis
+    zaman: "00:40"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Kevin Durant cuts backdoor along the baseline for a smooth one-handed reverse slam.
+    zaman: "00:29"
+    katkilar:
+      - { oyuncu: Kevin Durant, takim: HOU, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: blok
+    aciklama: Yanic Konan Niederhauser rises up at the rim to emphatically reject Giannis Antetokounmpo's layup attempt.
+    rakip: Giannis Antetokounmpo
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Yanic Konan Niederhauser, takim: LAC, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Hyland delivers a high alley-oop lob over the defense.
+  - sira: 10
+    eylem: alley_oop
+    etiketler: [ poster ]
+    aciklama: Jonathan Kuminga finishes a massive alley-oop over Walker Kessler off a feed from Bones Hyland.
+    rakip: Walker Kessler
+    zaman: "00:05"
+    katkilar:
+      - { oyuncu: Bones Hyland, takim: MIN, rol: pasor, pay: 30 }
+      - { oyuncu: Jonathan Kuminga, takim: MIN, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Hyland delivers a high alley-oop lob over the defense."
