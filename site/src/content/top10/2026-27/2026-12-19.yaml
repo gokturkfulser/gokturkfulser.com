@@ -1,0 +1,185 @@
+# Gemini ile üretildi: 2026-12-20T12:57:56.757Z, model gemini-3.8-flash
+
+tarih: 2026-12-19
+video: https://www.youtube.com/watch?v=o0EnfeMv3Es
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Cooper Flagg attacks the paint and throws down a colossal one-handed poster jam over Talen Horton-Tucker.
+    rakip: Talen Horton-Tucker
+    zaman: "02:22"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Braun drives the lane and serves up a high-arching lob.
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ poster ]
+    aciklama: Christian Braun floats an alley-oop to Marvin Bagley III, who posters Christian Koloko with a rim-rattling slam.
+    rakip: Christian Koloko
+    zaman: "02:06"
+    katkilar:
+      - { oyuncu: Christian Braun, takim: DEN, rol: pasor, pay: 30 }
+      - { oyuncu: Marvin Bagley III, takim: DEN, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Braun drives the lane and serves up a high-arching lob."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Patrick Williams drives hard down the lane and throws down a thunderous one-handed poster dunk over Dereck Lively II.
+    rakip: Dereck Lively II
+    zaman: "01:51"
+    katkilar:
+      - { oyuncu: Patrick Williams, takim: CHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Rui Hachimura attacks the baseline and finishes an acrobatic reverse layup under the rim against his former team.
+    zaman: "01:34"
+    katkilar:
+      - { oyuncu: Rui Hachimura, takim: DEN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 30/70 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Flagg throws an incredible full-court heave on target to beat the defense.
+  # pay oyu 2/3
+  - sira: 5
+    eylem: smac
+    etiketler: [ hizli_hucum, windmill ]
+    aciklama: Cooper Flagg delivers a pinpoint full-court outlet pass to Zaccharie Risacher for a fast-break windmill dunk.
+    zaman: "01:21"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: pasor, pay: 50 }
+      - { oyuncu: Zaccharie Risacher, takim: DAL, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 30/70 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Flagg throws an incredible full-court heave on target to beat the defense."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: ucluk
+    etiketler: [ esitleyen, clutch ]
+    aciklama: Toumani Camara grabs a loose ball in the corner and drains a clutch game-tying three-pointer with 3.3 seconds left.
+    zaman: "01:04"
+    katkilar:
+      - { oyuncu: Toumani Camara, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: turnike
+    aciklama: Ja Morant drives inside, absorbs contact in mid-air, and scoops in an acrobatic layup over Ryan Kalkbrenner.
+    rakip: Ryan Kalkbrenner
+    zaman: "00:48"
+    katkilar:
+      - { oyuncu: Ja Morant, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ tek_el, poster ]
+    aciklama: Cooper Flagg drives baseline past the defense and hammers a ferocious one-handed slam.
+    rakip: Julian Phillips
+    zaman: "00:34"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: blok
+    aciklama: Dyson Daniels tracks Kevin Porter Jr. to the rim and swats away his layup attempt off the backboard.
+    rakip: Kevin Porter Jr.
+    zaman: "00:21"
+    katkilar:
+      - { oyuncu: Dyson Daniels, takim: ATL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Dunn delivers an accurate lob into the lane.
+  - sira: 10
+    eylem: alley_oop
+    aciklama: Kris Dunn lofts an alley-oop pass to Derrick Jones Jr. for a two-handed flush in his Nuggets debut.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Kris Dunn, takim: DEN, rol: pasor, pay: 30 }
+      - { oyuncu: Derrick Jones Jr., takim: DEN, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Dunn delivers an accurate lob into the lane."
