@@ -1,0 +1,186 @@
+# Gemini ile üretildi: 2026-12-21T16:25:55.294Z, model gemini-3.8-flash
+
+tarih: 2026-12-20
+video: https://www.youtube.com/watch?v=pOAPc97B0jE
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Giannis Antetokounmpo drives into the paint and detonates a ferocious one-handed poster dunk over Maxime Raynaud through contact.
+    rakip: Maxime Raynaud
+    zaman: "02:06"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: blok
+    aciklama: Giannis Antetokounmpo swats Maxime Raynaud's baseline reverse attempt against the backboard.
+    rakip: Maxime Raynaud
+    zaman: "01:49"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Smart throws a pinpoint full-court inbounds pass.
+  - sira: 3
+    eylem: alley_oop
+    etiketler: [ son_saniye, hizli_hucum ]
+    aciklama: Marcus Smart delivers a full-court inbound pass to Kevin Durant for a buzzer-beating alley-oop dunk before halftime.
+    zaman: "01:30"
+    katkilar:
+      - { oyuncu: Marcus Smart, takim: HOU, rol: pasor, pay: 50 }
+      - { oyuncu: Kevin Durant, takim: HOU, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Smart throws a pinpoint full-court inbounds pass."
+  # güven: orta (oy 2/3)
+  # diğer: Jaxson Hayes 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: George throws the lob, but Hayes's acrobatic reverse reach and poster finish make the play.
+  - sira: 4
+    eylem: alley_oop
+    etiketler: [ poster, tek_el ]
+    aciklama: Jaxson Hayes reaches back to finish an incredible one-handed alley-oop slam over Evan Mobley off Keyonte George's lob.
+    rakip: Evan Mobley
+    zaman: "01:13"
+    katkilar:
+      - { oyuncu: Keyonte George, takim: UTA, rol: pasor, pay: 30 }
+      - { oyuncu: Jaxson Hayes, takim: UTA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Jaxson Hayes 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: George throws the lob, but Hayes's acrobatic reverse reach and poster finish make the play."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: blok
+    aciklama: Cedric Coward rises at the rim to deny Oso Ighodaro's dunk attempt with an emphatic rejection.
+    rakip: Oso Ighodaro
+    zaman: "01:02"
+    katkilar:
+      - { oyuncu: Cedric Coward, takim: MEM, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ poster, hizli_hucum, tek_el ]
+    aciklama: Miles Bridges runs the break and throws down a violent one-handed poster dunk over Cedric Coward.
+    rakip: Cedric Coward
+    zaman: "00:49"
+    katkilar:
+      - { oyuncu: Miles Bridges, takim: PHX, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    etiketler: [ son_saniye, hizli_hucum ]
+    aciklama: Zion Williamson goes coast-to-coast at full speed to beat the first-quarter buzzer with a thunderous slam.
+    zaman: "00:37"
+    katkilar:
+      - { oyuncu: Zion Williamson, takim: NOP, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Colin Murray-Boyles 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # benzer ad, aynı kişi mi? Colin Murray-Boyles / Collin Murray-Boyles; aynıysa sözlüğe ekle, farklıysa yoksay
+  - sira: 8
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Collin Murray-Boyles hustles back to reject Tari Eason's layup attempt at the rim.
+    rakip: Tari Eason
+    zaman: "00:25"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - benzer ad, aynı kişi mi? Colin Murray-Boyles / Collin Murray-Boyles; aynıysa sözlüğe ekle, farklıysa yoksay
+      alternatifler:
+        - "diğer: Colin Murray-Boyles 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Donovan Mitchell executes a spin move into the lane and scoops in a reverse layup through traffic.
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Donovan Mitchell, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ putback, tek_el ]
+    aciklama: Max Strus flies in to hammer home a one-handed putback dunk off Brook Lopez's miss.
+    zaman: "00:05"
+    katkilar:
+      - { oyuncu: Max Strus, takim: LAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
