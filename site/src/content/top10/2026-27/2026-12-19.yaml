@@ -3,16 +3,15 @@
 tarih: 2026-12-19
 video: https://www.youtube.com/watch?v=o0EnfeMv3Es
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
 elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
   - sira: 1
     eylem: smac
-    etiketler: [ poster, tek_el ]
+    etiketler: [ tek_el ]
     aciklama: Cooper Flagg attacks the paint and throws down a colossal one-handed poster jam over Talen Horton-Tucker.
-    rakip: Talen Horton-Tucker
     zaman: "02:22"
     katkilar:
       - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
@@ -29,12 +28,11 @@ oyunlar:
   - sira: 2
     eylem: alley_oop
     etiketler: [ poster ]
-    aciklama: Christian Braun floats an alley-oop to Marvin Bagley III, who posters Christian Koloko with a rim-rattling slam.
-    rakip: Christian Koloko
+    aciklama: Christian Braun floats an alley-oop to Marvin Bagley III, who posters Walker Kessler with a rim-rattling slam.
+    rakip: Walker Kessler
     zaman: "02:06"
     katkilar:
-      - { oyuncu: Christian Braun, takim: DEN, rol: pasor, pay: 30 }
-      - { oyuncu: Marvin Bagley III, takim: DEN, rol: bitiren, pay: 70 }
+      - { oyuncu: Marvin Bagley III, takim: DEN, rol: bitiren, pay: 100 }
     kontrol:
       guven: yuksek
       oy: 3/3
