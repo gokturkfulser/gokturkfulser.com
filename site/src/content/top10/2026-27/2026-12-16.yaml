@@ -3,7 +3,8 @@
 tarih: 2026-12-16
 video: https://www.youtube.com/watch?v=ZithC_jmsjI
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: düşük (oy 1/3)
   # diğer: Jaylen Slauson + Obi Toppin 1/3
@@ -18,11 +19,10 @@ oyunlar:
     eylem: smac
     etiketler: [ chase_down_blok, hizli_hucum, bacak_arasi ]
     aciklama: Jaylen Slawson tracks back for a massive chase-down block, leading to Obi Toppin throwing down an Eastbay between-the-legs dunk on the break.
-    rakip: Brandin Podziemski
     zaman: "02:17"
     katkilar:
-      - { oyuncu: Jaylen Slawson, takim: IND, rol: bloklayan, pay: 30 }
-      - { oyuncu: Obi Toppin, takim: IND, rol: bitiren, pay: 70 }
+      - { oyuncu: Jalen Slawson, takim: IND, rol: bloklayan, pay: 50 }
+      - { oyuncu: Obi Toppin, takim: IND, rol: bitiren, pay: 50 }
     kontrol:
       guven: dusuk
       oy: 1/3
@@ -62,7 +62,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, tek_el, and_one ]
     aciklama: Stephon Castle powers to the cup and throws down an earth-shattering one-handed poster dunk over Immanuel Quickley.
-    rakip: Immanuel Quickley
+    rakip: Scottie Barnes
     zaman: "01:48"
     katkilar:
       - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 100 }
@@ -79,7 +79,6 @@ oyunlar:
     eylem: smac
     etiketler: [ hizli_hucum, tek_el ]
     aciklama: Bilal Coulibaly soars through the air on the break for an emphatic one-handed poster dunk over Jordan Walsh.
-    rakip: Jordan Walsh
     zaman: "01:37"
     katkilar:
       - { oyuncu: Bilal Coulibaly, takim: WAS, rol: bitiren, pay: 100 }
@@ -184,8 +183,8 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 10
     eylem: blok
-    aciklama: Victor Wembanyama denies multiple Toronto attempts in the paint, punctuating the sequence with an emphatic block on Elijah Martin.
-    rakip: Elijah Martin
+    aciklama: Victor Wembanyama denies multiple Toronto attempts in the paint, punctuating the sequence with an emphatic block on Alijah Martin.
+    rakip: Alijah Martin
     zaman: "00:03"
     katkilar:
       - { oyuncu: Victor Wembanyama, takim: SAS, rol: bloklayan, pay: 100 }
