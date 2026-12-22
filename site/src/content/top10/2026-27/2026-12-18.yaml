@@ -3,7 +3,8 @@
 tarih: 2026-12-18
 video: https://www.youtube.com/watch?v=zGdsAcjnF0o
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -42,9 +43,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 3
     eylem: smac
-    etiketler: [ poster ]
     aciklama: Trey Murphy III cuts backdoor along the baseline and throws down a thunderous poster slam on Anthony Black.
-    rakip: Anthony Black
     zaman: "01:29"
     katkilar:
       - { oyuncu: Trey Murphy III, takim: BKN, rol: bitiren, pay: 100 }
@@ -127,8 +126,9 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 8
     eylem: smac
-    etiketler: [ tek_el ]
+    etiketler: [ tek_el, poster ]
     aciklama: Kevin Durant cuts backdoor along the baseline for a smooth one-handed reverse slam.
+    rakip: Isaiah Stewart
     zaman: "00:29"
     katkilar:
       - { oyuncu: Kevin Durant, takim: HOU, rol: bitiren, pay: 100 }
