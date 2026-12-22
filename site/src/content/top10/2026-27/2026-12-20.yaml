@@ -3,7 +3,8 @@
 tarih: 2026-12-20
 video: https://www.youtube.com/watch?v=pOAPc97B0jE
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -42,13 +43,13 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   # pay: Smart throws a pinpoint full-court inbounds pass.
   - sira: 3
-    eylem: alley_oop
+    eylem: pas
     etiketler: [ son_saniye, hizli_hucum ]
     aciklama: Marcus Smart delivers a full-court inbound pass to Kevin Durant for a buzzer-beating alley-oop dunk before halftime.
     zaman: "01:30"
     katkilar:
-      - { oyuncu: Marcus Smart, takim: HOU, rol: pasor, pay: 50 }
-      - { oyuncu: Kevin Durant, takim: HOU, rol: bitiren, pay: 50 }
+      - { oyuncu: Marcus Smart, takim: HOU, rol: pasor, pay: 70 }
+      - { oyuncu: Kevin Durant, takim: HOU, rol: bitiren, pay: 30 }
     kontrol:
       guven: yuksek
       oy: 3/3
@@ -65,10 +66,10 @@ oyunlar:
     eylem: alley_oop
     etiketler: [ poster, tek_el ]
     aciklama: Jaxson Hayes reaches back to finish an incredible one-handed alley-oop slam over Evan Mobley off Keyonte George's lob.
-    rakip: Evan Mobley
+    rakip: Thomas Bryant
     zaman: "01:13"
     katkilar:
-      - { oyuncu: Keyonte George, takim: UTA, rol: pasor, pay: 30 }
+      - { oyuncu: Jarren Jackson Jr., takim: UTA, rol: pasor, pay: 30 }
       - { oyuncu: Jaxson Hayes, takim: UTA, rol: bitiren, pay: 70 }
     kontrol:
       guven: orta
@@ -156,7 +157,6 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 9
     eylem: turnike
-    etiketler: [ ters ]
     aciklama: Donovan Mitchell executes a spin move into the lane and scoops in a reverse layup through traffic.
     zaman: "00:16"
     katkilar:
