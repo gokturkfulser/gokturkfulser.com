@@ -1,0 +1,207 @@
+# Gemini ile üretildi: 2026-12-22T14:44:13.596Z, model gemini-3.8-flash
+
+tarih: 2026-12-21
+video: https://www.youtube.com/watch?v=DufB8YCox_o
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, hizli_hucum, tek_el ]
+    aciklama: Ryan Dunn takes off on the fast break and throws down a jaw-dropping poster dunk right over Jonathan Kuminga.
+    rakip: Jonathan Kuminga
+    zaman: "02:30"
+    katkilar:
+      - { oyuncu: Ryan Dunn, takim: PHX, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Ball feeds Gobert with a bounce pass in stride on the drive.
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Rudy Gobert gathers a bounce pass from LaMelo Ball and detonates a one-handed poster slam on Khaman Maluach.
+    rakip: Khaman Maluach
+    zaman: "02:14"
+    katkilar:
+      - { oyuncu: LaMelo Ball, takim: MIN, rol: pasor, pay: 30 }
+      - { oyuncu: Rudy Gobert, takim: MIN, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Ball feeds Gobert with a bounce pass in stride on the drive."
+  # güven: orta (oy 2/3)
+  # diğer: Johnny Furphy + Larry Nance Jr. 1/3
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Larry Nance Jr. elevates in the paint and hammers home a vicious one-handed poster dunk over Jay Huff.
+    rakip: Jay Huff
+    zaman: "01:55"
+    katkilar:
+      - { oyuncu: Larry Nance Jr., takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Johnny Furphy + Larry Nance Jr. 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: ucluk
+    etiketler: [ yari_saha_ve_otesi, son_saniye ]
+    aciklama: Obi Toppin beats the third-quarter buzzer by banking in a running half-court shot off the glass.
+    zaman: "01:39"
+    katkilar:
+      - { oyuncu: Obi Toppin, takim: IND, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Donovan Mitchell showcases incredible hang time to glide beneath the rim and convert a reverse layup around OG Anunoby.
+    rakip: OG Anunoby
+    zaman: "01:21"
+    katkilar:
+      - { oyuncu: Donovan Mitchell, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Deni Avdija drives forcefully through the lane and punches down a vicious one-handed poster dunk.
+    zaman: "01:05"
+    katkilar:
+      - { oyuncu: Deni Avdija, takim: POR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    etiketler: [ poster, bacak_arasi ]
+    aciklama: Giannis Antetokounmpo executes a between-the-legs dribble to get past Nic Claxton and slams it home through contact.
+    rakip: Nic Claxton
+    zaman: "00:48"
+    katkilar:
+      - { oyuncu: Giannis Antetokounmpo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: düşük (oy 1/3)
+  # diğer: Jay Huff 1/3
+  # diğer: Obi Toppin + Walker Kessler 1/3
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # uzlaşma yok
+  # eylem oyu 2/3
+  - sira: 8
+    eylem: blok
+    aciklama: Walker Kessler meets Jay Huff at the rim and emphatically rejects his dunk attempt.
+    rakip: Jay Huff
+    zaman: "00:33"
+    katkilar:
+      - { oyuncu: Walker Kessler, takim: LAL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Jay Huff 1/3"
+        - "diğer: Obi Toppin + Walker Kessler 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Pas 1/3
+  # pay diğer: 70/30 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Harden delivers a sharp bounce pass through defenders to set up Allen for the two-handed finish.
+  # eylem oyu 2/3
+  # pay oyu 2/3
+  - sira: 9
+    eylem: smac
+    aciklama: James Harden threads a pinpoint bounce pass into the paint for Jarrett Allen to throw down a two-handed slam.
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: James Harden, takim: CLE, rol: pasor, pay: 50 }
+      - { oyuncu: Jarrett Allen, takim: CLE, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+        - pay oyu 2/3
+      alternatifler:
+        - "eylem diğer: Pas 1/3"
+        - "pay diğer: 70/30 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Harden delivers a sharp bounce pass through defenders to set up Allen for the two-handed finish."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: blok
+    aciklama: Craig Porter Jr. tracks back in transition and pins OG Anunoby's layup attempt against the backboard.
+    rakip: OG Anunoby
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Craig Porter Jr., takim: CLE, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
