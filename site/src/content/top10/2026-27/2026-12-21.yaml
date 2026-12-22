@@ -3,7 +3,8 @@
 tarih: 2026-12-21
 video: https://www.youtube.com/watch?v=DufB8YCox_o
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -50,8 +51,8 @@ oyunlar:
   - sira: 3
     eylem: smac
     etiketler: [ poster ]
-    aciklama: Larry Nance Jr. elevates in the paint and hammers home a vicious one-handed poster dunk over Jay Huff.
-    rakip: Jay Huff
+    aciklama: Larry Nance Jr. elevates in the paint and hammers home a vicious one-handed poster dunk over Walker Kessler.
+    rakip: Walker Kessler
     zaman: "01:55"
     katkilar:
       - { oyuncu: Larry Nance Jr., takim: IND, rol: bitiren, pay: 100 }
@@ -87,7 +88,6 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 5
     eylem: turnike
-    etiketler: [ ters ]
     aciklama: Donovan Mitchell showcases incredible hang time to glide beneath the rim and convert a reverse layup around OG Anunoby.
     rakip: OG Anunoby
     zaman: "01:21"
@@ -106,6 +106,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, tek_el ]
     aciklama: Deni Avdija drives forcefully through the lane and punches down a vicious one-handed poster dunk.
+    rakip: Grant Nelson
     zaman: "01:05"
     katkilar:
       - { oyuncu: Deni Avdija, takim: POR, rol: bitiren, pay: 100 }
@@ -120,7 +121,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 7
     eylem: smac
-    etiketler: [ poster, bacak_arasi ]
+    etiketler: [ poster, bacak_arasi, tek_el ]
     aciklama: Giannis Antetokounmpo executes a between-the-legs dribble to get past Nic Claxton and slams it home through contact.
     rakip: Nic Claxton
     zaman: "00:48"
