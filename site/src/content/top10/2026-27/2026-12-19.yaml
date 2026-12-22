@@ -4,6 +4,7 @@ tarih: 2026-12-19
 video: https://www.youtube.com/watch?v=o0EnfeMv3Es
 kaynak: gemini
 inceleme: bekliyor
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -48,7 +49,7 @@ oyunlar:
     eylem: smac
     etiketler: [ poster, tek_el ]
     aciklama: Patrick Williams drives hard down the lane and throws down a thunderous one-handed poster dunk over Dereck Lively II.
-    rakip: Dereck Lively II
+    rakip: Moussa Cisse
     zaman: "01:51"
     katkilar:
       - { oyuncu: Patrick Williams, takim: CHI, rol: bitiren, pay: 100 }
@@ -136,9 +137,8 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 8
     eylem: smac
-    etiketler: [ tek_el, poster ]
+    etiketler: [ tek_el ]
     aciklama: Cooper Flagg drives baseline past the defense and hammers a ferocious one-handed slam.
-    rakip: Julian Phillips
     zaman: "00:34"
     katkilar:
       - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
@@ -153,6 +153,7 @@ oyunlar:
   # model güveni: yüksek; yüksek; yüksek
   - sira: 9
     eylem: blok
+    etiketler: [ chase_down_blok ]
     aciklama: Dyson Daniels tracks Kevin Porter Jr. to the rim and swats away his layup attempt off the backboard.
     rakip: Kevin Porter Jr.
     zaman: "00:21"
