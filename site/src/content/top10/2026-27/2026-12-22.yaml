@@ -4,7 +4,8 @@ tarih: 2026-12-22
 video: https://www.youtube.com/watch?v=_Gap-owys7I
 tur: top5
 kaynak: gemini
-inceleme: bekliyor
+inceleme: onaylandi
+elle_duzenlendi: true
 oyunlar:
   # güven: yüksek (oy 3/3)
   # model güveni: yüksek; yüksek; yüksek
@@ -46,7 +47,6 @@ oyunlar:
   # pay: Huerter dishes a bounce pass through traffic to set up the dunk.
   - sira: 3
     eylem: smac
-    etiketler: [ ters ]
     aciklama: Ausar Thompson catches a bounce feed from Kevin Huerter and throws down a double-clutch reverse dunk.
     zaman: "00:35"
     katkilar:
@@ -66,7 +66,7 @@ oyunlar:
     eylem: blok
     etiketler: [ chase_down_blok ]
     aciklama: Cooper Flagg tracks Draymond Green from behind and swats his shot at the rim.
-    rakip: Draymond Green
+    rakip: Charles Bassey
     zaman: "00:16"
     katkilar:
       - { oyuncu: Cooper Flagg, takim: DAL, rol: bloklayan, pay: 100 }
@@ -88,8 +88,8 @@ oyunlar:
     aciklama: Shai Gilgeous-Alexander executes a behind-the-back give-and-go with Aday Mara before laying it in.
     zaman: "00:03"
     katkilar:
-      - { oyuncu: Shai Gilgeous-Alexander, takim: OKC, rol: bitiren, pay: 70 }
-      - { oyuncu: Aday Mara, takim: OKC, rol: pasor, pay: 30 }
+      - { oyuncu: Shai Gilgeous-Alexander, takim: OKC, rol: bitiren, pay: 50 }
+      - { oyuncu: Aday Mara, takim: OKC, rol: pasor, pay: 50 }
     kontrol:
       guven: orta
       oy: 2/3
