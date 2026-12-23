@@ -1,0 +1,104 @@
+# Gemini ile üretildi: 2026-12-23T14:30:50.301Z, model gemini-3.8-flash
+
+tarih: 2026-12-22
+video: https://www.youtube.com/watch?v=_Gap-owys7I
+tur: top5
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Dybantsa tosses an accurate half-court lob over the defense.
+  - sira: 1
+    eylem: alley_oop
+    etiketler: [ tek_el ]
+    aciklama: AJ Dybantsa connects with Anthony Davis for a spectacular one-handed alley-oop finish.
+    zaman: "01:08"
+    katkilar:
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: pasor, pay: 30 }
+      - { oyuncu: Anthony Davis, takim: WAS, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Dybantsa tosses an accurate half-court lob over the defense."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: blok
+    aciklama: Collin Murray-Boyles rises at the rim to emphatically reject AJ Dybantsa's dunk attempt.
+    rakip: AJ Dybantsa
+    zaman: "00:52"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Huerter dishes a bounce pass through traffic to set up the dunk.
+  - sira: 3
+    eylem: smac
+    etiketler: [ ters ]
+    aciklama: Ausar Thompson catches a bounce feed from Kevin Huerter and throws down a double-clutch reverse dunk.
+    zaman: "00:35"
+    katkilar:
+      - { oyuncu: Kevin Huerter, takim: DET, rol: pasor, pay: 30 }
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Huerter dishes a bounce pass through traffic to set up the dunk."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Cooper Flagg tracks Draymond Green from behind and swats his shot at the rim.
+    rakip: Draymond Green
+    zaman: "00:16"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Shai Gilgeous-Alexander + Adama Mara 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Gilgeous-Alexander initiated the give-and-go with a behind-the-back pass and finished at the rim.
+  # benzer ad, aynı kişi mi? Adama Mara / Aday Mara; aynıysa sözlüğe ekle, farklıysa yoksay
+  - sira: 5
+    eylem: turnike
+    etiketler: [ sirt_arkasi ]
+    aciklama: Shai Gilgeous-Alexander executes a behind-the-back give-and-go with Aday Mara before laying it in.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Shai Gilgeous-Alexander, takim: OKC, rol: bitiren, pay: 70 }
+      - { oyuncu: Aday Mara, takim: OKC, rol: pasor, pay: 30 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - benzer ad, aynı kişi mi? Adama Mara / Aday Mara; aynıysa sözlüğe ekle, farklıysa yoksay
+      alternatifler:
+        - "diğer: Shai Gilgeous-Alexander + Adama Mara 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Gilgeous-Alexander initiated the give-and-go with a behind-the-back pass and finished at the rim."
