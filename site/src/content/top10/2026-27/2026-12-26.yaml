@@ -1,0 +1,177 @@
+# Gemini ile üretildi: 2026-12-27T14:06:57.959Z, model gemini-3.8-flash
+
+tarih: 2026-12-26
+video: https://www.youtube.com/watch?v=t7gK2ZXr5vw
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    aciklama: Cooper Flagg uses an in-and-out dribble to beat Devin Booker and detonates a two-handed poster dunk.
+    rakip: Devin Booker
+    zaman: "02:18"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Baba Miller drives straight down the lane and throws down a thunderous poster dunk over Taylor Hendricks.
+    rakip: Taylor Hendricks
+    zaman: "02:05"
+    katkilar:
+      - { oyuncu: Baba Miller, takim: LAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, and_one ]
+    aciklama: Ausar Thompson crosses over his man, attacks the lane, and posterizes Zach Collins for an and-one dunk.
+    rakip: Zach Collins
+    zaman: "01:47"
+    katkilar:
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ putback ]
+    aciklama: Dyson Daniels soars into the paint to hammer home a high-flying putback slam.
+    zaman: "01:33"
+    katkilar:
+      - { oyuncu: Dyson Daniels, takim: ATL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Ron Holland II explodes to the rim and throws down a vicious poster dunk over Zach Collins.
+    rakip: Zach Collins
+    zaman: "01:18"
+    katkilar:
+      - { oyuncu: Ron Holland, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ poster, hizli_hucum ]
+    aciklama: Gradey Dick pushes ahead on the break and elevates for a powerful poster slam over Cedric Coward.
+    rakip: Cedric Coward
+    zaman: "01:04"
+    katkilar:
+      - { oyuncu: Gradey Dick, takim: LAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Cooper Flagg drives baseline, scoops under the rim, and finishes a Dr. J-style reverse layup.
+    zaman: "00:49"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: AJ Dybantsa wins a foot race to the rim on the fast break and throws down a one-handed dunk.
+    zaman: "00:36"
+    katkilar:
+      - { oyuncu: AJ Dybantsa, takim: WAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ hizli_hucum ]
+    aciklama: Cooper Flagg intercepts a pass and sprints downcourt for a two-handed fast-break slam.
+    zaman: "00:19"
+    katkilar:
+      - { oyuncu: Cooper Flagg, takim: DAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # eylem diğer: Turnike 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 10
+    eylem: smac
+    etiketler: [ ters ]
+    aciklama: Michael Brown Jr. drives to the basket and maneuvers underneath for a reverse layup.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Mikel Brown Jr., takim: BKN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Turnike 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
