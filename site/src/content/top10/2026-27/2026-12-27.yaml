@@ -1,0 +1,187 @@
+# Gemini ile üretildi: 2026-12-28T17:22:55.490Z, model gemini-3.8-flash
+
+tarih: 2026-12-27
+video: https://www.youtube.com/watch?v=VWOm_D_kt1A
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Carter Bryant elevates with huge extension to throw down a breathtaking one-handed poster dunk over Dexter Dennis.
+    rakip: Dexter Dennis
+    zaman: "02:14"
+    katkilar:
+      - { oyuncu: Carter Bryant, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster, tek_el, hizli_hucum ]
+    aciklama: Precious Achiuwa takes off down the middle of the lane and throws down a thunderous one-handed poster dunk over Lauri Markkanen.
+    rakip: Lauri Markkanen
+    zaman: "02:01"
+    katkilar:
+      - { oyuncu: Precious Achiuwa, takim: SAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Aaron Gordon + Max Christie 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Gordon's between-the-legs dribble and slick wrap-around dish is the highlight of the play.
+  - sira: 3
+    eylem: pas
+    etiketler: [ bacak_arasi ]
+    aciklama: Aaron Gordon goes between his legs and delivers a sharp wrap-around pass to Max Strus for a layup.
+    zaman: "01:44"
+    katkilar:
+      - { oyuncu: Aaron Gordon, takim: LAC, rol: pasor, pay: 70 }
+      - { oyuncu: Max Strus, takim: LAC, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Aaron Gordon + Max Christie 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Gordon's between-the-legs dribble and slick wrap-around dish is the highlight of the play."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: ucluk
+    etiketler: [ son_saniye, yari_saha_ve_otesi ]
+    aciklama: Dylan Harper banks in a remarkable beyond-half-court heave at the first-quarter buzzer.
+    zaman: "01:29"
+    katkilar:
+      - { oyuncu: Dylan Harper, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 5
+    eylem: smac
+    etiketler: [ poster, hizli_hucum, tek_el ]
+    aciklama: Bam Adebayo speeds down the court in transition and posters Grant Williams with a fierce one-handed slam.
+    rakip: Grant Williams
+    zaman: "01:15"
+    katkilar:
+      - { oyuncu: Bam Adebayo, takim: MIA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ poster, clutch, tek_el ]
+    aciklama: Dominick Barlow attacks the paint late in the fourth quarter and hammers a one-handed poster dunk over Brook Lopez.
+    rakip: Brook Lopez
+    zaman: "01:03"
+    katkilar:
+      - { oyuncu: Dominick Barlow, takim: PHI, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    aciklama: Anthony Black secures the ball, bursts down the lane, and throws down a powerful two-handed dunk.
+    zaman: "00:52"
+    katkilar:
+      - { oyuncu: Anthony Black, takim: ORL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 50/50 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Schröder leads the transition break and lofts an accurate pass for Miller to finish high above the rim.
+  # pay oyu 2/3
+  - sira: 8
+    eylem: alley_oop
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: Dennis Schröder pushes on the fast break and feeds Brandon Miller for a high-flying one-handed alley-oop slam.
+    zaman: "00:36"
+    katkilar:
+      - { oyuncu: Dennis Schröder, takim: CHA, rol: pasor, pay: 30 }
+      - { oyuncu: Brandon Miller, takim: CHA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 50/50 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Schröder leads the transition break and lofts an accurate pass for Miller to finish high above the rim."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: turnike
+    etiketler: [ ters ]
+    aciklama: Mikal Bridges attacks baseline and finishes a high-arcing reverse layup over the backboard.
+    rakip: Danny Wolf
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: Mikal Bridges, takim: NYK, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Evan Mobley drives into the paint and throws down a powerful one-handed poster dunk over Alexandre Sarr.
+    rakip: Alexandre Sarr
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Evan Mobley, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
