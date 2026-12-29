@@ -1,0 +1,204 @@
+# Gemini ile üretildi: 2026-12-29T15:32:38.291Z, model gemini-3.8-flash
+
+tarih: 2026-12-28
+video: https://www.youtube.com/watch?v=c-0UOR10xh8
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: calim
+    etiketler: [ bacak_arasi ]
+    aciklama: Donovan Mitchell dribbles through Jayson Tatum's legs to split defenders before floating in a layup.
+    rakip: Jayson Tatum
+    zaman: "02:22"
+    katkilar:
+      - { oyuncu: Donovan Mitchell, takim: CLE, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Murray delivers the transition lob, but Bridges's one-handed poster slam over the defender provides the primary highlight.
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ poster, hizli_hucum, tek_el ]
+    aciklama: Dejounte Murray lofts a fast-break pass to Miles Bridges for a ferocious one-handed alley-oop poster slam over Gui Santos.
+    rakip: Gui Santos
+    zaman: "02:07"
+    katkilar:
+      - { oyuncu: Dejounte Murray, takim: PHX, rol: pasor, pay: 30 }
+      - { oyuncu: Miles Bridges, takim: PHX, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Murray delivers the transition lob, but Bridges's one-handed poster slam over the defender provides the primary highlight."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Evan Mobley rises inside the paint to throw down an emphatic left-handed poster dunk over Luka Garza.
+    rakip: Luka Garza
+    zaman: "01:51"
+    katkilar:
+      - { oyuncu: Evan Mobley, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: düşük (oy 1/3)
+  # diğer: RJ Barrett + Collin Murray-Boyles 1/3
+  # diğer: Alijah Martin + Collin Murray-Boyles 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Murray's spectacular mid-air behind-the-back pass is the defining highlight of the play.
+  # uzlaşma yok
+  # doğrulanmamış ad: Elijah Murray (sözlükte ve mevcut veride yok, güven düşük)
+  - sira: 4
+    eylem: pas
+    etiketler: [ sirt_arkasi, hizli_hucum ]
+    aciklama: Elijah Murray dishes a mid-air behind-the-back pass on the break to Collin Murray-Boyles for a two-handed dunk.
+    zaman: "01:34"
+    katkilar:
+      - { oyuncu: Elijah Murray, takim: TOR, rol: pasor, pay: 70 }
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: dusuk
+      oy: 1/3
+      uyarilar:
+        - uzlaşma yok
+        - "doğrulanmamış ad: Elijah Murray (sözlükte ve mevcut veride yok, güven düşük)"
+      alternatifler:
+        - "diğer: RJ Barrett + Collin Murray-Boyles 1/3"
+        - "diğer: Alijah Martin + Collin Murray-Boyles 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Murray's spectacular mid-air behind-the-back pass is the defining highlight of the play."
+  # güven: orta (oy 3/3)
+  # eylem diğer: Blok 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 5
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Collin Murray-Boyles drives down the lane and hammers down a violent one-handed slam.
+    zaman: "01:20"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Blok 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: ucluk
+    etiketler: [ son_saniye ]
+    aciklama: Ryan Dunn pulls up from beyond the half-court logo and drains a buzzer-beater to end the first half.
+    zaman: "01:06"
+    katkilar:
+      - { oyuncu: Ryan Dunn, takim: PHX, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Scheierman delivers an accurate transition lob that Robinson slams home in stride.
+  - sira: 7
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: Baylor Scheierman lobs a fast-break alley-oop pass to Mitchell Robinson for a two-handed slam.
+    zaman: "00:51"
+    katkilar:
+      - { oyuncu: Baylor Scheierman, takim: BOS, rol: pasor, pay: 50 }
+      - { oyuncu: Mitchell Robinson, takim: BOS, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Scheierman delivers an accurate transition lob that Robinson slams home in stride."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Murray's deceptive no-look bounce pass creates the scoring opportunity for Jokic.
+  - sira: 8
+    eylem: pas
+    etiketler: [ bakmadan ]
+    aciklama: Jamal Murray drives into traffic and delivers a no-look bounce pass to Nikola Jokic for a reverse layup.
+    zaman: "00:37"
+    katkilar:
+      - { oyuncu: Jamal Murray, takim: DEN, rol: pasor, pay: 70 }
+      - { oyuncu: Nikola Jokic, takim: DEN, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Murray's deceptive no-look bounce pass creates the scoring opportunity for Jokic."
+  # güven: orta (oy 3/3)
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 9
+    eylem: turnike
+    etiketler: [ kendine_alley_oop ]
+    aciklama: Nikola Jokic throws a pass to himself off the glass and lays it in over defenders.
+    zaman: "00:21"
+    katkilar:
+      - { oyuncu: Nikola Jokic, takim: DEN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ hizli_hucum ]
+    aciklama: Neemias Queta runs the floor on the fast break and throws down a two-handed power dunk.
+    zaman: "00:05"
+    katkilar:
+      - { oyuncu: Neemias Queta, takim: BOS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
