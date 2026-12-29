@@ -1,0 +1,12 @@
+# Ortak (dilden bağımsız) alanlar. Metinler metin.tr.mdx / metin.en.mdx dosyalarındadır.
+ad: "Quizmas"
+tur: oyun
+barindirma: vps
+durum: yayinda
+icerikDili: tr
+url: "https://quizmas.gokturkfulser.com/"
+stack: ["TypeScript", "Node.js", "Express", "Socket.IO", "React", "Tailwind CSS", "Docker"]
+gorsel: ./kapak.png
+oneCikan: true
+sira: 4
+taslak: false

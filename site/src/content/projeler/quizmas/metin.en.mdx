@@ -1,0 +1,22 @@
+---
+ozet: "A quiz show I built to play with friends on New Year's Eve: questions on the TV, answers on your phone."
+vaka:
+  ne: "Someone opens a room on a TV or laptop, and everyone else scans the QR code and joins from their phone. No app to install, no account to create. The night has four parts: general knowledge, a fun round on music, TV and internet culture, number guessing, and a Letter Duel in which the finalists fight over answers revealed one letter at a time."
+  neden: "I wanted a game that everyone in the room could play at once on New Year's Eve, with questions that felt like ours. Answer speed doesn't affect the score, so knowing beats tapping fast, and the host moves the game along, which leaves room to talk and laugh between questions."
+  nasil: "The server is Node.js, Express and Socket.IO; the interface is React and Tailwind CSS, all in TypeScript. Game state lives on the server, so if your phone locks or the page reloads you come back as the same player with your points. The correct answer never reaches the phones before the reveal. It runs in Docker on my own VPS, behind Traefik and a Cloudflare Tunnel."
+---
+
+Quizmas is a New Year's game in Turkish that looks like an old TV quiz show. The big screen is the studio, and the phones are the contestants' podiums.
+
+## How the night goes
+
+1. **Quiz round:** general knowledge, from sport and history to geography and mythology. Harder questions are worth more, and consecutive correct answers earn a streak bonus.
+2. **Fun round:** music, TV and film, celebrities, the internet, nostalgia. This is where the films told in emoji and the photo questions live.
+3. **Number guessing:** no options, just type a number on your phone. The closest guess wins.
+4. **Letter Duel:** the top scorers reach the final. A question loses value as the letters of its answer are revealed; whoever knows it hits the button on their phone first and says the answer out loud.
+
+The host picks the order of the rounds, the categories, the difficulty and the time limit. Questions that host has already used go to the back of the queue, so a second night doesn't open with the same ones.
+
+## Playing
+
+To join a room you only need its four-digit code and a nickname. Opening a room is by invitation for now, because I made this for my friends.

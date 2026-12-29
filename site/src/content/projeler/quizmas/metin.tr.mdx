@@ -1,0 +1,22 @@
+---
+ozet: "Yılbaşı gecesi arkadaşlarla oynamak için yaptığım bilgi yarışması: sorular televizyonda, cevaplar telefonda."
+vaka:
+  ne: "Televizyonda ya da bilgisayarda bir oda açılıyor, herkes QR kodu okutup telefonundan katılıyor. Uygulama indirmek ya da hesap açmak yok. Gece dört bölümden oluşuyor: bilgi soruları, müzik, dizi ve internet kültürünün olduğu eğlence turu, sayı tahmini ve finalistlerin harf harf açılan cevapları kapıştığı Harf Düellosu."
+  neden: "Yılbaşı gecesinde evdeki herkesin aynı anda oynayabileceği, soruları bize göre olan bir oyun istedim. Hızlı basan değil bilen kazansın diye cevap hızı puanı etkilemiyor; sorular arasında konuşup gülmeye vakit kalsın diye de oyunu host ilerletiyor."
+  nasil: "Sunucu Node.js, Express ve Socket.IO; arayüz React ve Tailwind CSS, hepsi TypeScript. Oyunun durumu sunucuda tutuluyor: telefonun kapansa ya da sayfa yenilense de aynı oyuncu olarak, puanınla geri dönüyorsun. Doğru cevap açıklanana kadar telefonlara hiç gönderilmiyor. Kendi VPS'imde Docker ile, Traefik ve Cloudflare Tunnel arkasında çalışıyor."
+---
+
+Quizmas, eski televizyon yarışmalarına benzeyen, Türkçe bir yılbaşı oyunu. Büyük ekran stüdyo, telefonlar da yarışmacı kürsüsü.
+
+## Gece nasıl akıyor?
+
+1. **Bilgi Yarışı:** spordan tarihe, coğrafyadan mitolojiye bilgi soruları. Zor soru daha çok puan, art arda doğrular seri bonusu getiriyor.
+2. **Eğlence turu:** müzik, dizi ve sinema, ünlüler, internet, nostalji. Emojiyle anlatılan filmler ve fotoğraflı sorular burada.
+3. **Sayı tahmini:** şık yok, telefona bir sayı yazıyorsun; en yakın tahmin kazanıyor.
+4. **Harf Düellosu:** en yüksek puanlılar finale kalıyor. Cevabın harfleri açıldıkça sorunun değeri düşüyor; bilen telefonundaki düğmeye ilk basıp cevabı yüksek sesle söylüyor.
+
+Turların sırasını, kategorileri, zorluğu ve süreyi host seçiyor. Oyun, o host'la daha önce çıkan soruları geriye atıyor; ikinci gece aynı sorularla başlamıyorsun.
+
+## Oynamak için
+
+Bir odaya katılmak için dört haneli oda kodu ve bir takma ad yeterli. Oda açmak şimdilik davetle, çünkü oyunu arkadaşlarım için yaptım.

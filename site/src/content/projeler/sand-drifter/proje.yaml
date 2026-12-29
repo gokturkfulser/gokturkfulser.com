@@ -1,0 +1,13 @@
+# Ortak (dilden bağımsız) alanlar. Metinler metin.tr.mdx / metin.en.mdx dosyalarındadır.
+ad: "Sand Drifter"
+tur: oyun
+barindirma: cloudflare
+durum: yayinda
+icerikDili: tr
+url: "https://sand-drifter.gokturkfulser.com/"
+repo: "https://github.com/gokturkfulser/sand-drifter"
+stack: ["JavaScript", "Three.js", "WebGL", "Web Audio API", "Cloudflare Workers"]
+gorsel: ./kapak.jpg
+oneCikan: true
+sira: 3
+taslak: false
