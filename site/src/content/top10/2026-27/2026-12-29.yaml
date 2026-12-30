@@ -1,0 +1,197 @@
+# Gemini ile üretildi: 2026-12-30T14:48:18.939Z, model gemini-3.8-flash
+
+tarih: 2026-12-29
+video: https://www.youtube.com/watch?v=BiXRazeZiW8
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: orta (oy 2/3)
+  # diğer: Kelly Oubre Jr. 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Haliburton drives and kicks out to find the open shooter in the corner.
+  - sira: 1
+    eylem: ucluk
+    etiketler: [ clutch, mac_kazandiran ]
+    aciklama: Kelly Oubre Jr. knocks down the game-winning corner three-pointer off an assist from Tyrese Haliburton.
+    zaman: "02:09"
+    katkilar:
+      - { oyuncu: Tyrese Haliburton, takim: IND, rol: pasor, pay: 30 }
+      - { oyuncu: Kelly Oubre Jr., takim: IND, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Kelly Oubre Jr. 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Haliburton drives and kicks out to find the open shooter in the corner."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: blok
+    aciklama: Daniel Gafford meets Bam Adebayo at the summit to reject his dunk attempt at the rim.
+    rakip: Bam Adebayo
+    zaman: "01:56"
+    katkilar:
+      - { oyuncu: Daniel Gafford, takim: DAL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Devin Vassell attacks the paint and elevates over Cedric Coward for a massive one-handed poster dunk.
+    rakip: Cedric Coward
+    zaman: "01:42"
+    katkilar:
+      - { oyuncu: Devin Vassell, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Zuby Ejiofor sprints back in transition to deny Matas Buzelis with a chase-down block at the rim.
+    rakip: Matas Buzelis
+    zaman: "01:29"
+    katkilar:
+      - { oyuncu: Zuby Ejiofor, takim: ATL, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Morant drives into the lane and floats a well-timed lob.
+  - sira: 5
+    eylem: alley_oop
+    aciklama: Ja Morant sets up Donovan Clingan for a powerful alley-oop dunk over Day'Ron Sharpe.
+    rakip: Day'Ron Sharpe
+    zaman: "01:16"
+    katkilar:
+      - { oyuncu: Ja Morant, takim: POR, rol: pasor, pay: 50 }
+      - { oyuncu: Donovan Clingan, takim: POR, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Morant drives into the lane and floats a well-timed lob."
+  # güven: orta (oy 3/3)
+  # pay diğer: 34/33/33 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Vassell pokes the ball away to initiate the fast break.
+  # pay oyu 2/3
+  - sira: 6
+    eylem: alley_oop
+    etiketler: [ hizli_hucum ]
+    aciklama: Devin Vassell gets the steal, leading to a Dylan Harper fast-break lob to Stephon Castle for the alley-oop dunk.
+    zaman: "00:58"
+    katkilar:
+      - { oyuncu: Devin Vassell, takim: SAS, rol: bloklayan, pay: 25 }
+      - { oyuncu: Dylan Harper, takim: SAS, rol: pasor, pay: 25 }
+      - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 34/33/33 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Vassell pokes the ball away to initiate the fast break."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Morant delivers a pinpoint left-handed hook pass lob.
+  - sira: 7
+    eylem: alley_oop
+    aciklama: Ja Morant hooks a southpaw lob to Robert Williams III for an alley-oop finish.
+    zaman: "00:46"
+    katkilar:
+      - { oyuncu: Ja Morant, takim: POR, rol: pasor, pay: 50 }
+      - { oyuncu: Robert Williams III, takim: POR, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Morant delivers a pinpoint left-handed hook pass lob."
+  # güven: orta (oy 2/3)
+  # diğer: Devin Carter 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: DaQuan Plowden charges down the lane in transition and throws down a thunderous one-handed poster dunk over Adem Bona plus the foul.
+    rakip: Adem Bona
+    zaman: "00:32"
+    katkilar:
+      - { oyuncu: DaQuan Plowden, takim: SAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Devin Carter 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: Jake LaRavia drives baseline and throws down a ferocious one-handed poster dunk over Alperen Sengun.
+    rakip: Alperen Sengun
+    zaman: "00:18"
+    katkilar:
+      - { oyuncu: Jake LaRavia, takim: LAL, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Wembanyama delivers an accurate lob over the interior defense.
+  - sira: 10
+    eylem: alley_oop
+    aciklama: Victor Wembanyama lofts an alley-oop pass to Stephon Castle for a rim-rocking slam.
+    zaman: "00:04"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: pasor, pay: 50 }
+      - { oyuncu: Stephon Castle, takim: SAS, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Wembanyama delivers an accurate lob over the interior defense."
