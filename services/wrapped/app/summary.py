@@ -41,6 +41,18 @@ def summary(session: Session) -> dict[str, object]:
     }
 
 
+def public_usage(session: Session, esik: int) -> dict[str, int] | None:
+    """Ana sayfa sayacı: başarılı import (hikâye) ve günlüğe girilen film toplamı; eşik aşılmadıysa
+    None (küçük sayı dışarı verilmez). Import sayısıdır, tekil kişi sayısı DEĞİL."""
+    ok, films = session.execute(
+        select(
+            func.coalesce(func.sum(ImportDaily.ok), 0),
+            func.coalesce(func.sum(ImportDaily.films), 0),
+        )
+    ).one()
+    return {"stories": int(ok), "films": int(films)} if ok > esik else None
+
+
 def main() -> None:
     from app import db
     from app.config import get_settings

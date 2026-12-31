@@ -47,6 +47,7 @@ from app.schemas import (
 )
 from app.stats import compute as compute_stats
 from app.stats.modeller import Stats
+from app.summary import public_usage
 from app.summary import summary as summarize
 from app.worker import Worker
 
@@ -257,10 +258,15 @@ def _status(
 
 
 @app.get("/config")
-def public_config(response: Response) -> dict[str, bool]:
+def public_config(
+    response: Response, session: Session = Depends(db.get_session)
+) -> dict[str, object]:
     """Arayüzün açılışta okuduğu genel ayarlar (gizli bilgi yok)."""
     response.headers["Cache-Control"] = "public, max-age=60"
-    return {"scrape_enabled": settings.scrape_enabled}
+    return {
+        "scrape_enabled": settings.scrape_enabled,
+        "usage": public_usage(session, settings.usage_min_imports),
+    }
 
 
 @app.post("/imports/scrape", response_model=ImportStatus, status_code=202)

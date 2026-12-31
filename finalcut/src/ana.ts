@@ -10,11 +10,12 @@ import {
   yukleZip,
   type ImportStatus,
 } from './api.ts';
+import type { Kullanim } from './ayar.ts';
 import { sureTahmini } from './bicim.ts';
 import { dilBagi } from './dilbag.ts';
 import { h } from './dom.ts';
 import { ana, git, importYolu, storyYolu, type KaynakYolu } from './yollar.ts';
-import { asamaMetni, hataMetni, t } from './metinler.ts';
+import { asamaMetni, hataMetni, sayi, t } from './metinler.ts';
 
 const VARSAYILAN_YIL = 2026;
 const LETTERBOXD_EXPORT = 'https://letterboxd.com/settings/data/';
@@ -106,7 +107,7 @@ function zipMi(f: File): boolean {
   return /\.zip$/i.test(f.name) || f.type === 'application/zip' || f.type === 'application/x-zip-compressed';
 }
 
-export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAcik = true): void {
+export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAcik = true, kullanim: Kullanim | null = null): void {
   const mesaj = h('div', { class: 'mesaj', role: 'status', 'aria-live': 'polite' });
 
   async function zipYukle(f: File): Promise<void> {
@@ -225,6 +226,14 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
       mobil ? null : h('p', { class: 'lp-birak-not' }, t('lp_birak')),
       mesaj,
       kullaniciBolumu,
+      kullanim
+        ? h(
+            'dl',
+            { class: 'lp-sayac' },
+            h('div', null, h('dt', null, t('lp_sayac_hikaye')), h('dd', null, sayi(kullanim.hikaye))),
+            h('div', null, h('dt', null, t('lp_sayac_film')), h('dd', null, sayi(kullanim.film))),
+          )
+        : null,
       h(
         'section',
         { class: 'lp-veri' },

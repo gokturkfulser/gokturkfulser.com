@@ -90,6 +90,8 @@ class Settings(BaseSettings):
     snapshot_retention_days: int = Field(120, ge=1)  # snapshot bu kadar gün sonra silinir
     # /stats/summary için Bearer belirteci; boşsa uç kapalı (404). Elle: `python -m app.summary`.
     stats_token: str = ""
+    # Ana sayfadaki kullanım sayacı (GET /config `usage`): başarılı import bu sayıyı AŞINCA görünür.
+    usage_min_imports: int = Field(50, ge=0)
     og_cache_max_files: int = Field(1500, ge=10)  # OG disk önbelleği (≈ 60-100 KB/dosya)
     zip_queue_max: int = Field(8, ge=1)
     zip_max_files: int = 50

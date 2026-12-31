@@ -331,6 +331,21 @@ def test_stats_summary_kapali_ve_tokenli(client, monkeypatch):
     assert "username" not in str(j)
 
 
+def test_config_usage_esigi_asinca_gorunur(client, monkeypatch):
+    from app import main
+
+    upload_zip(client)
+    monkeypatch.setattr(main.settings, "stats_token", "sir")
+    toplam = client.get("/stats/summary", headers={"Authorization": "Bearer sir"}).json()["total"]
+    monkeypatch.setattr(main.settings, "usage_min_imports", toplam["ok"])
+    assert client.get("/config").json()["usage"] is None  # eşikte: henüz aşılmadı
+    monkeypatch.setattr(main.settings, "usage_min_imports", toplam["ok"] - 1)
+    assert client.get("/config").json()["usage"] == {
+        "stories": toplam["ok"],
+        "films": toplam["films"],
+    }
+
+
 def test_gorsel_yollari_acao_yildiz_ve_vary_origin_yok(client):
     r = client.get("/og/default.png", headers={"Origin": "https://finalcut.gokturkfulser.com"})
     assert r.status_code == 200

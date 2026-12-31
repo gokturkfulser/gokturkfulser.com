@@ -18,7 +18,7 @@ async function anaSayfaAc(sekme: 'kullanici' | 'zip'): Promise<void> {
   const ayar = await ayarSozu;
   const simdiki = mevcutRota();
   if (simdiki && simdiki.tur !== 'ana') return;
-  anaSayfa(kok, sekme, ayar.scrapeAcik);
+  anaSayfa(kok, sekme, ayar.scrapeAcik, ayar.kullanim);
 }
 
 // Gerçek yollar (History API): /, /import/<id>, /u|z/<anahtar>/<yil>[/ham]; Türkçe /tr/ önekiyle. Slayt: ?s=<n>.

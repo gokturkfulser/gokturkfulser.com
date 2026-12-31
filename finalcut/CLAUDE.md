@@ -38,6 +38,8 @@ Letterboxd uygulaması kuruluysa `letterboxd.com/settings/data/` bağlantısı u
 
 Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 3 sn zaman aşımı). `scrape_enabled: false` ise kullanıcı adı sekmesi/formu hiç çizilmez, ZIP formu tek yoldur; yanıt okunamazsa ya da bozuksa güvenli varsayılan aynıdır (ZIP). ZIP sekmesinde export adımları ve `https://letterboxd.com/settings/data/` bağlantısı (yeni sekme) vardır. Servis kapalıyken `/imports/scrape` 503 `scrape_disabled` döner; metin `hata_scrape_disabled`.
 
+**Kullanım sayacı:** `/config` yanıtındaki `usage` (`stories`, `films`; kaynak kalıcı `import_daily`) doluysa ana sayfada iki sayı çizilir. Servis, başarılı import sayısı `USAGE_MIN_IMPORTS`'u (50) aşana dek `null` döner. Sayı import sayısıdır, tekil kişi değil; metin "kişi" demez.
+
 ## Görsel dil ("Your Colours", Faz 6)
 
 - **Yazı tipi:** Bricolage Grotesque (OFL, değişken opsz+wght, `@fontsource-variable/bricolage-grotesque`, latin + latin-ext). Cormorant/Hanken finalcut'tan tamamen çıktı; paylaşım kartı canvas'ı da (`kartlar.ts`) aynı Bricolage'ı `FontFace` ile (değişken wght dosyası, `?url`) yükler.

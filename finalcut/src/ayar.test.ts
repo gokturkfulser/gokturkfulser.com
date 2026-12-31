@@ -3,8 +3,13 @@ import { test } from 'node:test';
 import { ayarCoz, GUVENLI_AYAR } from './ayar.ts';
 
 test('scrape yalnızca scrape_enabled === true ise açık', () => {
-  assert.deepEqual(ayarCoz({ scrape_enabled: true }), { scrapeAcik: true });
-  assert.deepEqual(ayarCoz({ scrape_enabled: false }), { scrapeAcik: false });
+  assert.deepEqual(ayarCoz({ scrape_enabled: true }), { scrapeAcik: true, kullanim: null });
+  assert.deepEqual(ayarCoz({ scrape_enabled: false }), { scrapeAcik: false, kullanim: null });
+});
+
+test('kullanım sayacı: yalnızca iki geçerli sayı varsa', () => {
+  assert.deepEqual(ayarCoz({ scrape_enabled: false, usage: { stories: 51, films: 9000 } }).kullanim, { hikaye: 51, film: 9000 });
+  for (const usage of [null, undefined, {}, { stories: '51', films: 1 }, { stories: 51 }]) assert.equal(ayarCoz({ scrape_enabled: false, usage }).kullanim, null);
 });
 
 test('bozuk ya da eksik gövdede güvenli varsayılan (scrape kapalı)', () => {

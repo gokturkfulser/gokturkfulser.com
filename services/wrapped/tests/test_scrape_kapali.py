@@ -23,9 +23,9 @@ def scrape_off(monkeypatch):
 
 def test_config_endpoint_reports_flag(client, monkeypatch):  # noqa: F811
     r = client.get("/config")
-    assert r.status_code == 200 and r.json() == {"scrape_enabled": True}
+    assert r.status_code == 200 and r.json()["scrape_enabled"] is True
     monkeypatch.setattr(app_settings, "scrape_enabled", False)
-    assert client.get("/config").json() == {"scrape_enabled": False}
+    assert client.get("/config").json()["scrape_enabled"] is False
 
 
 def test_scrape_endpoint_returns_503_without_touching_anything(client, scrape_off):  # noqa: F811
