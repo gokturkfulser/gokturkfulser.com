@@ -47,7 +47,7 @@ from app.schemas import (
 )
 from app.stats import compute as compute_stats
 from app.stats.modeller import Stats
-from app.summary import public_usage
+from app.summary import init_year_films, public_usage
 from app.summary import summary as summarize
 from app.worker import Worker
 
@@ -69,6 +69,8 @@ OWNER_TOKEN_BYTES = 32
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.init_db(settings.data_dir)
+    with db.session_scope() as s:
+        init_year_films(s, settings.usage_year)
     posters = PosterStore(
         settings.poster_dir, settings.tmdb_image_base, max_age_days=settings.poster_cache_days
     )
@@ -265,7 +267,7 @@ def public_config(
     response.headers["Cache-Control"] = "public, max-age=60"
     return {
         "scrape_enabled": settings.scrape_enabled,
-        "usage": public_usage(session, settings.usage_min_imports),
+        "usage": public_usage(session, settings.usage_min_imports, settings.usage_year),
     }
 
 

@@ -340,10 +340,42 @@ def test_config_usage_esigi_asinca_gorunur(client, monkeypatch):
     monkeypatch.setattr(main.settings, "usage_min_imports", toplam["ok"])
     assert client.get("/config").json()["usage"] is None  # eşikte: henüz aşılmadı
     monkeypatch.setattr(main.settings, "usage_min_imports", toplam["ok"] - 1)
-    assert client.get("/config").json()["usage"] == {
-        "stories": toplam["ok"],
-        "films": toplam["films"],
-    }
+    once = client.get("/config").json()["usage"]
+    assert once["stories"] == toplam["ok"] and once["year"] == main.settings.usage_year
+
+
+def test_kullanim_filmleri_yalniz_o_yil_ve_silinince_dusmez(client, monkeypatch):
+    from sqlalchemy import delete, func, select
+
+    from app import db, main
+    from app.models import DiaryEntry, ServiceState
+    from app.summary import init_year_films
+
+    upload_zip(client)
+    with db.session_scope() as s:
+        yil = s.scalar(select(func.max(DiaryEntry.watched_date))).year
+        kayit = {
+            y: s.scalar(
+                select(func.count())
+                .select_from(DiaryEntry)
+                .where(func.strftime("%Y", DiaryEntry.watched_date) == str(y))
+            )
+            for y in (yil, 1901)
+        }
+        s.execute(delete(ServiceState).where(ServiceState.key.like("films_watched_%")))
+        assert int(init_year_films(s, yil).value) == kayit[yil] > 0
+        assert int(init_year_films(s, 1901).value) == kayit[1901] == 0
+    monkeypatch.setattr(main.settings, "usage_min_imports", 0)
+    monkeypatch.setattr(main.settings, "usage_year", yil)
+    once = client.get("/config").json()["usage"]["films"]
+    r = upload_zip(client)
+    sonra = client.get("/config").json()["usage"]["films"]
+    assert sonra > once
+    j = r if isinstance(r, dict) else r.json()
+    client.delete(
+        f"/snapshots/{j['snapshot_id']}", headers={"Authorization": f"Bearer {j['owner_token']}"}
+    )
+    assert client.get("/config").json()["usage"]["films"] == sonra
 
 
 def test_gorsel_yollari_acao_yildiz_ve_vary_origin_yok(client):

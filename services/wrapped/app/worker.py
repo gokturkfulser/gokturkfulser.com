@@ -50,6 +50,7 @@ from app.models import Import, ImportDaily, Snapshot, utcnow
 from app.posters import PortreStore, PosterStore
 from app.sources.scrape import ScrapeSource
 from app.sources.zipsource import ZipSource
+from app.summary import add_year_films
 from app.tmdb import TmdbClient
 
 logger = logging.getLogger(__name__)
@@ -321,6 +322,7 @@ class Worker:
         conc = self.settings.tmdb_concurrency
         t_basla = time.monotonic()
         film_sayisi = 0
+        yil_filmi = 0
 
         def progress(
             pct: int, code: str, current: int | None = None, total: int | None = None
@@ -367,6 +369,7 @@ class Worker:
                 for stage, sec in source.timings.items():
                     self.timings.setdefault(job_id, {})[f"  {stage}"] = sec
             film_sayisi = len(result.diary)
+            yil_filmi = sum(d.watched_date.year == self.settings.usage_year for d in result.diary)
             progress(40 if kind == "zip" else 85, "writing")
             with self._timed(job_id, "write_db"), session_scope() as s:
                 if kind == "scrape":
@@ -395,7 +398,7 @@ class Worker:
                     poster_colors(posters, slugs, progress, *hi, workers=conc)
             finally:
                 posters.close()
-            self._ozet(job_id, kind, t_basla, film_sayisi, tmdb.requests, "ok", None)
+            self._ozet(job_id, kind, t_basla, film_sayisi, tmdb.requests, "ok", None, yil_filmi)
             if isinstance(source, ZipSource):
                 self._zip_ready(job_id, source)
             else:
@@ -428,6 +431,7 @@ class Worker:
         tmdb_requests: int,
         sonuc: str,
         error_code: str | None,
+        yil_filmi: int = 0,
     ) -> None:
         """Import başına TEK JSON özet satırı + günlük sayaç. Kullanıcı adı/dosya adı asla yazılmaz.
         `duration_s` öncelikli aşamanın (ZIP'te ready_year'a kadar) süresidir."""
@@ -455,6 +459,7 @@ class Worker:
                     row.ok += 1
                     row.seconds += sure
                     row.films += films
+                    add_year_films(s, self.settings.usage_year, yil_filmi)
                 else:
                     row.failed += 1
         except Exception:

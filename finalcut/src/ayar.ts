@@ -2,14 +2,15 @@
 // Sunucu yalnızca makine değeri döndürür; metinler metinler.ts'te.
 
 /** Kullanım sayacı; servis yalnızca eşik (50) aşılınca gönderir. */
-export type Kullanim = { hikaye: number; film: number };
+export type Kullanim = { hikaye: number; film: number; yil: number };
 export type ServisAyari = { scrapeAcik: boolean; kullanim: Kullanim | null };
 
 export const GUVENLI_AYAR: ServisAyari = { scrapeAcik: false, kullanim: null };
 
 function kullanimCoz(u: unknown): Kullanim | null {
-  const { stories, films } = (typeof u === 'object' && u !== null ? u : {}) as { stories?: unknown; films?: unknown };
-  return typeof stories === 'number' && typeof films === 'number' && stories > 0 && films > 0 ? { hikaye: stories, film: films } : null;
+  const { stories, films, year } = (typeof u === 'object' && u !== null ? u : {}) as Record<string, unknown>;
+  if (typeof stories !== 'number' || typeof films !== 'number' || typeof year !== 'number') return null;
+  return stories > 0 && films > 0 ? { hikaye: stories, film: films, yil: year } : null;
 }
 
 /** Yanıt gövdesini ayara çevirir: yalnızca `scrape_enabled === true` scrape'i açar. */

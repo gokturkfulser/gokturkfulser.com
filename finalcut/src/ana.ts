@@ -231,7 +231,7 @@ export function anaSayfa(kok: HTMLElement, sekme: 'kullanici' | 'zip', scrapeAci
             'dl',
             { class: 'lp-sayac' },
             h('div', null, h('dt', null, t('lp_sayac_hikaye')), h('dd', null, sayi(kullanim.hikaye))),
-            h('div', null, h('dt', null, t('lp_sayac_film')), h('dd', null, sayi(kullanim.film))),
+            h('div', null, h('dt', null, t('lp_sayac_film', { year: kullanim.yil })), h('dd', null, sayi(kullanim.film))),
           )
         : null,
       h(

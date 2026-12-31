@@ -38,7 +38,7 @@ Letterboxd uygulaması kuruluysa `letterboxd.com/settings/data/` bağlantısı u
 
 Ana sayfa açılışta `GET /config`'i okur (`src/ayar.ts`, `api.ts` `okuAyar`, 3 sn zaman aşımı). `scrape_enabled: false` ise kullanıcı adı sekmesi/formu hiç çizilmez, ZIP formu tek yoldur; yanıt okunamazsa ya da bozuksa güvenli varsayılan aynıdır (ZIP). ZIP sekmesinde export adımları ve `https://letterboxd.com/settings/data/` bağlantısı (yeni sekme) vardır. Servis kapalıyken `/imports/scrape` 503 `scrape_disabled` döner; metin `hata_scrape_disabled`.
 
-**Kullanım sayacı:** `/config` yanıtındaki `usage` (`stories`, `films`; kaynak kalıcı `import_daily`) doluysa ana sayfada iki sayı çizilir. Servis, başarılı import sayısı `USAGE_MIN_IMPORTS`'u (50) aşana dek `null` döner. Sayı import sayısıdır, tekil kişi değil; metin "kişi" demez.
+**Kullanım sayacı:** `/config` yanıtındaki `usage` (`stories`: kalıcı `import_daily`; `films`: yalnızca `USAGE_YEAR`'da (2026) izlenen günlük kayıtları, `service_state` `films_watched_<yıl>`; açılışta eldeki kayıtlardan başlar, silmeyle düşmez) doluysa ana sayfada iki sayı çizilir. Servis, başarılı import sayısı `USAGE_MIN_IMPORTS`'u (50) aşana dek `null` döner. Sayı import sayısıdır, tekil kişi değil; metin "kişi" demez.
 
 ## Görsel dil ("Your Colours", Faz 6)
 

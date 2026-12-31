@@ -6,12 +6,13 @@ HTTP: `GET /stats/summary` (STATS_TOKEN ile, bkz. main.py). Sunucu içinden, ağ
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import ImportDaily, utcnow
+from app.models import DiaryEntry, ImportDaily, ServiceState, utcnow
 
 
 def _blok(ok: int, failed: int, seconds: float, films: int) -> dict[str, float | int]:
@@ -41,16 +42,38 @@ def summary(session: Session) -> dict[str, object]:
     }
 
 
-def public_usage(session: Session, esik: int) -> dict[str, int] | None:
-    """Ana sayfa sayacı: başarılı import (hikâye) ve günlüğe girilen film toplamı; eşik aşılmadıysa
-    None (küçük sayı dışarı verilmez). Import sayısıdır, tekil kişi sayısı DEĞİL."""
-    ok, films = session.execute(
-        select(
-            func.coalesce(func.sum(ImportDaily.ok), 0),
-            func.coalesce(func.sum(ImportDaily.films), 0),
+def _film_anahtari(year: int) -> str:
+    return f"films_watched_{year}"
+
+
+def init_year_films(session: Session, year: int) -> ServiceState:
+    """O yıl izlenen günlük kaydı sayacı; yoksa eldeki kayıtlardan bir kez başlatılır. Sonra
+    yalnızca artar: snapshot silinse de (retention) toplam düşmez."""
+    row = session.get(ServiceState, _film_anahtari(year))
+    if row is None:
+        n = session.scalar(
+            select(func.count())
+            .select_from(DiaryEntry)
+            .where(DiaryEntry.watched_date.between(dt.date(year, 1, 1), dt.date(year, 12, 31)))
         )
-    ).one()
-    return {"stories": int(ok), "films": int(films)} if ok > esik else None
+        row = ServiceState(key=_film_anahtari(year), value=str(n or 0))
+        session.add(row)
+    return row
+
+
+def add_year_films(session: Session, year: int, n: int) -> None:
+    row = init_year_films(session, year)
+    row.value = str(int(row.value) + n)
+
+
+def public_usage(session: Session, esik: int, year: int) -> dict[str, int] | None:
+    """Ana sayfa sayacı: başarılı import (hikâye) ve `year` içinde izlenen günlük kaydı toplamı;
+    eşik aşılmadıysa None (küçük sayı dışarı verilmez). Import sayısıdır, tekil kişi DEĞİL."""
+    ok = session.scalar(select(func.coalesce(func.sum(ImportDaily.ok), 0))) or 0
+    if ok <= esik:
+        return None
+    row = session.get(ServiceState, _film_anahtari(year))
+    return {"stories": int(ok), "films": int(row.value) if row else 0, "year": year}
 
 
 def main() -> None:
