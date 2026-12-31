@@ -9,6 +9,7 @@ import { h } from './dom.ts';
 import { dosyaKaydet, indir, paylas, paylasabilir, paylasimlaKaydet } from './kaydet.ts';
 import { t, type Anahtar } from './metinler.ts';
 import { odulSatirlari } from './ozet-veri.ts';
+import { uygulamaIciNotu } from './uygulama-ici.ts';
 
 const KUCUK_W = 200;
 
@@ -30,6 +31,7 @@ export function panelAc(kart: HTMLElement, st: Stats, yol: string, kapaninca: ()
     'div',
     { class: 'indir-panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': baslikId },
     h('div', { class: 'indir-ust' }, h('h2', { id: baslikId, class: 't-baslik' }, t('indir_baslik')), kapat),
+    uygulamaIciNotu(),
     video,
     h('h3', { class: 'indir-alt' }, t('indir_sayfalar')),
     hepsi,
@@ -68,11 +70,13 @@ export function panelAc(kart: HTMLElement, st: Stats, yol: string, kapaninca: ()
   kapat.addEventListener('click', bitir);
 
   // ---------- sayfalar ----------
-  const kaydet = async (is: () => Promise<unknown>): Promise<void> => {
+  const kaydet = async (is: () => Promise<unknown>, yer: HTMLElement = durum): Promise<void> => {
     try {
-      await is();
+      const sonuc = await is();
+      // tarayıcı indirmenin bittiğini bildirmez: "kaydedildi" denmez
+      if (sonuc === 'indirildi') yer.textContent = t('paylas_indirildi');
     } catch {
-      durum.textContent = t('indir_hata');
+      yer.textContent = t('indir_hata');
     }
   };
   let satirlar: Satir[] = [];
@@ -92,13 +96,13 @@ export function panelAc(kart: HTMLElement, st: Stats, yol: string, kapaninca: ()
     void kaydet(async () => {
       const dosyalar = satirlar.map((s) => new File([s.blob!], s.sayfa.dosya, { type: 'image/png' }));
       if (paylasimlaKaydet() && paylasabilir(dosyalar)) {
-        await paylas(dosyalar);
-        return;
+        return paylas(dosyalar);
       }
       // PNG zaten sıkışık: yalnızca paketlenir. Senkron API (asenkron olan blob: worker açar, CSP engeller).
       const icerik: Record<string, Uint8Array> = {};
       for (const s of satirlar) icerik[s.sayfa.dosya] = new Uint8Array(await s.blob!.arrayBuffer());
       indir(new Blob([zipSync(icerik, { level: 0 }) as Uint8Array<ArrayBuffer>], { type: 'application/zip' }), `final-cut-${st.year}.zip`);
+      return 'indirildi';
     });
   });
 
@@ -155,7 +159,7 @@ export function panelAc(kart: HTMLElement, st: Stats, yol: string, kapaninca: ()
       });
       // paylaşım taze bir dokunuş ister: ayrı "Kaydet" düğmesi
       const kaydetDugme = h('button', { type: 'button', class: 'dugme' }, t('indir_video_kaydet'));
-      kaydetDugme.addEventListener('click', () => void kaydet(() => dosyaKaydet(blob, `final-cut-${st.year}.mp4`)));
+      kaydetDugme.addEventListener('click', () => void kaydet(() => dosyaKaydet(blob, `final-cut-${st.year}.mp4`), videoDurum));
       videoDurum.textContent = t('indir_video_hazir', { mb: Math.max(1, Math.round(blob.size / 1e6)) });
       video.replaceChildren(kaydetDugme, videoDurum);
       kaydetDugme.focus();

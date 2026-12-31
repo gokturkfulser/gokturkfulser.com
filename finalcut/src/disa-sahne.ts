@@ -6,6 +6,7 @@ import { nefes, SanalOynatici } from './disa-saat.ts';
 import { h } from './dom.ts';
 import { Oynatici } from './hareket.ts';
 import { KART_H, KART_W } from './kart-duzen.ts';
+import { yazilariYukle } from './kartlar.ts';
 import { t } from './metinler.ts';
 import { slaytlariUret, type Slayt } from './slaytlar.ts';
 
@@ -44,6 +45,22 @@ function yukle(url: string): Promise<boolean> {
 }
 
 const surely = (p: Promise<unknown>, ms: number): Promise<unknown> => Promise.race([p, new Promise((coz) => setTimeout(coz, ms))]);
+
+/**
+ * Canvas, değişken yazı tipinin optik boyut eksenini DOM gibi uyguluyor mu (Safari'de sürüme göre değişebilir). Uygulamıyorsa
+ * harfler ölçülen yerlerinden taşar: sahne, eksensiz (yalnız wght) dosyaya geçer ve ikisi yine aynı olur.
+ */
+function canvasYazisiAyni(kart: HTMLElement): boolean {
+  const ornek = h('span', { class: 'disa-ornek' }, '0146 Final Cut');
+  kart.append(ornek);
+  const c = getComputedStyle(ornek);
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+  const dom = ornek.getBoundingClientRect().width;
+  const fark = Math.abs(ctx.measureText(ornek.textContent!).width - dom) / dom;
+  ornek.remove();
+  return fark < 0.01;
+}
 
 export class DisaSahne {
   readonly canvas: HTMLCanvasElement;
@@ -97,6 +114,10 @@ export class DisaSahne {
     this.yer.replaceChildren(s.el);
     this.cizici = new Cizici(this.kart, s.el, this.ctx, KART_W / SAHNE_W);
     await document.fonts.ready;
+    if (!canvasYazisiAyni(this.kart)) {
+      await yazilariYukle();
+      this.kart.classList.add('disa-duz-yazi');
+    }
     await this.gorseller();
     this.sigdir(s.el);
   }

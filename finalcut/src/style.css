@@ -2467,3 +2467,50 @@ table.veri caption {
 .disa .ozet-oge dt {
   font-size: 4.2cqw;
 }
+
+/* ---------- uygulama içi tarayıcı notu ---------- */
+.uyg-not {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--on);
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.uyg-not p {
+  margin: 0;
+}
+
+.uyg-adres {
+  width: 100%;
+  min-width: 0;
+}
+
+.uyg-not .uyg-adres {
+  border-color: var(--on);
+  color: var(--on);
+}
+
+/* üretim/indirme durumu, uzun listede kaydırınca da görünür */
+.indir-panel > .indir-durum {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.35rem 0;
+  background: var(--zemin);
+}
+
+.disa-ornek {
+  position: absolute;
+  white-space: pre;
+  font-size: 180px;
+  font-weight: 800;
+  letter-spacing: normal;
+}
+
+/* canvas optik boyutu uygulamıyorsa: eksensiz yazı tipi (disa-sahne.ts) */
+.disa.disa-duz-yazi {
+  --font: 'FC Bricolage', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}

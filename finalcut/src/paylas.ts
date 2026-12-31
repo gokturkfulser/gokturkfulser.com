@@ -8,6 +8,7 @@ import { KART_TURLERI, kartBlob, kartCiz, kartMumkun, type KartTuru } from './ka
 import { indirDugmesi } from './indir.ts';
 import { indir, paylas, paylasabilir } from './kaydet.ts';
 import { t } from './metinler.ts';
+import { uygulamaIciNotu } from './uygulama-ici.ts';
 
 let paylasNo = 0;
 const ONIZLEME_W = 270;
@@ -84,6 +85,7 @@ export function paylasBlogu(st: Stats, yol: string, altEylemler?: HTMLElement): 
     h('h3', { class: 'paylas-baslik' }, t('paylas_baslik')),
     h('fieldset', { class: 'paylas-secimler' }, h('legend', { class: 'sr-only' }, t('paylas_baslik')), ...secenekler),
     h('div', { class: 'paylas-onizleme-kap' }, onizleme),
+    uygulamaIciNotu(),
     h('div', { class: 'paylas-dugmeler' }, dugme, indirDugmesi(st, yol)),
     durum,
     altEylemler ?? null,
