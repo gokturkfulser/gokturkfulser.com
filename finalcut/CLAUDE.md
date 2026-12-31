@@ -74,6 +74,7 @@ Kapanıştaki "Slides & video" düğmesi (`indir.ts`) paneli açar; panel, çizi
 - **Sanal saat (`disa-saat.ts`):** `SanalOynatici` slaytların aynı `oynat`/`dokun` betiklerini gerçek zaman olmadan ilerletir. Betiklerde `setTimeout`/rAF/`performance.now` kullanılmaz; görsel çözme gibi gerçek beklemeler `o.disIs(...)` ile sarılır.
 - **Video (`disa-video.ts`):** mediabunny (MPL-2.0) + WebCodecs. Okuma süreleri `BEKLE*` sabitlerinde. H.264 kodlayamayan tarayıcıda (ör. Android Firefox) düğme yerine not çıkar.
 - **Kaydetme (`kaydet.ts`):** iOS'ta paylaşım sayfası (Fotoğraflar'a kaydetmenin yolu), diğerlerinde `a[download]`. `navigator.share` taze dokunuş ister: video bitince ayrı "kaydet" düğmesi çıkar. ZIP için fflate'in yalnızca **senkron** API'si (asenkron olan blob worker açar, CSP engeller).
+- **Eski sekme:** deploy'dan önce açılmış sayfada panel dosyası 404 olur (eski parmak izli dosyalar silinir); `indir.ts` sayfayı bir kez yeniler ve paneli kendiliğinden açar. Yeni dinamik import'larda da aynı durum düşünülmelidir.
 - Yeni slayt eklenince `metinler.ts`'e `sayfa_<anahtar>` (en + tr) eklenir.
 
 ## Komutlar (kökten)
