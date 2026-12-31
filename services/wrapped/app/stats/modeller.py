@@ -280,6 +280,11 @@ class Favoriler(BaseModel):
     films: list[FavoriFilm]  # 3–5 film, 1. sıra en favori
 
 
+class YilCikanlar(BaseModel):
+    films: list[FavoriFilm]  # 5–10 film, 1. sıra en yüksek
+    rated: int  # o yıl çıkan ve puanlanan film sayısı (listeye girmeyenler dahil)
+
+
 class JenerikKisi(BaseModel):
     name: str
     films: int  # yıl içindeki benzersiz film
@@ -313,4 +318,5 @@ class Stats(BaseModel):
     poster_mozaik: PosterMozaik | None
     yilin_paleti: YilinPaleti | None
     favoriler: Favoriler | None
+    yil_cikanlar: YilCikanlar | None
     jenerik: Jenerik | None

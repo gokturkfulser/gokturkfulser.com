@@ -204,9 +204,10 @@ export class Cizici {
       harfler.push({ m: g, x: r.left - s.left, y: r.top - s.top + r.height * cik, sag: r.right - s.left, ust: r.top - s.top });
     }
     const satirSiniri = Number(c.getPropertyValue('-webkit-line-clamp')) || 0;
-    if (satirSiniri > 0 && d.el.scrollHeight > d.el.clientHeight + 1) {
-      const altSinir = d.k.y + d.k.h;
-      harfler = harfler.filter((h) => h.ust < altSinir - 4);
+    // gerçekten gizlenen satır varsa kesilir (scrollHeight, sıkı satır aralığında harf kuyrukları yüzünden de büyür)
+    const gorunen = satirSiniri > 0 ? harfler.filter((h) => h.ust < d.k.y + d.k.h - 4) : harfler;
+    if (gorunen.length < harfler.length) {
+      harfler = gorunen;
       const sonY = harfler.at(-1)?.y ?? 0;
       const en = this.olcuCtx.measureText('…').width;
       while (harfler.length > 0 && harfler.at(-1)!.y === sonY && harfler.at(-1)!.sag + en > d.k.x + d.k.w) harfler.pop();

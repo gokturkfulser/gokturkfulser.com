@@ -1454,6 +1454,173 @@ table.veri caption {
   color: var(--ikincil);
 }
 
+/* yıl içinde çıkanlar: ilk 10 */
+.s-cikanlar .s-ic {
+  gap: 1.6cqw;
+}
+
+.cik-liste {
+  display: grid;
+  gap: 3.4cqw;
+  margin-top: 1.4cqw;
+}
+
+.cik-p {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.cik-yazi {
+  min-width: 0;
+}
+
+.cik-no {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--vurgu);
+}
+
+.cik-ad {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cik-puan {
+  margin: 0;
+  color: var(--ikincil);
+}
+
+.cik-bir {
+  display: flex;
+  align-items: flex-end;
+  gap: 4cqw;
+}
+
+.cik-bir .cik-p {
+  width: 26cqw;
+}
+
+.cik-bir .cik-no {
+  display: block;
+  font-size: 21cqw;
+  line-height: 0.85;
+}
+
+.cik-bir .cik-ad {
+  margin-top: 1.6cqw;
+  font-size: clamp(20px, 6.4cqw, 32px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  -webkit-line-clamp: 3;
+}
+
+.cik-bir .cik-puan {
+  margin-top: 0.8cqw;
+  font-size: clamp(15px, 4.1cqw, 19px);
+}
+
+.cik-ortalar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.4cqw;
+}
+
+.cik-orta .cik-p {
+  width: 19cqw;
+}
+
+.cik-orta .cik-no {
+  display: block;
+  margin-top: 1.2cqw;
+  font-size: clamp(17px, 5cqw, 24px);
+}
+
+.cik-orta .cik-ad,
+.cik-orta .cik-puan {
+  margin-top: 0.4cqw;
+  font-size: clamp(13px, 3.4cqw, 16px);
+}
+
+.cik-kucukler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw 3.4cqw;
+}
+
+.cik-kucuk {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.cik-kucuk .cik-p {
+  width: 9cqw;
+}
+
+.cik-kucuk .cik-yazi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.6cqw;
+  align-items: baseline;
+}
+
+.cik-kucuk .cik-no {
+  font-size: clamp(15px, 4cqw, 19px);
+}
+
+.cik-kucuk .cik-ad,
+.cik-kucuk .cik-puan {
+  font-size: clamp(13px, 3.2cqw, 15px);
+}
+
+.cik-kucuk .cik-puan {
+  grid-column: 2;
+}
+
+/* .cik-p display'ini ezer */
+.cik .posterisiz {
+  display: grid;
+  font-size: 3.4cqw;
+}
+
+@container (max-height: 700px) {
+  .s-cikanlar .s-ic {
+    gap: 1cqw;
+    padding-top: 3.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .cik-liste {
+    gap: 2.4cqw;
+  }
+
+  .cik-bir .cik-p {
+    width: 21cqw;
+  }
+
+  .cik-bir .cik-no {
+    font-size: 15cqw;
+  }
+
+  .cik-orta .cik-p {
+    width: 14cqw;
+  }
+
+  .cik-orta .cik-ad {
+    -webkit-line-clamp: 1;
+  }
+}
+
 /* favoriler */
 .s-favoriler .s-ic {
   justify-content: flex-start;

@@ -193,6 +193,8 @@ export type Stats = {
   } | null;
   /** Yılın favorileri (3–5 film; puan desc). Eski servis sürümlerinde yok olabilir. */
   favoriler?: { films: Favori[] } | null;
+  /** O yıl ÇIKAN filmlerden puana göre ilk 10 (en az 5). Eski servis sürümlerinde yok. */
+  yil_cikanlar?: { films: Favori[]; rated: number } | null;
   /** Jenerik için yönetmen ve oyuncu adları (yıldaki film sayısına göre). */
   jenerik?: { directors: JenerikKisi[]; cast: JenerikKisi[] } | null;
 };

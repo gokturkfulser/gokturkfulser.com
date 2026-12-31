@@ -53,5 +53,6 @@ def compute(data: YearData) -> Stats:
         poster_mozaik=poster_mozaik.hesapla(data),
         yilin_paleti=yilin_paleti.hesapla(data),
         favoriler=favoriler.hesapla(data),
+        yil_cikanlar=favoriler.hesapla_cikanlar(data),
         jenerik=jenerik.hesapla(data),
     )

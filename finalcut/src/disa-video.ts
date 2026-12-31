@@ -9,7 +9,7 @@ const kalite = (): Quality => new Quality({ bitrate: 6_000_000 });
 
 /** Animasyon bittikten sonra okuma süresi (sn). */
 const BEKLE = 1.8;
-const BEKLE_YOGUN: Record<string, number> = { hot: 3, ulkeler: 3, kisiler: 3.5, favoriler: 3, jenerik: 4 };
+const BEKLE_YOGUN: Record<string, number> = { hot: 3, ulkeler: 3, kisiler: 3.5, cikanlar: 3.5, favoriler: 3, jenerik: 4 };
 const BEKLE_ODUL = 1.5;
 
 export const videoOlur = (): Promise<boolean> =>

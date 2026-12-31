@@ -152,7 +152,7 @@ export class DisaSahne {
   private buyugu(img: HTMLImageElement): string | null {
     const m = /\/posters\/(\d+)\/(w92|w185)\.jpg$/.exec(img.src);
     if (!m || img.closest('.erime-p')) return null; // eriyen posterler zaten küçük
-    const boyut = img.closest('.odul-afis, .fav-bir, .fav-ucan') ? 'w500' : 'w185';
+    const boyut = img.closest('.odul-afis, .fav-bir, .fav-ucan, .cik-bir') ? 'w500' : 'w185';
     return boyut === m[2] ? null : `${API}/posters/${m[1]}/${boyut}.jpg`;
   }
 

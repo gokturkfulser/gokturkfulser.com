@@ -8,6 +8,7 @@ import { dunyaHaritasi } from './harita.ts';
 import { filmAdi, odulSatirlari, yuzde } from './ozet-veri.ts';
 import { LOCALE, buyuk, sayi, t, tn, turAdi } from './metinler.ts';
 import { posterKutu } from './poster.ts';
+import { cikanlarSlayt } from './sahne-cikanlar.ts';
 import { favorilerSlayt } from './sahne-favoriler.ts';
 import { jenerikSlayt, odullerSlayt } from './sahne-final.ts';
 import { kisilerSlayt } from './sahne-kisiler.ts';
@@ -262,6 +263,7 @@ const TANIMLAR: Tanim[] = [
   { anahtar: 'hot', istek: { tur: 'sabit', ad: 'riso', surum: 1 }, var: (st) => !!st.hot_take, uret: hotSlayt },
   { anahtar: 'ulkeler', istek: { tur: 'sabit', ad: 'night', surum: 0 }, var: (st) => !!st.ulkeler, uret: ulkeSlayt },
   { anahtar: 'kisiler', istek: { tur: 'sabit', ad: 'night', surum: 1 }, var: (st) => !!st.kisiler, uret: kisilerSlayt },
+  { anahtar: 'cikanlar', istek: { tur: 'kullanici' }, var: (st) => (st.yil_cikanlar?.films.length ?? 0) >= 5, uret: cikanlarSlayt },
   { anahtar: 'favoriler', istek: { tur: 'kullanici' }, var: (st) => (st.favoriler?.films.length ?? 0) >= 3, uret: favorilerSlayt },
   { anahtar: 'oduller', istek: { tur: 'sabit', ad: 'velvet', surum: 0 }, var: (st) => odulSatirlari(st).length > 0, uret: odullerSlayt },
   { anahtar: 'jenerik', istek: { tur: 'sabit', ad: 'velvet', surum: 1 }, var: () => true, uret: jenerikSlayt },

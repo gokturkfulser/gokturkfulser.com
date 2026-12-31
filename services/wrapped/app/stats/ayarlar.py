@@ -185,6 +185,12 @@ FAVORI_MIN = 3
 # Bu puanın altındaki film favori sayılmaz.
 FAVORI_MIN_PUAN = 3.5
 
+# --- yil_cikanlar ---
+# O yıl çıkan ve puanlanan filmlerin en çok CIKANLAR_MAX'ı; sıra favorilerle aynı, alt puan ve afiş
+# şartı yok. Puanlı film < CIKANLAR_MIN ise yok (None).
+CIKANLAR_MAX = 10
+CIKANLAR_MIN = 5
+
 # --- jenerik ---
 # Yılın benzersiz filmlerine göre en çok JENERIK_MAX yönetmen ve oyuncu (film sayısı çoktan aza,
 # eşitlikte ad). Oyuncu: yalnızca billing sırası ilk OYUNCU_BILLING. İkisi de boşsa jenerik yok.

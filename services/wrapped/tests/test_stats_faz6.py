@@ -197,3 +197,30 @@ def test_adlandir_tries_second_nearest_before_repeating():
         renk_adi.adlandir(["#ffffff", "#ffffff"]) == ["white", "white"]
         or renk_adi.adlandir(["#ffffff", "#ffffff"])[0] == "white"
     )
+
+
+# --- yıl içinde çıkanlar ---
+def _cikan(i: int, rating, *, year=2026, **kw):
+    return entry(film(f"c{i:02}", year=year, **kw), f"2026-05-{i + 1:02}", rating=rating)
+
+
+def test_yil_cikanlar_yalniz_o_yilin_puanli_filmleri_en_cok_on():
+    es = [_cikan(i, 0.5 + (i % 10) * 0.5) for i in range(12)]
+    es += [_cikan(20, 5, year=2025), _cikan(21, None)]  # eski film ve puansız film girmez
+    out = favoriler.hesapla_cikanlar(year_data(es))
+    assert out is not None and out.rated == 12 and len(out.films) == 10
+    assert {f.year for f in out.films} == {2026}
+    puanlar = [f.rating for f in out.films]
+    assert puanlar == sorted(puanlar, reverse=True)
+
+
+def test_yil_cikanlar_dusuk_puan_ve_afissiz_film_de_girer_besten_az_none():
+    es = [_cikan(i, 2.0, poster_path=None) for i in range(5)]
+    out = favoriler.hesapla_cikanlar(year_data(es))
+    assert out is not None and len(out.films) == 5
+    assert favoriler.hesapla_cikanlar(year_data(es[:4])) is None
+
+
+def test_yil_cikanlar_letterboxd_yili_yoksa_tmdb_tarihi():
+    es = [_cikan(i, 4, year=None, release_date="2026-02-01") for i in range(5)]
+    assert favoriler.hesapla_cikanlar(year_data(es)) is not None
