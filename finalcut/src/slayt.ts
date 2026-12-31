@@ -23,6 +23,8 @@ export type Baglam = {
   tema: Tema;
   palet: string[];
   yol: string; // kaynak yolu (/u/x/2026), kapanıştaki bağlantılar için
+  /** Dışa aktarım (PNG/video): kapanışta paylaşım ve bağlantı bloğu üretilmez. */
+  disa?: boolean;
 };
 
 export const slaytKok = (anahtar: string, ...cocuklar: (Node | null | false)[]): HTMLElement =>

@@ -79,8 +79,8 @@ export function favorilerSlayt(b: Baglam): Slayt | null {
         return;
       }
       const sade = o.sade;
-      const hazirResim = await resimleriHazirla(favs.map((f, i) => posterUrl(f.poster_id!, 'w185')));
-      await resimleriHazirla(favs.map((f, i) => posterUrl(f.poster_id!, i === 0 ? 'w185' : 'w92')));
+      const hazirResim = await o.disIs(resimleriHazirla(favs.map((f) => posterUrl(f.poster_id!, 'w185'))));
+      await o.disIs(resimleriHazirla(favs.map((f, i) => posterUrl(f.poster_id!, i === 0 ? 'w185' : 'w92'))));
       if (o.bitti) return;
       const rast = tohumluRastgele(st.year * 17 + favs.length);
       // ızgara: sahne alanını dolduran KOLON sütun, posterler 2:3

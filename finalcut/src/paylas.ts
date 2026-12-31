@@ -5,6 +5,8 @@ import type { Stats } from './api.ts';
 import { h } from './dom.ts';
 import { KART_H, KART_W } from './kart-duzen.ts';
 import { KART_TURLERI, kartBlob, kartCiz, kartMumkun, type KartTuru } from './kartlar.ts';
+import { indirDugmesi } from './indir.ts';
+import { indir, paylas, paylasabilir } from './kaydet.ts';
 import { t } from './metinler.ts';
 
 let paylasNo = 0;
@@ -12,7 +14,7 @@ const ONIZLEME_W = 270;
 
 const ad = (tur: KartTuru): string => t(`paylas_kart_${tur}` as const);
 
-export function paylasBlogu(st: Stats, altEylemler?: HTMLElement): HTMLElement {
+export function paylasBlogu(st: Stats, yol: string, altEylemler?: HTMLElement): HTMLElement {
   const grup = `paylas-${++paylasNo}`;
   const turler = KART_TURLERI.filter((k) => kartMumkun(k, st));
   const onbellek = new Map<KartTuru, Promise<HTMLCanvasElement>>();
@@ -63,21 +65,10 @@ export function paylasBlogu(st: Stats, altEylemler?: HTMLElement): HTMLElement {
       const blob = await kartBlob(await al(tur));
       const dosyaAdi = `final-cut-${st.year}-${tur}.png`;
       const dosya = new File([blob], dosyaAdi, { type: 'image/png' });
-      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [dosya] })) {
-        try {
-          await navigator.share({ files: [dosya], title: t('marka') });
-          durum.textContent = t('paylas_paylasildi');
-        } catch (e) {
-          // Kullanıcı paylaşım sayfasını kapattı: hata değil.
-          durum.textContent = e instanceof DOMException && e.name === 'AbortError' ? '' : t('paylas_hata');
-        }
+      if (paylasabilir([dosya])) {
+        durum.textContent = (await paylas([dosya])) === 'paylasildi' ? t('paylas_paylasildi') : '';
       } else {
-        const url = URL.createObjectURL(blob);
-        const a = h('a', { href: url, download: dosyaAdi });
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+        indir(blob, dosyaAdi);
         durum.textContent = t('paylas_indirildi');
       }
     } catch {
@@ -93,7 +84,7 @@ export function paylasBlogu(st: Stats, altEylemler?: HTMLElement): HTMLElement {
     h('h3', { class: 'paylas-baslik' }, t('paylas_baslik')),
     h('fieldset', { class: 'paylas-secimler' }, h('legend', { class: 'sr-only' }, t('paylas_baslik')), ...secenekler),
     h('div', { class: 'paylas-onizleme-kap' }, onizleme),
-    dugme,
+    h('div', { class: 'paylas-dugmeler' }, dugme, indirDugmesi(st, yol)),
     durum,
     altEylemler ?? null,
   );

@@ -141,7 +141,7 @@ export function jenerikSlayt(b: Baglam): Slayt {
     }),
   );
   const snapId = /\/z\/([A-Za-z0-9_-]{8,64})\/\d+/.exec(yol)?.[1];
-  const eylemler = h(
+  const eylemler = (): HTMLElement => h(
     'p',
     { class: 'eylemler' },
     h('a', { href: ana(), class: 'kapanis-baglanti' }, t('kapanis_basa')),
@@ -149,8 +149,8 @@ export function jenerikSlayt(b: Baglam): Slayt {
     // silme anahtarı yalnızca yüklenen tarayıcıdadır; yoksa bağlantı gösterilmez
     snapId && tokenOku(snapId) ? h('a', { href: `${yol}/ham`, class: 'kapanis-baglanti' }, t('kapanis_sil')) : null,
   );
-  const paylas = paylasBlogu(st, eylemler);
-  paylas.setAttribute('data-g', '');
+  const paylas = b.disa ? null : paylasBlogu(st, yol, eylemler());
+  paylas?.setAttribute('data-g', '');
 
   const el = slaytKok(
     'jenerik',

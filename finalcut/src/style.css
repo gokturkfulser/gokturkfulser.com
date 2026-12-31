@@ -1641,6 +1641,7 @@ table.veri caption {
 }
 
 .odul-p.posterisiz {
+  display: grid;
   width: 30cqh;
 }
 
@@ -2062,4 +2063,215 @@ table.veri caption {
   .kisi-izgara {
     gap: 3cqw;
   }
+}
+
+/* ---------- indir paneli (kapanış) ---------- */
+.paylas-dugmeler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.indir-ac {
+  padding: 0 0.5rem;
+  line-height: 1.15;
+}
+
+.indir-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem max(5cqw, 1rem) 2rem;
+  background: var(--zemin);
+  color: var(--on);
+}
+
+.indir-panel > * {
+  flex: none;
+}
+
+.indir-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.indir-panel .t-baslik {
+  font-size: clamp(24px, 8cqw, 36px);
+}
+
+.indir-panel .kapat {
+  flex: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.indir-video {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.indir-panel .dugme,
+.indir-panel .ikincil {
+  width: 100%;
+  margin: 0;
+}
+
+.indir-panel .dugme:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.indir-alt {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.indir-durum {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ikincil);
+}
+
+.indir-durum:empty {
+  display: none;
+}
+
+.indir-cubuk {
+  width: 100%;
+  accent-color: var(--vurgu);
+}
+
+.indir-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indir-sayfa {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.indir-sayfa:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.indir-kucuk {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--on) 14%, transparent);
+}
+
+/* ---------- dışa aktarım sahnesi (ekran dışı; disa-sahne.ts) ---------- */
+.kart-9-16.disa {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 486px;
+  height: 864px;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.disa * {
+  transition: none !important;
+}
+
+/* çizici yerleşimi transformsuz ölçer */
+.disa-olcum * {
+  transform: none !important;
+}
+
+.disa-imza {
+  position: absolute;
+  top: 1.25rem;
+  left: max(7cqw, 24px);
+  right: max(7cqw, 24px);
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.disa-imza p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ikincil);
+}
+
+.disa-imza .disa-marka {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--on);
+}
+
+.disa-sag {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+/* kapakta ve kapanışta marka zaten içerikte / imzada: iki kez yazılmaz */
+.s-kapak .disa-marka {
+  visibility: hidden;
+}
+
+.disa .s-jenerik .marka {
+  display: none;
+}
+
+.disa .odul-p {
+  height: 41cqh;
+}
+
+/* paylaşım bloğu olmayan kapanış: özet kartın tamamını kullanır */
+.disa .s-jenerik .s-ic {
+  justify-content: center;
+  gap: 5cqw;
+}
+
+.disa .s-jenerik .t-baslik {
+  font-size: 9.6cqw;
+}
+
+.disa .ozet-kart {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6cqw 4cqw;
+}
+
+.disa .ozet-sayi {
+  font-size: 17cqw;
+}
+
+.disa .ozet-oge dt {
+  font-size: 4.2cqw;
 }

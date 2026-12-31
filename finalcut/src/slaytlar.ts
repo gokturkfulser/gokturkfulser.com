@@ -268,13 +268,13 @@ const TANIMLAR: Tanim[] = [
 ];
 
 /** Veri olan slaytlar sırayla; temalar (zemin/ön plan) komşu slaytlar farklı olacak şekilde dağıtılır. */
-export function slaytlariUret(st: Stats, kaynakYolu: string): Slayt[] {
+export function slaytlariUret(st: Stats, kaynakYolu: string, disa = false): Slayt[] {
   const palet = (st.yilin_paleti?.colors ?? []).map((c) => c.hex.toLowerCase());
   const varOlan = TANIMLAR.filter((d) => d.var(st));
   const temalar = temalariDagit(palet, varOlan.map((d) => d.istek));
   const sonuc: Slayt[] = [];
   varOlan.forEach((d, i) => {
-    const s = d.uret({ st, tema: temalar[i], palet: palet.length > 0 ? palet : [], yol: kaynakYolu });
+    const s = d.uret({ st, tema: temalar[i], palet: palet.length > 0 ? palet : [], yol: kaynakYolu, disa });
     if (!s) return;
     s.el.dataset.slayt = d.anahtar;
     sonuc.push(s);

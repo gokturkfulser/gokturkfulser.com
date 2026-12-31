@@ -97,8 +97,8 @@ def test_store_rejects_bad_responses(tmp_path):
     calls: list[str] = []
     assert store(tmp_path, calls, status=404).al("w92", 1, "/abc123.jpg") is None
     assert store(tmp_path, calls, body=b"<html>").al("w92", 2, "/abc123.jpg") is None
-    with pytest.raises(ValueError, match="w500"):
-        store(tmp_path, calls).al("w500", 3, "/abc123.jpg")
+    with pytest.raises(ValueError, match="w780"):
+        store(tmp_path, calls).al("w780", 3, "/abc123.jpg")
 
 
 # --- uç ---
@@ -143,12 +143,14 @@ def test_poster_endpoint_serves_with_cache_headers_etag_and_cors(client):
     etag = r.headers["etag"]
     r2 = client.get("/posters/424242/w92.jpg", headers={"If-None-Match": etag})
     assert r2.status_code == 304 and len(client.calls) == 1
+    assert client.get("/posters/424242/w500.jpg").status_code == 200  # dışa aktarımın büyük boyutu
+    assert client.calls[-1].endswith("/w500/abc123.jpg")
 
 
 def test_poster_endpoint_is_not_an_open_proxy(client):
     assert client.get("/posters/999/w92.jpg").status_code == 404  # DB'de yok
     assert client.get("/posters/424243/w92.jpg").status_code == 404  # poster_path yok
-    assert client.get("/posters/424242/w500.jpg").status_code == 404  # boyut yok
+    assert client.get("/posters/424242/w780.jpg").status_code == 404  # boyut yok
     assert client.calls == []
 
 

@@ -134,16 +134,25 @@ type RafIs = { iptal: () => void };
 
 /** Bir slaytın animasyon yaşam döngüsü: oynat → (bitir | iptal). Aynı slayt yeniden oynatılabilir. */
 export class Oynatici {
-  private anims = new Set<Animation>();
-  private rafIsleri = new Set<RafIs>();
-  private sonlar: (() => void)[] = [];
-  private bittiMi = false;
-  private betikSuruyor = false;
-  private nesil = 0;
-  private bekleyenler = new Set<{ coz: (b: boolean) => void }>();
+  protected anims = new Set<Animation>();
+  protected rafIsleri = new Set<RafIs>();
+  protected sonlar: (() => void)[] = [];
+  protected bittiMi = false;
+  protected betikSuruyor = false;
+  protected nesil = 0;
+  protected bekleyenler = new Set<{ coz: (b: boolean) => void }>();
 
-  constructor() {
-    ortam.kaydet(this);
+  /** `kayitli` false: ekran ortamına bağlanmaz (sekme gizlenince duraklamaz); dışa aktarımın sanal saati kullanır. */
+  constructor(kayitli = true) {
+    if (kayitli) ortam.kaydet(this);
+  }
+
+  /**
+   * Gerçek dış iş (ör. görsel çözme): ekranda yalnızca beklenir. Sanal saat (disa-saat.ts) iş sürerken durur; betikler
+   * hareket dışı beklemelerini bununla sarmalıdır, yoksa dışa aktarılan videoda boş kareler oluşur.
+   */
+  disIs<T>(is: Promise<T>): Promise<T> {
+    return is;
   }
 
   get azHareket(): boolean {
@@ -168,7 +177,7 @@ export class Oynatici {
   baslat(fn: (o: Oynatici) => void | Promise<void>): void {
     this.iptal();
     this.bittiMi = false;
-    if (ortam.azHareket) return;
+    if (this.azHareket) return;
     ortam.olc();
     const g = ++this.nesil;
     this.betikSuruyor = true;
@@ -186,7 +195,7 @@ export class Oynatici {
 
   /** WAAPI: doğal (son) hâle doğru oynar; bitince true, iptal/atlamada false. */
   async oyna(el: Element | null | undefined, kare: Keyframe[] | PropertyIndexedKeyframes, secenek: KeyframeAnimationOptions = {}): Promise<boolean> {
-    if (!el || this.bittiMi || ortam.azHareket) return false;
+    if (!el || this.bittiMi || this.azHareket) return false;
     const a = el.animate(kare, { fill: 'backwards', easing: EASE_CIKIS, ...secenek });
     this.anims.add(a);
     try {
@@ -218,7 +227,7 @@ export class Oynatici {
 
   /** Duraklatılabilir bekleme (sekme gizliyken süre işlemez). bitir/iptal'de false. */
   bekle(ms: number): Promise<boolean> {
-    if (this.bittiMi || ortam.azHareket) return Promise.resolve(false);
+    if (this.bittiMi || this.azHareket) return Promise.resolve(false);
     return new Promise((coz) => {
       let gecen = 0;
       let son = performance.now();
@@ -252,7 +261,7 @@ export class Oynatici {
    * Sekme gizliyken süre işlemez (kare başına en çok 50 ms). Bitişte cb(1) çağrılır; iptalde çağrılmaz.
    */
   ilerleme(sureMs: number, cb: (t: number) => void, ease: (t: number) => number = (t) => t): Promise<boolean> {
-    if (this.bittiMi || ortam.azHareket) return Promise.resolve(false);
+    if (this.bittiMi || this.azHareket) return Promise.resolve(false);
     return new Promise((coz) => {
       let gecen = 0;
       let son = performance.now();
@@ -319,7 +328,7 @@ export class Oynatici {
     this.bittiMi = false;
   }
 
-  private sonlariCalistir(): void {
+  protected sonlariCalistir(): void {
     const l = this.sonlar;
     this.sonlar = [];
     for (const fn of l) fn();

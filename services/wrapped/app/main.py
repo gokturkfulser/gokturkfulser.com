@@ -176,7 +176,7 @@ def poster(
     request: Request,
     session: Session = Depends(db.get_session),
 ) -> Response:
-    """Poster (w92 | w185): cache'ten, yoksa TMDB CDN'inden indirip cache'leyerek.
+    """Poster (w92 | w185 | w500): cache'ten, yoksa TMDB CDN'inden indirip cache'leyerek.
 
     Yalnızca DB'de poster_path'i bilinen tmdb_id'ler (açık proxy değil). ETag içeriğin özeti.
     """

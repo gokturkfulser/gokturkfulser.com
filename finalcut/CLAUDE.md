@@ -63,6 +63,17 @@ Ana sayfada iki dilli "Your data / Verin" bölümü (`lp_veri_*`, `.lp-veri`): n
 - `src/kartlar.ts` (canvas 2D) + `src/kart-duzen.ts` (saf, testli yerleşim) + `src/paylas.ts` (arayüz). Üç 1080×1920 PNG, story dilinde (tam ekran palet zemini, Bricolage, kart/kenarlık yok; temalar `tema.ts`'in aynı fonksiyonlarıyla): **Summary** (ad + yıl, 2×2 dev sayı, altta spektrum), **Colours** (baskın renk kelimesi o renkte + büyük spektrum + 5 adlı renk; zemin 5 renkten biri olamaz: `renklerTemasi`), **Top 5** (1. büyük + 4 küçük poster, liste). Yazı tipi `FontFace` + `document.fonts.ready`; posterler `crossorigin="anonymous"` (servis CORS'lu), canvas kirlenmez (`toBlob` testli). Paylaşım: `navigator.canShare({files})` varsa Web Share, yoksa `a[download]` + Blob URL.
 - Kart metinleri sayfa dilindedir (TMDB yasal notu İngilizce sabittir).
 
+## Sayfaları ve videoyu indirme (dışa aktarım)
+
+Kapanıştaki "Slides & video" düğmesi (`indir.ts`) paneli açar; panel, çizici ve kodlayıcı **dinamik** yüklenir (`indir-panel.ts`). Her slayt 1080x1920 PNG (ödüllerde her ödül ayrı), hepsi tek ZIP, hikâyenin tamamı sessiz MP4 (H.264, 30 fps, ~95 sn). Her şey istemcide üretilir; CSP değişmedi.
+
+- **Sahne (`disa-sahne.ts`):** `slaytlariUret(st, yol, true)` ile ekrandakinden ayrı slaytlar, ekran dışında 486x864 CSS px (`.kart-9-16.disa`). `Baglam.disa` kapanışta paylaşım bloğunu kaldırır. Üstte imza (`.disa-imza`). Posterler daha büyük boyuta (w185; ödül ve 1. favori w500) yükseltilir, gelmezse eldeki kalır. İmzaya ya da kenara taşan içerik `sigdir` ile küçültülür.
+- **Çizici (`cizici.ts`, saf hesaplar `cizici-saf.ts`):** DOM'u ölçüp canvas'a çizer; foreignObject/html-to-image yok (CSP + Safari). **Yalnızca story'de geçen CSS'i bilir:** slayta yeni bir CSS özelliği (gradient, filter, clip-path, blend, pseudo-element, yeni SVG öğesi) eklenirse çiziciye de eklenir ve PNG gözle karşılaştırılır. `::before/::after` çizilmez.
+- **Sanal saat (`disa-saat.ts`):** `SanalOynatici` slaytların aynı `oynat`/`dokun` betiklerini gerçek zaman olmadan ilerletir. Betiklerde `setTimeout`/rAF/`performance.now` kullanılmaz; görsel çözme gibi gerçek beklemeler `o.disIs(...)` ile sarılır.
+- **Video (`disa-video.ts`):** mediabunny (MPL-2.0) + WebCodecs. Okuma süreleri `BEKLE*` sabitlerinde. H.264 kodlayamayan tarayıcıda (ör. Android Firefox) düğme yerine not çıkar.
+- **Kaydetme (`kaydet.ts`):** iOS'ta paylaşım sayfası (Fotoğraflar'a kaydetmenin yolu), diğerlerinde `a[download]`. `navigator.share` taze dokunuş ister: video bitince ayrı "kaydet" düğmesi çıkar. ZIP için fflate'in yalnızca **senkron** API'si (asenkron olan blob worker açar, CSP engeller).
+- Yeni slayt eklenince `metinler.ts`'e `sayfa_<anahtar>` (en + tr) eklenir.
+
 ## Komutlar (kökten)
 
 ```powershell

@@ -8,6 +8,7 @@ import { sayfa } from './ana.ts';
 import { dilBagi, dilBaglantilariniGuncelle } from './dilbag.ts';
 import { h } from './dom.ts';
 import { Oynatici } from './hareket.ts';
+import { durdurIndirme, panelAcik } from './indir.ts';
 import { ana, storyYolu } from './yollar.ts';
 import { hataMetni, t } from './metinler.ts';
 import { slaytlariUret } from './slaytlar.ts';
@@ -115,7 +116,7 @@ export async function storyGorunum(kok: HTMLElement, kaynak: Kaynak, yil: number
 
   const tus = (ev: KeyboardEvent): void => {
     const hedef = ev.target as HTMLElement | null;
-    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || panelAcik()) return;
     if (hedef && /^(INPUT|TEXTAREA|SELECT)$/.test(hedef.tagName)) return;
     if (ev.key === 'Escape') {
       // açık "i" paneli varsa önce onu kapat
@@ -132,6 +133,7 @@ export async function storyGorunum(kok: HTMLElement, kaynak: Kaynak, yil: number
   };
   document.addEventListener('keydown', tus);
   temizle = () => {
+    durdurIndirme();
     document.removeEventListener('keydown', tus);
     for (const o of oynaticilar) o.yokEt();
   };

@@ -25,7 +25,7 @@ from PIL import Image, UnidentifiedImageError
 
 logger = logging.getLogger(__name__)
 
-BOYUTLAR = ("w92", "w185")
+BOYUTLAR = ("w92", "w185", "w500")  # w500: yalnızca dışa aktarımdaki (PNG/video) büyük posterler
 PORTRE_BOYUTLAR = ("w185",)  # kişi portreleri (profile_path)
 MAX_BYTES = 2 * 1024 * 1024  # w185 poster ~10-20 kB; bunun üstü şüpheli
 
