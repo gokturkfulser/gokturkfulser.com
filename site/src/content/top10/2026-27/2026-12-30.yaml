@@ -1,0 +1,185 @@
+# Gemini ile üretildi: 2026-12-31T15:00:50.847Z, model gemini-3.8-flash
+
+tarih: 2026-12-30
+video: https://www.youtube.com/watch?v=BRN-g34ZldY
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Tatum dished a sensational blind over-the-head pass and celebrated with a no-look pose before the shot went in.
+  - sira: 1
+    eylem: pas
+    etiketler: [ son_saniye, bakmadan ]
+    aciklama: Jayson Tatum drives and throws a blind over-the-head pass to Sam Hauser for a buzzer-beating three, celebrating before the ball goes through the net.
+    zaman: "02:03"
+    katkilar:
+      - { oyuncu: Jayson Tatum, takim: BOS, rol: pasor, pay: 70 }
+      - { oyuncu: Sam Hauser, takim: BOS, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Tatum dished a sensational blind over-the-head pass and celebrated with a no-look pose before the shot went in."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster, tek_el ]
+    aciklama: James Wiseman rolls down the lane and posterizes Lauri Markkanen with a powerful one-handed slam.
+    rakip: Lauri Markkanen
+    zaman: "01:51"
+    katkilar:
+      - { oyuncu: James Wiseman, takim: NYK, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ ters ]
+    aciklama: Ace Bailey cuts baseline and soars under the hoop to throw down an athletic reverse dunk.
+    zaman: "01:34"
+    katkilar:
+      - { oyuncu: Ace Bailey, takim: UTA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Jaden Ivey + Ron Holland 1/3
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 4
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Ron Holland elevates high through traffic and detonates a vicious one-handed poster slam over Karlo Matkovic.
+    rakip: Karlo Matkovic
+    zaman: "01:21"
+    katkilar:
+      - { oyuncu: Ron Holland, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Jaden Ivey + Ron Holland 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Towns executed an acrobatic over-the-head pass while falling out of bounds to set up the shot.
+  - sira: 5
+    eylem: pas
+    aciklama: Karl-Anthony Towns saves the ball while falling down with a blind flip over his head to OG Anunoby for a three-pointer.
+    zaman: "01:05"
+    katkilar:
+      - { oyuncu: Karl-Anthony Towns, takim: NYK, rol: pasor, pay: 70 }
+      - { oyuncu: OG Anunoby, takim: NYK, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Towns executed an acrobatic over-the-head pass while falling out of bounds to set up the shot."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: smac
+    etiketler: [ hizli_hucum, tek_el ]
+    aciklama: Jalen Green steals the ball and races down the court for an explosive breakaway tomahawk dunk.
+    zaman: "00:52"
+    katkilar:
+      - { oyuncu: Jalen Green, takim: DET, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: smac
+    aciklama: Zion Williamson drives into the lane and hammers down a ferocious one-handed dunk.
+    zaman: "00:41"
+    katkilar:
+      - { oyuncu: Zion Williamson, takim: NOP, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Collin Murray-Boyles 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 8
+    eylem: blok
+    aciklama: Khaman Maluach protects the rim and emphatically rejections AJ Dybantsa's layup attempt.
+    rakip: AJ Dybantsa
+    zaman: "00:28"
+    katkilar:
+      - { oyuncu: Khaman Maluach, takim: TOR, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Collin Murray-Boyles 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 9
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Miles Bridges drives along the baseline past Jaylen Brown and throws down a powerful one-handed slam.
+    rakip: Jaylen Brown
+    zaman: "00:13"
+    katkilar:
+      - { oyuncu: Miles Bridges, takim: PHX, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: blok
+    aciklama: Ausar Thompson comes from the weak side to swat Herbert Jones' shot at the rim.
+    rakip: Herbert Jones
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
