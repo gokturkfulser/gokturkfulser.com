@@ -50,6 +50,33 @@ def test_lying_header_is_caught_by_read_cap(monkeypatch):
     assert exc.value.code == "zip_too_large"
 
 
+BASLIK = "Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n"
+
+
+@pytest.mark.parametrize("diary", ["", BASLIK, BASLIK + "bozuk,Film,2020,https://boxd.it/a,,,,\n"])
+def test_gunluk_kaydi_olmayan_zip_anlasilir_hata_verir(database, diary):
+    """Canlıda görüldü: diary'si boş ZIP `internal_error` veriyordu."""
+    with pytest.raises(ImportError_) as exc:
+        _source([], make_zip({**SYNTH_ZIP, "diary.csv": diary})).fetch(lambda *_: None)
+    assert exc.value.code == "diary_empty"
+
+
+def test_fazla_sutunlu_satir_importu_dusurmez():
+    satir = "2026-03-02,Film,2020,https://boxd.it/a,4,,,2026-03-01,fazla,alan\n"
+    files = read_zip(
+        make_zip({"diary.csv": BASLIK + satir}), max_files=50, max_uncompressed=10_000_000
+    )
+    assert files["diary.csv"][0]["watched date"] == "2026-03-01"
+
+
+def test_bozuk_zip_girdisi_zip_invalid():
+    data = bytearray(make_zip({"diary.csv": BASLIK * 300}))
+    data[60] ^= 0xFF  # sıkıştırılmış veride tek bayt
+    with pytest.raises(ImportError_) as exc:
+        read_zip(bytes(data), max_files=50, max_uncompressed=10_000_000)
+    assert exc.value.code == "zip_invalid"
+
+
 def _source(calls, data=None, years=frozenset({2026}), tmdb=None, legacy=True):
     return ZipSource(
         data or make_zip(SYNTH_ZIP),

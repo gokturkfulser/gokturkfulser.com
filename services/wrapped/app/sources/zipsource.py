@@ -13,6 +13,7 @@ import io
 import logging
 import time
 import zipfile
+import zlib
 from urllib.parse import urlparse
 
 from app.domain import (
@@ -68,8 +69,12 @@ def read_zip(
             if info.is_dir() or name not in EXPECTED:
                 continue
             # başlıktaki boyuta güvenme: gerçekten okunan baytı da sınırla
-            with zf.open(info) as fh:
-                raw = fh.read(PER_FILE_MAX + 1)
+            try:
+                with zf.open(info) as fh:
+                    raw = fh.read(PER_FILE_MAX + 1)
+            except (zipfile.BadZipFile, zlib.error, EOFError, RuntimeError) as exc:
+                # yarım inmiş / bozuk / şifreli arşiv (NotImplementedError da RuntimeError'dır)
+                raise ImportError_("zip_invalid", "unreadable entry") from exc
             total += len(raw)
             if len(raw) > PER_FILE_MAX or total > max_uncompressed:
                 raise ImportError_("zip_too_large", "uncompressed too large")
@@ -77,7 +82,10 @@ def read_zip(
             reader = csv.DictReader(io.StringIO(text))
             rows = []
             for row in reader:
-                rows.append({(k or "").strip().lower(): (v or "").strip() for k, v in row.items()})
+                # başlıktan fazla sütun: DictReader hepsini None anahtarında liste verir; atılır
+                rows.append(
+                    {k.strip().lower(): (v or "").strip() for k, v in row.items() if k is not None}
+                )
             out[name] = rows
     return out
 
@@ -211,6 +219,9 @@ class ZipSource:
                     tags=[t.strip() for t in r.get("tags", "").split(",") if t.strip()],
                 )
             )
+        if not result.diary:
+            # filmlerini işaretlemiş ama tarihli günlük kaydı girmemiş kullanıcı: hikâye kurulamaz
+            raise ImportError_("diary_empty", "no dated diary entries")
         result.years = sorted({d.watched_date.year for d in result.diary})
         for r in files.get("ratings.csv", []):
             film, rating = ref_for(r), _rating(r.get("rating", ""))

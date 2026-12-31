@@ -88,6 +88,8 @@ const en = {
   hata_profile_not_found:
     'No public Letterboxd profile with this username was found. Check the spelling.',
   hata_profile_private: 'This profile looks private. Make it public or use the ZIP route instead.',
+  hata_diary_empty:
+    'Your export has no diary entries. Final Cut needs dates: films marked only as watched or rated do not have one. Log films with a date on Letterboxd, then export again.',
   hata_year_empty: 'There are no diary entries for this year. Check the year.',
   hata_letterboxd_blocked:
     'Letterboxd blocked the request (it may not allow automated access). Use the "Upload ZIP" tab instead: export your Letterboxd data and upload it here.',
@@ -596,6 +598,8 @@ const tr: Record<Anahtar, string> = {
     'Bu kullanıcı adıyla herkese açık bir Letterboxd profili bulunamadı. Yazımı kontrol et.',
   hata_profile_private:
     'Bu profil gizli görünüyor. Profilini herkese açık yap ya da ZIP yolunu kullan.',
+  hata_diary_empty:
+    "Export'unda günlük (diary) kaydı yok. Final Cut izleme tarihlerine göre çalışır; yalnızca izlendi ya da puanlandı diye işaretlenen filmlerin tarihi olmaz. Letterboxd'da filmleri tarihiyle günlüğüne ekleyip yeniden export al.",
   hata_year_empty: 'Bu yıl için günlükte hiç kayıt yok. Yılı kontrol et.',
   hata_letterboxd_blocked:
     'Letterboxd isteği engelledi (otomatik erişime izin vermiyor olabilir). Bunun yerine "ZIP yükle" sekmesini kullan: Letterboxd verini export edip buraya yükleyebilirsin.',
