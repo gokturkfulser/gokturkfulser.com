@@ -1,0 +1,216 @@
+# Gemini ile üretildi: 2027-01-01T15:29:46.282Z, model gemini-3.8-flash
+
+tarih: 2026-12-31
+video: https://www.youtube.com/watch?v=3_8G9h-OK5A
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 1
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Victor Wembanyama catches the ball in the paint and rises up for a massive two-handed poster dunk over Tidjane Salaün.
+    rakip: Tidjane Salaün
+    zaman: "02:22"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Monk splits defenders with a behind-the-back dribble move and sends a pass toward the rim.
+  - sira: 2
+    eylem: alley_oop
+    etiketler: [ sirt_arkasi ]
+    aciklama: Malik Monk splits two defenders with a behind-the-back dribble and lobs to DaQuan Plowden, who adjusts in mid-air to scoop in the alley-oop finish.
+    rakip: Danny Wolf
+    zaman: "02:04"
+    katkilar:
+      - { oyuncu: Malik Monk, takim: SAC, rol: pasor, pay: 50 }
+      - { oyuncu: DaQuan Plowden, takim: SAC, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Monk splits defenders with a behind-the-back dribble move and sends a pass toward the rim."
+  # güven: orta (oy 2/3)
+  # diğer: Stephon Castle + Victor Wembanyama 1/3
+  # eylem diğer: Alley-oop 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 3
+    eylem: smac
+    etiketler: [ tek_el ]
+    aciklama: Victor Wembanyama cuts through the paint and extends for a powerful side-arm one-handed jam.
+    zaman: "01:49"
+    katkilar:
+      - { oyuncu: Victor Wembanyama, takim: SAS, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Stephon Castle + Victor Wembanyama 1/3"
+        - "eylem diğer: Alley-oop 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Evan Mobley drives into the lane through traffic and unleashes a ferocious one-handed poster slam over Yanic Konan Niederhauser.
+    rakip: Yanic Konan Niederhauser
+    zaman: "01:34"
+    katkilar:
+      - { oyuncu: Evan Mobley, takim: CLE, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Noah Clowney 1/3
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # eylem oyu 2/3
+  - sira: 5
+    eylem: alley_oop
+    etiketler: [ poster ]
+    aciklama: Tidjane Salaün takes off down the middle of the paint and throws down a poster dunk over Luke Kornet.
+    rakip: Luke Kornet
+    zaman: "01:19"
+    katkilar:
+      - { oyuncu: Tidjane Salaun, takim: CHA, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+      alternatifler:
+        - "diğer: Noah Clowney 1/3"
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Bam Adebayo 1/3
+  # eylem diğer: Smaç 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Jovic delivers a high lob into the paint for Adebayo.
+  # eylem oyu 2/3
+  # ad uyarısı: "Adama Mara", mevcut yazım: Aday Mara?
+  - sira: 6
+    eylem: alley_oop
+    etiketler: [ poster, tek_el ]
+    aciklama: Nikola Jovic lofts an alley-oop to Bam Adebayo, who hammers down a one-handed poster dunk over Adama Mara.
+    rakip: Adama Mara
+    zaman: "01:03"
+    katkilar:
+      - { oyuncu: Nikola Jovic, takim: MIA, rol: pasor, pay: 30 }
+      - { oyuncu: Bam Adebayo, takim: MIA, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      uyarilar:
+        - eylem oyu 2/3
+        - 'ad uyarısı: "Adama Mara", mevcut yazım: Aday Mara?'
+      alternatifler:
+        - "diğer: Bam Adebayo 1/3"
+        - "eylem diğer: Smaç 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Jovic delivers a high lob into the paint for Adebayo."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 7
+    eylem: blok
+    etiketler: [ chase_down_blok, hizli_hucum ]
+    aciklama: Jaylen Slawson chases down Jase Richardson on a fast break and pins his layup attempt off the backboard.
+    rakip: Jase Richardson
+    zaman: "00:51"
+    katkilar:
+      - { oyuncu: Jalen Slawson, takim: IND, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Doncic uncorks a pinpoint full-court touch pass on a dime in transition.
+  - sira: 8
+    eylem: pas
+    etiketler: [ hizli_hucum ]
+    aciklama: Luka Doncic launches a full-court outlet pass to Jake LaRavia, who lets the trailing defender fly by before laying the ball in.
+    rakip: Jeremiah Fears
+    zaman: "00:33"
+    katkilar:
+      - { oyuncu: Luka Doncic, takim: LAL, rol: pasor, pay: 70 }
+      - { oyuncu: Jake LaRavia, takim: LAL, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Doncic uncorks a pinpoint full-court touch pass on a dime in transition."
+  # güven: orta (oy 2/3)
+  # diğer: Nickeil Alexander-Walker + Mouhamed Gueye 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Alexander-Walker threads a pinpoint left-handed bounce pass through the defense to set up Dort's layup.
+  - sira: 9
+    eylem: pas
+    etiketler: [ hizli_hucum ]
+    aciklama: Nickeil Alexander-Walker threads a sharp left-handed bounce pass in transition to Luguentz Dort for a fast-break layup.
+    zaman: "00:19"
+    katkilar:
+      - { oyuncu: Nickeil Alexander-Walker, takim: ATL, rol: pasor, pay: 70 }
+      - { oyuncu: Luguentz Dort, takim: ATL, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Nickeil Alexander-Walker + Mouhamed Gueye 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Alexander-Walker threads a pinpoint left-handed bounce pass through the defense to set up Dort's layup."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 10
+    eylem: smac
+    etiketler: [ putback ]
+    aciklama: Rudy Gobert follows his own missed free throw, soars over defenders to grab the rebound, and flushes down a putback dunk.
+    rakip: Christian Braun
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Rudy Gobert, takim: MIN, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
