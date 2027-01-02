@@ -1,0 +1,207 @@
+# Gemini ile üretildi: 2027-01-02T14:11:03.508Z, model gemini-3.8-flash
+
+tarih: 2027-01-01
+video: https://www.youtube.com/watch?v=z1h-OHoxeF8
+kaynak: gemini
+inceleme: bekliyor
+oyunlar:
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: James drives into the paint and threads an incredible behind-the-back pass through traffic.
+  - sira: 1
+    eylem: pas
+    etiketler: [ sirt_arkasi ]
+    aciklama: LeBron James delivers a behind-the-back dime to Joel Embiid for an easy two-handed slam.
+    zaman: "02:18"
+    katkilar:
+      - { oyuncu: LeBron James, takim: PHI, rol: pasor, pay: 70 }
+      - { oyuncu: Joel Embiid, takim: PHI, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: James drives into the paint and threads an incredible behind-the-back pass through traffic."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 2
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Brandon Ingram drives baseline and throws down a one-handed poster dunk on Collin Murray-Boyles.
+    rakip: Collin Murray-Boyles
+    zaman: "02:02"
+    katkilar:
+      - { oyuncu: Brandon Ingram, takim: LAC, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 3
+    eylem: smac
+    etiketler: [ windmill, hizli_hucum ]
+    aciklama: Collin Murray-Boyles runs out in transition and flushes a windmill dunk.
+    zaman: "01:47"
+    katkilar:
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 4
+    eylem: blok
+    etiketler: [ chase_down_blok ]
+    aciklama: Ausar Thompson recovers in transition and rejects Jalen Suggs' layup attempt off the backboard.
+    rakip: Jalen Suggs
+    zaman: "01:33"
+    katkilar:
+      - { oyuncu: Ausar Thompson, takim: DET, rol: bloklayan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 2/3)
+  # diğer: Zaccharie Risacher 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Aldama spots the baseline cut and delivers an on-target bounce feed.
+  - sira: 5
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Zaccharie Risacher cuts along the baseline, takes the pass from Santi Aldama, and throws down a poster dunk over Kevin Durant.
+    rakip: Kevin Durant
+    zaman: "01:19"
+    katkilar:
+      - { oyuncu: Santi Aldama, takim: DAL, rol: pasor, pay: 30 }
+      - { oyuncu: Zaccharie Risacher, takim: DAL, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Zaccharie Risacher 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Aldama spots the baseline cut and delivers an on-target bounce feed."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  - sira: 6
+    eylem: calim
+    etiketler: [ crossover ]
+    aciklama: Isaiah Joe drops Kevin Porter Jr. to the hardwood with a crossover dribble before stepping back to drain a three.
+    rakip: Kevin Porter Jr.
+    zaman: "01:01"
+    katkilar:
+      - { oyuncu: Isaiah Joe, takim: DET, rol: calim_atan, pay: 100 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+  # güven: orta (oy 3/3)
+  # pay diğer: 30/70 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Quickley delivers an accurate lob into the crowded lane.
+  # pay oyu 2/3
+  - sira: 7
+    eylem: alley_oop
+    aciklama: Immanuel Quickley lofts an alley-oop pass inside to Collin Murray-Boyles who finishes strong in traffic.
+    zaman: "00:48"
+    katkilar:
+      - { oyuncu: Immanuel Quickley, takim: TOR, rol: pasor, pay: 50 }
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 50 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 30/70 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Quickley delivers an accurate lob into the crowded lane."
+  # güven: orta (oy 2/3)
+  # diğer: Collin Murray-Boyles 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Barrett finds Murray-Boyles cutting toward the basket.
+  - sira: 8
+    eylem: smac
+    etiketler: [ poster ]
+    aciklama: Collin Murray-Boyles receives the pass from RJ Barrett and elevates for a poster dunk over Brook Lopez.
+    rakip: Brook Lopez
+    zaman: "00:35"
+    katkilar:
+      - { oyuncu: RJ Barrett, takim: TOR, rol: pasor, pay: 30 }
+      - { oyuncu: Collin Murray-Boyles, takim: TOR, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 2/3
+      alternatifler:
+        - "diğer: Collin Murray-Boyles 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Barrett finds Murray-Boyles cutting toward the basket."
+  # güven: orta (oy 3/3)
+  # pay diğer: 50/50 1/3
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Da Silva lofts a well-placed lob pass into the paint.
+  # pay oyu 2/3
+  - sira: 9
+    eylem: alley_oop
+    etiketler: [ tek_el ]
+    aciklama: Tristan da Silva lofts an alley-oop pass to Wendell Carter Jr. who throws it down with two hands.
+    zaman: "00:19"
+    katkilar:
+      - { oyuncu: Tristan da Silva, takim: ORL, rol: pasor, pay: 30 }
+      - { oyuncu: Wendell Carter Jr., takim: ORL, rol: bitiren, pay: 70 }
+    kontrol:
+      guven: orta
+      oy: 3/3
+      uyarilar:
+        - pay oyu 2/3
+      alternatifler:
+        - "pay diğer: 50/50 1/3"
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Da Silva lofts a well-placed lob pass into the paint."
+  # güven: yüksek (oy 3/3)
+  # model güveni: yüksek; yüksek; yüksek
+  # pay: Risacher pushes the break and delivers a flashy behind-the-back pass to setup the corner three.
+  - sira: 10
+    eylem: pas
+    etiketler: [ sirt_arkasi, hizli_hucum ]
+    aciklama: Zaccharie Risacher runs the break and delivers a slick behind-the-back pass to Sergio De Larrea for a corner triple.
+    zaman: "00:03"
+    katkilar:
+      - { oyuncu: Zaccharie Risacher, takim: DAL, rol: pasor, pay: 70 }
+      - { oyuncu: Sergio De Larrea, takim: DAL, rol: bitiren, pay: 30 }
+    kontrol:
+      guven: yuksek
+      oy: 3/3
+      model_guveni:
+        - yüksek
+        - yüksek
+        - yüksek
+        - "pay: Risacher pushes the break and delivers a flashy behind-the-back pass to setup the corner three."
